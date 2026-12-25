@@ -21,7 +21,7 @@ sass:
   sass_dir: _sass
 
 # The base hostname & protocol of your site for where absolute urls are needed
-url: "https://ianding.io"
+url: "https://ianding1.github.io"
 
 # Site navigation - each item must have a title and a url.
 navigation:
@@ -40,7 +40,7 @@ disqus:
 # Author information - author info at the bottom of the post
 author_name: "Ian"
 author_bio:
-author_url:  "https://ianding.io"
+author_url:  "https://ianding1.github.io"
 author_location:
 author_image:
 

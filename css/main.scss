@@ -1058,3 +1058,54 @@ a.archive-top-link:hover {
         position: static;
     }
 }
+
+/**
+ * 7. Subtitles, Figures and Formulas
+ * ----------------------------------------------------------------------------
+ */
+
+.entry-subtitle {
+    display: block;
+    font-size: 0.55em;
+    font-weight: normal;
+    line-height: 1.4;
+    margin-top: 0.6em;
+
+    @media (max-width: 767px) {
+        font-size: 14px;
+    }
+}
+
+.markdown-body figure {
+    margin: 1.8em 0;
+}
+
+.markdown-body figure img {
+    display: block;
+    margin: 0 auto;
+}
+
+.markdown-body figcaption {
+    color: #6a6a6a;
+    font-size: 14px;
+    margin-top: 0.6em;
+    text-align: center;
+}
+
+.markdown-body .MJXc-display {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.markdown-body .math-scroll {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    vertical-align: bottom;
+}
+
+.markdown-body .math-nowrap {
+    white-space: nowrap;
+}

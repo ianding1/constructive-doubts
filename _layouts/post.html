@@ -12,7 +12,7 @@ layout: default
                             <img src="{{ "/images/posts/" | append: page.banner_image | prepend: site.baseurl }}" alt="{% if page.banner_image_alt %}{{ page.banner_image_alt }}{% else %}{{ page.title }}{% endif %}">
                         </div><!-- .post-thumbnail -->
                         {% endif %}
-                        <h1 class="entry-title">{{page.title}}</h1>
+                        <h1 class="entry-title">{{page.title}}{% if page.subtitle %}<span class="entry-subtitle">{{page.subtitle}}</span>{% endif %}</h1>
                     </div><!-- .entry-header-wrap -->
                     <div class="entry-meta">
                         <time class="published" datetime="{{ page.date | date: "%Y-%m-%d" }}">{{ page.date | date: "%B %-d, %Y" }}</time>
