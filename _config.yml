@@ -11,9 +11,6 @@ title: "Constructive Doubts"
 # A description of your site for social meta tag, search engines, and feed.xml
 description: "Articles on mathematics and programming by Ian Ding"
 
-# Tagline near the site title
-tagline: "Simplex Sigillum Veri"
-
 # The subpath of your site, e.g. /blog, for generating urls
 baseurl: ""
 
