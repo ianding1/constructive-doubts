@@ -4,7 +4,11 @@ title: "Introduction to Type Theory, Part 3: Higher Inductive Types and the Circ
 subtitle: "Why is going around once not the same as standing still?"
 description: "How to define a circle inside type theory, and how to prove that paths around it are counted by the integers."
 date: 2026-12-25 00:04:00 -0800
-tags: [math, type-theory]
+tags: [mathematics]
+featured: true
+series: type-theory
+part: 3
+short_title: "Higher Inductive Types and the Circle"
 ---
 *This is the sequel to [Part 1, on proofs of equality and the univalence axiom]({% post_url 2026-12-25-type-theory-1-equality-and-univalence %}) and [Part 2, on cubical type theory]({% post_url 2026-12-25-type-theory-2-cubical-type-theory %}).*
 

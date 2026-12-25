@@ -2,7 +2,7 @@
 layout: post
 title: "Don't Overuse hjkl in Vim"
 date: 2019-08-16
-tags: [vim]
+tags: [tools]
 banner_image: dont-overuse-hjkl-in-vim.jpg
 ---
 

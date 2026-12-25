@@ -1,0 +1,7 @@
+{%- assign parts = site.posts | where: "series", include.post.series | sort: "part" -%}
+{%- assign series = site.data.series[include.post.series] -%}
+<nav class="series" aria-label="{{ series.title }}">
+    <span class="series-title">{{ series.title }}</span>
+    <span class="blocks">{% for p in parts %}<a href="{{ p.url | relative_url }}" title="Part {{ p.part }}: {{ p.short_title }}"{% if p.url == include.post.url %} aria-current="page"{% endif %}><span class="visually-hidden">Part {{ p.part }}</span></a>{% endfor %}</span>
+    <span>Part {{ include.post.part }} of {{ parts.size }}</span>
+</nav>

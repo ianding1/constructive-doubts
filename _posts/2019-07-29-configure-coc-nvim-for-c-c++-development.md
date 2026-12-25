@@ -2,7 +2,7 @@
 layout: post
 title: "Configure coc.nvim for C/C++ Development"
 date: 2019-07-29
-tags: [vim]
+tags: [tools]
 banner_image: coc-nvim-banner.png
 ---
 

@@ -4,7 +4,11 @@ title: "Introduction to Type Theory, Part 1: Proofs of Equality and the Univalen
 subtitle: "Why can't a computer see that a+b is b+a?"
 description: "A dialogue on dependent types, equality types, path induction and the univalence axiom, starting from a machine that joins two rows of blocks."
 date: 2026-12-25 00:02:00 -0800
-tags: [math, type-theory]
+tags: [mathematics]
+featured: true
+series: type-theory
+part: 1
+short_title: "Proofs of Equality and the Univalence Axiom"
 ---
 Three friends, Ada, Ben and Cleo, are sitting at a table with two rows of square blocks in front of them. Row 1 has $$a$$ blocks and Row 2 has $$b$$ blocks. They have made a claim:
 

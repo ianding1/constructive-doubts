@@ -2,7 +2,7 @@
 layout: post
 title: "Adopt GitHub Style to Your Jekyll Blog"
 date: 2019-06-09
-tags: [web]
+tags: [tools]
 banner_image: jekyll-banner.jpg
 ---
 

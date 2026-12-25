@@ -2,7 +2,7 @@
 layout: post
 title: "Dependency Injection and Guice"
 date: 2019-07-31
-tags: [java]
+tags: [programming]
 banner_image: dependency-injection-and-guice.jpg
 ---
 

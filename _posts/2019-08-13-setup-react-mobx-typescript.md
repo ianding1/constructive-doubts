@@ -2,7 +2,7 @@
 layout: post
 title: "Setup React + MobX + TypeScript"
 date: 2019-08-13
-tags: [typescript,react,web]
+tags: [programming]
 banner_image: setup-react-mobx.jpg
 ---
 

@@ -2,7 +2,7 @@
 layout: post
 title: "Why Ctrl-1 is Not Working in Terminal"
 banner_image:
-tags: [terminal,emacs,vim]
+tags: [tools]
 ---
 
 When I configured my Emacs, I found it pretty annoying that many keybindings working in GUI didn't work in the terminal.

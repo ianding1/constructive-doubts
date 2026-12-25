@@ -2,7 +2,7 @@
 layout: post
 title: "Querying By Boolean Values in DynamoDB with GSI"
 date: 2019-08-07
-tags: [dynamodb,aws]
+tags: [programming]
 banner_image: dynamodb-gsi.jpg
 ---
 

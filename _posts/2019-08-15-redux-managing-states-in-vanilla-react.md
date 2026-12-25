@@ -2,7 +2,7 @@
 layout: post
 title: "Redux or not: Managing States in Vanilla React"
 date: 2019-08-15
-tags: [react,web]
+tags: [programming]
 banner_image: redux-managing-states-in-vanilla-react.jpg
 description: Redux, a most popular state management library, alleviates the pain
   of state management in React applications, but also introduces its own

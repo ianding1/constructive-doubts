@@ -3,7 +3,7 @@ layout: post
 title: "Network Flow"
 date: 2019-06-05
 banner_image: network-flow-banner.jpg
-tags: [algorithm]
+tags: [programming]
 ---
 
 {% include image_caption.html imageurl="/images/posts/network-flow-max-flow-example.svg" %}

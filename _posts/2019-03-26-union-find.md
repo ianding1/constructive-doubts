@@ -2,7 +2,7 @@
 layout: post
 title: "Union Find"
 date: 2019-03-26
-tags: [algorithm]
+tags: [programming]
 banner_image: union-find-banner.jpg
 ---
 

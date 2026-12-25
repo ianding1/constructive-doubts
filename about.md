@@ -1,17 +1,19 @@
 ---
 layout: page
-title: About this blog
-description: About this blog and the author maintaining it
+title: About
+description: About Ian Ding and this website
 banner_image: about_banner.jpg
+banner_image_alt: A cat asleep on its side
 ---
 
-Hi, I'm Ian. I have been maintaining this blog since 2018. I'm glad to share
-with you in my personal website what I've learned recently.
+Hi, I'm Ian. This website has long articles about mathematics, and shorter posts about programming and tools.
 
-The tag line of this website is a Latin phrase: *simplex sigillum veri*. It
-means *simplicity is the sign of truth*. Martin Kleppmann quotes the following
-phrase in his book *Designing Data-Intensive Applications*, indicating that this
-idiom also applies to software development:
+If you are new here, you can start with one of these two:
+
+- [Galois Theory: Why Some Quintic Equations Have No Solution in Radicals]({% post_url 2026-12-25-galois-theory-quintic %}) explains Galois theory through a guessing game.
+- [Introduction to Type Theory]({% post_url 2026-12-25-type-theory-1-equality-and-univalence %}) has three parts, and each part continues from the one before. Please begin with Part 1.
+
+The line next to my name is a Latin phrase, *simplex sigillum veri*. It means *simplicity is the sign of truth*. Martin Kleppmann quotes the following passage in his book *Designing Data-Intensive Applications*, which suggests that the same idea applies to software:
 
 > A complex system that works is invariably found to have evolved from a simple
 > system that works. The inverse proposition also appears to be true: A
@@ -19,5 +21,4 @@ idiom also applies to software development:
 >
 > -- John Gall, *Systemantics*
 
-If you want to share with me about your opinions or comments, please send an
-email to [ianding1@icloud.com](mailto:ianding1@icloud.com).
+If you have opinions or comments, please send an email to [ianding1@icloud.com](mailto:ianding1@icloud.com).

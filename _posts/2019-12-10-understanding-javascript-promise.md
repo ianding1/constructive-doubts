@@ -2,7 +2,7 @@
 layout: post
 title: "Understanding JavaScript Promise"
 banner_image:
-tags: [javascript,pl]
+tags: [programming]
 ---
 
 We know that in JavaScript we have three ways to write asynchronous programs: the callback style, using promises and async/await.

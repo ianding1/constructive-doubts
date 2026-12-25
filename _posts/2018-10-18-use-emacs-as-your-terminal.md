@@ -2,7 +2,7 @@
 layout: post
 title: "Use Emacs as Your Terminal"
 date: 2018-10-18
-tags: [emacs]
+tags: [tools]
 banner_image: use-emacs-as-your-terminal.jpg
 ---
 

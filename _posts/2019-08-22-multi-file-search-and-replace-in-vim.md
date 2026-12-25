@@ -2,7 +2,7 @@
 layout: post
 title: "Multi-file Search and Replace in Vim"
 date: 2019-08-22
-tags: [vim]
+tags: [tools]
 banner_image: multi-file-search-and-replace-in-vim.jpg
 ---
 

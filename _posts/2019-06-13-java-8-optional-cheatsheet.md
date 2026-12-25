@@ -2,7 +2,7 @@
 layout: post
 title: "Java 8 Optional Cheatsheet"
 date: 2019-06-12
-tags: [java]
+tags: [programming]
 banner_image: java-8-optional-cheatsheet.jpg
 ---
 

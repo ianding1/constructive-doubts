@@ -2,7 +2,7 @@
 layout: post
 title: "Bash Programming Tutorial"
 date: 2019-08-30
-tags: [bash]
+tags: [programming]
 banner_image: bash-programming-tutorial-intro.png
 ---
 
