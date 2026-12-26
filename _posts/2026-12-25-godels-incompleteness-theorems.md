@@ -353,22 +353,24 @@ Cleo and Ada have nothing to say against this. But Ben does not want to depend o
 
 > People can see that something is true, and they do not need any rules for this.
 
-The Skeptic takes a book from the table, and holds it in such a way that Ben cannot read the cover. Then he makes a statement of the same kind for this book: "This statement has no proof in the book that I am holding." Is it true, he asks. Of course it is, says Ben, it is always true. The Skeptic opens the book and shows him the axiom $$0=1$$. It is the book that Ben has written himself. In this book every statement has a proof, and so the Skeptic's new statement has one too. But it says that it has none, so it is false (Figure 14).
+The Skeptic takes a book from the table, and holds it in such a way that Ben cannot read the cover. For the book of arithmetic he has made the statement $$G$$. Now he makes a statement in the same way for the book in his hand, and he calls it $$H$$:
+
+> $$H$$ has no proof in the book that I am holding.
+
+He asks Ben whether $$H$$ is true. Ben says that it is, because it is the same as with $$G$$. Then the Skeptic opens the book and shows him the axiom $$0=1$$. It is the book that Ben has written himself. In this book every statement has a proof, and so $$H$$ has one too. But $$H$$ says that it has none, so $$H$$ is false (Figure 14).
 
 <figure>
-  <img src="{{ site.baseurl }}/images/posts/godel/14.png" alt="Figure 14: A statement of the same kind for two different books" loading="lazy">
-  <figcaption>Figure 14: A statement of the same kind for two different books</figcaption>
+  <img src="{{ site.baseurl }}/images/posts/godel/14.png" alt="Figure 14: G is true, but H is false, because Ben's book is not consistent" loading="lazy">
+  <figcaption>Figure 14: G is true, but H is false, because Ben's book is not consistent</figcaption>
 </figure>
 
 Ben sees that he was too quick. To know that such a statement is true, he has to know that the book is consistent. But for the book of arithmetic I do believe this, he says, and I have good reasons. So you believe exactly what the book cannot prove about itself, says the Skeptic.
 
-Then we can tell a machine what Ben believes, says Cleo. She takes another copy of the book of arithmetic, and adds the axiom that the original is consistent. With this new book, her machine can prove $$G$$ as well, and it needs only three lines:
+But then I still know something that a machine cannot find out, says Ben. I know that $$G$$ is true, and Cleo's machine can search in the book of arithmetic forever, and it will never find a proof of $$G$$.
 
-1. If the book of arithmetic is consistent, then $$G$$.
-2. The book of arithmetic is consistent.
-3. $$G$$.
+This is only because nobody has told the machine what you believe, says Cleo. She takes another copy of the book of arithmetic, and writes one more axiom into it, which says that the book of arithmetic is consistent. The machine can already prove that if the book of arithmetic is consistent, then $$G$$. Ada has written down this proof before. With the new axiom, the machine also knows that the book of arithmetic is consistent, and so it obtains $$G$$.
 
-So the machine needs the same information as Ben, and when it has this information, it comes to the same result. The Skeptic concludes that people are not in a better position than machines, and Ben crosses out his claim. Ada adds that this does not show that people are machines. There may be differences between them, but $$G$$ is not an example of one.
+So Ben and the machine are in the same position, says the Skeptic. If they do not assume that the book of arithmetic is consistent, neither of them can know that $$G$$ is true. If they assume it, both of them can. Ben has to cross out his claim. Ada adds that this does not show that people are machines. There may be differences between them, but $$G$$ is not an example of one.
 
 ## Closing
 
