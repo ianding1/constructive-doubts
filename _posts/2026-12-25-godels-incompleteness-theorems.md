@@ -329,7 +329,7 @@ Ada says that Hilbert had an answer to this. The metatheory should be much simpl
 
 But for the book of arithmetic itself this does not work, says the Skeptic. Suppose that a simpler book proves that the book of arithmetic is consistent, and that everything in the simpler book is also contained in the book of arithmetic. Then we can copy the proof, line by line, into the book of arithmetic. So the book of arithmetic would prove that it is consistent, and you have just seen that it cannot do this. Therefore the other book must contain something that is not in the book of arithmetic, for example a new axiom. And then I can ask you how you know that this new axiom does not lead to a contradiction.
 
-This time the friends have no answer. At some point, one has to accept a book of rules without a proof that it is consistent. Cleo looks at the word "certain" in her claim, and she does not know whether she should cross it out too.
+This time the friends have no answer. They could write a third book, which proves that the second one is consistent, but then the Skeptic would ask the same question about the third one, and this would never come to an end. So at some point one has to trust a book of rules, although one cannot prove that it is consistent without trusting another book. This holds for the rules of Lean too. Cleo looks at her claim that whatever a theorem prover has accepted is certain, and she does not know whether she should cross it out.
 
 ## Are the computer proofs worth nothing, then?
 
