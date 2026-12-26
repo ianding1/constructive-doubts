@@ -1,8 +1,8 @@
 ---
 layout: post
-title: "Gödel’s Incompleteness Theorems and the Limits of Theorem Provers"
+title: "Gödel’s Incompleteness Theorems and the Limits of Proof"
 subtitle: "If a machine can check every proof, can every question be settled?"
-description: "A dialogue that begins with a computer-checked proof of the Riemann hypothesis, and asks what Gödel’s two theorems say about programs like Lean, and what they do not say."
+description: "A dialogue that begins with a computer-checked proof of the Riemann hypothesis, and asks what Gödel’s two theorems say about proofs, and what they do not say."
 date: 2026-12-25 14:00:00 -0800
 tags: [mathematics]
 featured: true
@@ -319,15 +319,21 @@ The Skeptic crosses out the claim, and he writes down what he has shown instead:
 
 This is **Gödel's second incompleteness theorem**, and it applies to Lean as well.
 
-He adds that a proof would not have reassured him anyway. Ben's book, the one with the axiom $$0=1$$, does prove that it is consistent, because it proves everything. When somebody assures us that he always tells the truth, we do not learn much, since a liar would say the same.
+But Cleo does not give up. The book of arithmetic cannot prove this about itself, she says, but perhaps another book can do it. Ada knows a word for a book that talks about another book. It is called a **metatheory**. And in order to rely on the metatheory, says Cleo, we should also ask it to prove that it is consistent itself. She dictates the next claim to the Skeptic:
 
-Then a book should not be its own witness, says Cleo, and another book has to prove that it is consistent. Ada knows a word for such a book, which talks about the first one. It is called a **metatheory**. And for Lean, she says, this has already been done. There is a proof that the rules of Lean are consistent if a certain system of axioms about sets is consistent.
+> If a book proves that it is consistent, and also that the book of arithmetic is consistent, then both of them are consistent.
 
-The Skeptic repeats the word "if". He asks who proves that the axioms about sets are consistent. Will there be yet another book for this, and then another one for that?
+The Skeptic says that he already has a book of this kind. He puts Ben's book on the table, the one with the axiom $$0=1$$. Everything can be proved in it. So it proves that the book of arithmetic is consistent, and it also proves that it is consistent itself. But it is not consistent. So if a book proves that it is consistent, this does not tell us whether it really is. It is the same with people, says the Skeptic. An honest person says "I always tell the truth", but a liar says this too. If we only hear this sentence, we cannot know which of the two is speaking.
 
-Ada says that Hilbert had an answer to this. The metatheory should be much simpler than the book itself, so that nobody would doubt it. Cleo adds that this works for her own book, the one without multiplication. It is so weak that the book of arithmetic is enough to prove that it is consistent.
+Cleo has to cross out her claim. But now Ben does not understand why the theorem should be important. The book of arithmetic cannot prove that it is consistent, he says, and this looked like bad news. But the Skeptic has just shown that such a proof would be worth nothing, even if we had it. So what have we lost?
 
-But for the book of arithmetic itself this does not work, says the Skeptic. Suppose that a simpler book proves that the book of arithmetic is consistent, and that everything in the simpler book is also contained in the book of arithmetic. Then we can copy the proof, line by line, into the book of arithmetic. So the book of arithmetic would prove that it is consistent, and you have just seen that it cannot do this. Therefore the other book must contain something that is not in the book of arithmetic, for example a new axiom. And then I can ask you how you know that this new axiom does not lead to a contradiction.
+Ada says that one has to look at what Hilbert wanted. He did not want a book to prove something about itself. He wanted to have a small and simple book, whose axioms nobody doubts, and this small book should prove that a large one is consistent. Such a proof would really help, because one trusts the small book already. So the question is not what a book says about itself, but whether we have a reason to trust it.
+
+This is what we have lost, says the Skeptic, because the theorem shows that Hilbert's plan does not work for the book of arithmetic. Suppose that a small book proves that the book of arithmetic is consistent, and that everything in the small book is also contained in the book of arithmetic. Then we can copy the proof, line by line, into the book of arithmetic. So the book of arithmetic would prove that it is consistent, and you have just seen that it cannot do this. If the whole book is not able to prove it, then a small part of it is not able to do it either.
+
+Cleo asks how mathematicians can know at all that the book of arithmetic is consistent. Ada gives her the usual reason. The axioms are true for the natural numbers, she says, and so everything that follows from them is true for the natural numbers too. But $$0=1$$ is not true for them, and therefore it cannot be proved. The friends find this convincing.
+
+The Skeptic asks in which book this argument is written. It cannot be the book of arithmetic, and Ada has to agree. The argument talks about all the natural numbers together, and about what is true for them, and for this one needs the axioms about sets. For Lean it is similar, she says. There is a proof that the rules of Lean are consistent if a certain system of axioms about sets is consistent. The Skeptic repeats the word "if". He asks her how she knows that the axioms about sets do not lead to a contradiction.
 
 This time the friends have no answer. They could write a third book, which proves that the second one is consistent, but then the Skeptic would ask the same question about the third one, and this would never come to an end. So at some point one has to trust a book of rules, although one cannot prove that it is consistent without trusting another book. This holds for the rules of Lean too. Cleo looks at her claim that whatever a theorem prover has accepted is certain, and she does not know whether she should cross it out.
 
@@ -378,17 +384,15 @@ Cleo takes the notebook and turns the pages. Hardly any sentence has survived. M
 
 > Whatever a theorem prover has accepted is certain.
 
-You have to cross out this one as well, says the Skeptic. Cleo does it. But the proof of the Riemann hypothesis is still a proof, she says, and so are the others. You have not shown me a wrong line in any of them. So she writes a new sentence:
+You have to cross out this one as well, says the Skeptic, and Cleo does it. But she does not want to leave with a notebook full of crossed-out sentences. She proposes that they write one more sentence together. This time she is careful, and she begins only with what the Clerk can check, and what a theorem prover can check as well:
 
-> A theorem prover can check every proof that is written in its rules.
+> A proof shows that a statement follows from the rules of a book.
 
-The Skeptic says that this is correct, but that it is not everything. Somebody could read it and believe that all questions will be settled in this way. So Ada proposes to write that they will not. Then the Skeptic says that somebody could believe that the rules have been proved to be safe. So Ben proposes to write that the rules cannot do this themselves. Cleo adds both, and in the end it says:
+The Skeptic has nothing to object to this. But it is not everything that we have found out, he says. Somebody could read this sentence, and still hope to find one book that settles all questions. Ben replies that there is no such book, unless it is as useless as the three books that they have written themselves. The Skeptic goes on. Somebody could also hope that a good book proves that it is consistent. Ada says that this is not possible either. Cleo adds both, and in the end it says:
 
-> A theorem prover can check every proof that is written in its rules. If these rules are consistent, they do not settle every question, and they cannot prove that they are consistent.
+> A proof shows that a statement follows from the rules of a book. If the book is consistent and good enough for mathematics, it does not settle every question, and it cannot prove that it is consistent.
 
-The Skeptic reads it twice, and he has nothing to object. Then he puts a small mark next to the words "if these rules are consistent", and writes that a proof is still owed.
-
-Cleo says that this mark will probably stay there, and the Skeptic asks her whether she minds this. Cleo does not mind. For two thousand years, people worked with Euclid's book, although not every axiom was written down in it, she says, and they found out a great deal. We know more about the rules of Lean than they knew about Euclid's book. The Skeptic asks what they will do if somebody finds a contradiction. Then we will repair the rules, says Cleo, as it was done before. One can live with this.
+The Skeptic reads it twice, and he agrees. But then he puts a small mark next to the words "if the book is consistent", and writes that a proof is still owed. Cleo says that this mark will probably stay there, and the Skeptic asks her whether she minds this. She does not. For two thousand years, people worked with Euclid's book, although not every axiom was written down in it, she says, and they found out a great deal. The Skeptic asks what they will do if somebody finds a contradiction in the rules of today. Then we will repair the rules, says Cleo, as it was done before. One can live with this.
 
 The Skeptic thinks about it. He can live with it as well, he says, as long as he may keep his notebook.
 
