@@ -327,7 +327,7 @@ The Skeptic repeats the word "if". He asks who proves that the axioms about sets
 
 Ada says that Hilbert had an answer to this. The metatheory should be much simpler than the book itself, so that nobody would doubt it. Cleo adds that this works for her own book, the one without multiplication. It is so weak that the book of arithmetic is enough to prove that it is consistent.
 
-But for the book of arithmetic itself it does not work, says the Skeptic. If the metatheory contained nothing that is not already in this book, then the book could prove its own consistency, and you have just seen that it cannot. So the metatheory must contain something new, and I can doubt this again.
+But for the book of arithmetic itself this does not work, says the Skeptic. Suppose that a simpler book proves that the book of arithmetic is consistent, and that everything in the simpler book is also contained in the book of arithmetic. Then we can copy the proof, line by line, into the book of arithmetic. So the book of arithmetic would prove that it is consistent, and you have just seen that it cannot do this. Therefore the other book must contain something that is not in the book of arithmetic, for example a new axiom. And then I can ask you how you know that this new axiom does not lead to a contradiction.
 
 This time the friends have no answer. At some point, one has to accept a book of rules without a proof that it is consistent. Cleo looks at the word "certain" in her claim, and she does not know whether she should cross it out too.
 
