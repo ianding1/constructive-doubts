@@ -1,10 +1,10 @@
 ---
 layout: page
 title: About
-description: About Ian Ding and this website
+description: About Biyuan Ding and this website
 ---
 
-Hi, I'm Ian. This website has long articles about mathematics, and shorter posts about programming and tools.
+Hi, I'm Biyuan. This website has long articles about mathematics, and shorter posts about programming and tools.
 
 If you are new here, you can start with one of these two:
 

@@ -9,7 +9,7 @@
 title: "Constructive Doubts"
 
 # A description of your site for social meta tag, search engines, and feed.xml
-description: "Articles on mathematics and programming by Ian Ding"
+description: "Articles on mathematics and programming by Biyuan Ding"
 
 # The subpath of your site, e.g. /blog, for generating urls
 baseurl: ""
@@ -27,7 +27,7 @@ navigation:
   url: /about/
 
 # Author information - author info at the bottom of the post
-author: "Ian Ding"
+author: "Biyuan Ding"
 author_url:  "https://constructivedoubts.com"
 
 # Social links in the site footer
