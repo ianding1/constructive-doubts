@@ -398,7 +398,7 @@ How is a face filled, then, the Skeptic asked at once? Ada said that the rule is
 - For a glue type to work, $$e$$ has to be an equivalence. For the move from $$1$$ to $$0$$, the article explained only the simplest case, in which the backing does not vary and the right side is fixed. The general case also needs the proof that going there and back changes nothing, and filling.
 - Under the rules of the previous article, function extensionality can be neither proved nor disproved, so it is often called the axiom of function extensionality. The example of the two sorting programs assumes that both have been written as machines in type theory, and that their results have been proved equal for every list of numbers.
 - In cubical type theory the univalence axiom is no longer an axiom, but a theorem that can be proved.
-- There is a remedy for the change described in "A small price". One can define another equality type for which the Clerk can again see for himself what happens when moving along $$\mathsf{refl}$$, and this type is equivalent to the equality type in the article.
+- There is a remedy for the change described in "A small price". It is possible to define another equality type for which the Clerk can again see for himself what happens when moving along $$\mathsf{refl}$$, and this type is equivalent to the equality type in the article.
 - Cubical type theory was proposed by Cyril Cohen, Thierry Coquand, Simon Huber and Anders Mörtberg, and was later added to Agda. Wherever this article says that the Clerk can compute something, it has been checked in Cubical Agda, and the proof is just a `refl`. The examples that the Clerk sends back are also real results.
 
 ## References

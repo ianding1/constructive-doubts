@@ -252,13 +252,13 @@ Doing the swap twice brings everything back, so this layer is the cyclic group $
 
 $$D=z_1+(-1)\,z_2=({\textcolor{red}{\blacksquare}}-{\textcolor{blue}{\blacksquare}})({\textcolor{blue}{\blacksquare}}-{\textcolor{green}{\blacksquare}})({\textcolor{red}{\blacksquare}}-{\textcolor{green}{\blacksquare}}).$$
 
-The Skeptic tries swapping red and blue. Then $$z_1$$ and $$z_2$$ change places, $$D$$ becomes $$-D$$, and the hand turns by one step, while $$D^2$$ stays the same. From the relations between roots and coefficients one can calculate that $$D^2=81$$, so $$D=\pm9$$. These two numbers are already in the bag, so the friends can ask about them without taking a root. Suppose the Clerk answers that $$D=9$$. Then the Skeptic has lost all the swaps, and 3 worlds are left (Figure 8, left). This is why Ben was able to rule out half of the worlds in the earlier game with rational numbers alone.
+The Skeptic tries swapping red and blue. Then $$z_1$$ and $$z_2$$ change places, $$D$$ becomes $$-D$$, and the hand turns by one step, while $$D^2$$ stays the same. From the relations between roots and coefficients, the friends calculate that $$D^2=81$$, so $$D=\pm9$$. These two numbers are already in the bag, so the friends can ask about them without taking a root. Suppose the Clerk answers that $$D=9$$. Then the Skeptic has lost all the swaps, and 3 worlds are left (Figure 8, left). This is why Ben was able to rule out half of the worlds in the earlier game with rational numbers alone.
 
 **Round two: remove the rotations.** No permutations are left for later, so there is no need to add first. They simply take $$z_1={\textcolor{red}{\blacksquare}}$$, and rotating gives $$z_2={\textcolor{blue}{\blacksquare}}$$ and $$z_3={\textcolor{green}{\blacksquare}}$$. Three rotations bring everything back, so this layer is the cyclic group $$C_3$$, and the root of unity to use is $$\omega$$, a cube root of $$1$$. After adding $$\omega$$ to the bag, they form
 
 $$t={\textcolor{red}{\blacksquare}}+\omega\,{\textcolor{blue}{\blacksquare}}+\omega^2\,{\textcolor{green}{\blacksquare}}.$$
 
-Each rotation turns the hand by one step, and $$t^3$$ does not change. From the relations between roots and coefficients, together with $$D=9$$, one can calculate that $$t^3=27\,\omega$$. The friends add its cube root $$3\sqrt[3]{\omega}$$, ask which mark the hand points to, and are left with 1 world (Figure 8, right).
+Each rotation turns the hand by one step, and $$t^3$$ does not change. From the relations between roots and coefficients, together with $$D=9$$, they calculate that $$t^3=27\,\omega$$. The friends add its cube root $$3\sqrt[3]{\omega}$$, ask which mark the hand points to, and are left with 1 world (Figure 8, right).
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/galois-theory-quintic/8.png" alt="Figure 8: Two dials remove two layers of permutations" loading="lazy">
@@ -370,11 +370,11 @@ $$x^5-x-1=0.$$
 
 It is hard to write its roots down directly, and there seems to be no way of checking 120 permutations. But as the Skeptic said earlier, there is no need to check them one by one. If a few permutations are undetectable, then everything obtained by doing them one after another is undetectable too. He only has to find two suitable ones.
 
-To find them, he uses a method that is common in mathematics. When a question about integers is difficult, choose a prime number and look only at the remainders after dividing by it. Then there are only finitely many numbers to consider. For division by 3, for example, there are only the remainders $$0,1,2$$. In such a small world many questions become easy. After finding something in the arithmetic of remainders, one tries to carry it back to the original integers.
+To find them, he uses a method that is common in mathematics. When a question about integers is difficult, choose a prime number and look only at the remainders after dividing by it. Then there are only finitely many numbers to consider. For division by 3, for example, there are only the remainders $$0,1,2$$. In such a small world many questions become easy. After finding something in the arithmetic of remainders, he tries to carry it back to the original integers.
 
 What carries a permutation back is **Dedekind's theorem**: if the five roots of the equation are still all different after taking remainders, then for each undetectable permutation found in the arithmetic of remainders, the group of the original equation contains a permutation with the same pattern of cycles. For example, if the five roots rotate in turn in the arithmetic of remainders, then the original group also contains a permutation that rotates the five roots in turn.
 
-So the Skeptic's plan is to choose some primes, find a permutation in the arithmetic of remainders for each, carry them back to the original equation, and see whether they generate all 120. There is no special rule for choosing the primes. One can try them in turn until the permutations found are enough. After a few trials, the Skeptic has settled on 2 and 5, which are enough for this equation and make the calculation simplest.
+So the Skeptic's plan is to choose some primes, find a permutation in the arithmetic of remainders for each, carry them back to the original equation, and see whether they generate all 120. There is no special rule for choosing the primes. He can try them in turn until the permutations found are enough. After a few trials, the Skeptic has settled on 2 and 5, which are enough for this equation and make the calculation simplest.
 
 Cleo finds this strange. A quintic has five roots, but there are only two remainders after dividing by 2, namely $$0$$ and $$1$$. How can five different roots fit?
 
@@ -465,7 +465,7 @@ So this quintic does have a solution in radicals.
 
 Cleo wants to see the root with her own eyes. Ben says that the method is the same as for the cubic, building one dial after another.
 
-He first adds a fifth root of unity $$\zeta$$, in order to remove the spacings. From $$\zeta$$ one can calculate $$\sqrt5$$, so the friends can ask whether the expression whose square is 45 is $$3\sqrt5$$ or $$-3\sqrt5$$, and the 20 worlds become 10. Then he takes a square root, adding $$\sqrt{10}$$, and 5 are left. Last, he takes a fifth root to remove the positions, and only 1 world remains. He writes out the result. One root of the equation is
+He first adds a fifth root of unity $$\zeta$$, in order to remove the spacings. From $$\zeta$$ he can calculate $$\sqrt5$$, so the friends can ask whether the expression whose square is 45 is $$3\sqrt5$$ or $$-3\sqrt5$$, and the 20 worlds become 10. Then he takes a square root, adding $$\sqrt{10}$$, and 5 are left. Last, he takes a fifth root to remove the positions, and only 1 world remains. He writes out the result. One root of the equation is
 
 $$\begin{aligned}\frac15\Big(&\sqrt[5]{25\,(-75+21\sqrt{10})}+\sqrt[5]{25\,(-75-21\sqrt{10})}\\+{}&\sqrt[5]{25\,(225+72\sqrt{10})}+\sqrt[5]{25\,(225-72\sqrt{10})}\Big),\end{aligned}$$
 
@@ -485,7 +485,7 @@ Ada organizes the whole process into a general method, which can be used to deci
 
 **Third, write the solution.** For each cyclic layer that is removed, build a dial and take one root. Add these radicals to the bag one by one, and the roots of the equation can be written in terms of them.
 
-In principle, all three steps can be carried out mechanically. If one follows fixed instructions, a result will always come out, and no inspiration is needed. So Galois theory does more than explain why there is no formula for the general quintic. For each particular equation, it also says whether there is a solution in radicals, and if there is, how to write it down.
+In principle, all three steps can be carried out mechanically. If somebody follows fixed instructions, a result will always come out, and no inspiration is needed. So Galois theory does more than explain why there is no formula for the general quintic. For each particular equation, it also says whether there is a solution in radicals, and if there is, how to write it down.
 
 The original claim turned out to be false, but the friends still got what they wanted. They had only hoped to show that every equation can be solved. Now they know which ones can be solved, which cannot, and why.
 

@@ -27,20 +27,20 @@ The Skeptic is still thinking about the seventeen million lines. Nobody has read
 
 > If nobody has understood a proof, nobody can know that it is correct.
 
-Ben agrees with him, and he shows them a proof that everybody can understand. It is more than two thousand years old, and it is the first one in Euclid's book on geometry. Euclid constructs a triangle with three equal sides. One begins with two points $$A$$ and $$B$$, and draws a circle around $$A$$ that passes through $$B$$, and a circle around $$B$$ that passes through $$A$$. The circles meet in a point $$C$$, and $$A$$, $$B$$ and $$C$$ are the corners of the triangle (Figure 1). One look at the drawing is enough, says Ben, and one sees why it is true.
+Ben agrees with him, and he shows them a proof that everybody can understand. It is more than two thousand years old, and it is the first one in Euclid's book on geometry. Euclid constructs a triangle with three equal sides. He begins with two points $$A$$ and $$B$$, and draws a circle around $$A$$ that passes through $$B$$, and a circle around $$B$$ that passes through $$A$$. The circles meet in a point $$C$$, and $$A$$, $$B$$ and $$C$$ are the corners of the triangle (Figure 1). A look at the drawing is enough, says Ben, and everybody sees why it is true.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/godel/1.png" alt="Figure 1: The first proof in Euclid's book" loading="lazy">
   <figcaption>Figure 1: The first proof in Euclid's book</figcaption>
 </figure>
 
-Here I know that the proof is correct, says the Skeptic, because I have understood it. But Cleo thinks that one can also find this out without understanding the proof. The Skeptic would like to see how this is possible.
+Here I know that the proof is correct, says the Skeptic, because I have understood it. But Cleo thinks that it is also possible to find this out without understanding the proof. The Skeptic would like to see how this is possible.
 
-One has to write down everything that one uses, says Ada, even the rules of reasoning. If nothing is left to the drawing or to common sense, the result is called a **formal system**. Then a proof can be checked mechanically, as Lean does it.
+We have to write down everything that we use, says Ada, even the rules of reasoning. If nothing is left to the drawing or to common sense, the result is called a **formal system**. Then a proof can be checked mechanically, as Lean does it.
 
 The friends turn to the Clerk, because this is exactly his work. He takes one of his books, the book of geometry, and reads out the first page to them. Every book of rules contains **axioms**, which are statements that are accepted without a proof, and it contains rules, which say how a new statement may be obtained from earlier ones. So a book of rules is the same as a formal system. A **proof** is a list of lines. Every line must be an axiom, or it must follow from earlier lines by one of the rules. The last line is the statement that has been proved.
 
-Ben gives him Euclid's proof, and the Clerk writes it down as a list of this kind (Figure 2). The first two lines say that the two circles exist. He finds an axiom for this, which says that there is a circle around every point through every other point. The third line says that the circles meet in a point $$C$$. Here the Clerk stops, and asks for the reason. One can see it in the drawing, says Ben. The Clerk replies that there is nothing about drawings in his book. He turns the pages for a while, until he finds an axiom for this line too. Euclid had used it without mentioning it.
+Ben gives him Euclid's proof, and the Clerk writes it down as a list of this kind (Figure 2). The first two lines say that the two circles exist. He finds an axiom for this, which says that there is a circle around every point through every other point. The third line says that the circles meet in a point $$C$$. Here the Clerk stops, and asks for the reason. You can see it in the drawing, says Ben. The Clerk replies that there is nothing about drawings in his book. He turns the pages for a while, until he finds an axiom for this line too. Euclid had used it without mentioning it.
 
 The rest is easy. $$C$$ lies on the circle around $$A$$, and all points on a circle have the same distance from its center, so $$AC=AB$$. In the same way, $$C$$ lies on the circle around $$B$$, so $$BC=AB$$. Finally, there is an axiom which says that two things are equal if they are both equal to a third one. This gives $$AC=BC$$, and so all three sides are equal.
 
@@ -51,9 +51,9 @@ The rest is easy. $$C$$ lies on the circle around $$A$$, and all points on a cir
 
 Cleo asks the Clerk whether the proof is correct, and he says that it is, because there is a reason for every line. Then she asks him whether he has understood it. The Clerk answers that this is not his job. He does not even have to know what a circle is. He only compares the lines with the book.
 
-So he knows that the proof is correct, and he has not understood it, says Cleo to the Skeptic. He was even more careful than we were. All of us had understood the proof, and none of us noticed that a reason was missing. The proof of the Riemann hypothesis is a list of the same kind. It is only much longer, and its book of rules is the one that is built into Lean. If one can check six lines in this way, one can also check seventeen million.
+So he knows that the proof is correct, and he has not understood it, says Cleo to the Skeptic. He was even more careful than we were. All of us had understood the proof, and none of us noticed that a reason was missing. The proof of the Riemann hypothesis is a list of the same kind. It is only much longer, and its book of rules is the one that is built into Lean. If he can check six lines in this way, a computer can check seventeen million.
 
-The Skeptic has to admit this, and he crosses out his sentence. But Ben is not satisfied. Now I know that the proof is correct, he says, but I still do not know **why** the Riemann hypothesis is true. This is another question, says Cleo, and you may have to wait for the answer. People have begun to look for the ideas in the seventeen million lines, and to write versions that one can read.
+The Skeptic has to admit this, and he crosses out his sentence. But Ben is not satisfied. Now I know that the proof is correct, he says, but I still do not know **why** the Riemann hypothesis is true. This is another question, says Cleo, and you may have to wait for the answer. People have begun to look for the ideas in the seventeen million lines, and to write versions that people can read.
 
 The Skeptic has noticed a word. Ben says that the hypothesis is **true**, but the Clerk can only say that it is **proved**, which means that there is a reason for every line. He asks whether this is the same. Cleo does not see a difference. If the rules are good, she says, then everything that is proved is true.
 
@@ -85,7 +85,7 @@ Then I have a statement for you, says the Skeptic, and it cannot have a proof in
 
 Cleo asks him why it cannot have a proof. Suppose that it had one, says the Skeptic. Then $$G$$ would be false, because it says that it has none. So the book would have proved something false, and nobody wants to have such a book. So there is no proof of $$G$$, the Skeptic goes on, and this is exactly what $$G$$ says. Therefore $$G$$ is true, and the book cannot prove it.
 
-Cleo does not accept this example. Her plan is about numbers, she says, and $$G$$ is about proofs. The Clerk looks for the word "proof" in the book of arithmetic, and he cannot find it. There are only numbers, addition and multiplication. So one cannot even write down $$G$$ in this book, says Cleo, and then it is no surprise that the book does not prove it.
+Cleo does not accept this example. Her plan is about numbers, she says, and $$G$$ is about proofs. The Clerk looks for the word "proof" in the book of arithmetic, and he cannot find it. There are only numbers, addition and multiplication. So nobody can even write down $$G$$ in this book, says Cleo, and then it is no surprise that the book does not prove it.
 
 ## Is it a statement about numbers?
 
@@ -102,7 +102,7 @@ But a proof is not just any text, says Ben. Somebody has to check whether it is 
 
 The same can be done with the numbers, says the Skeptic. To cut a long number into two parts, one divides it by a power of ten. The remainder is the number of $$B$$. The other part has to be the number of $$A$$ followed by the number of the arrow (Figure 4). In the figure, $$B$$ has five signs with three digits each, and so the power of ten is $$10^{15}$$.
 
-Ben asks what happens if $$B$$ is longer. The Skeptic replies that it is another power of ten in this case. The rule only says that **there is** a power of ten which cuts the line in the right place, and so one does not have to know the length of $$B$$ beforehand.
+Ben asks what happens if $$B$$ is longer. The Skeptic replies that it is another power of ten in this case. The rule only says that **there is** a power of ten which cuts the line in the right place, and so the length of $$B$$ does not have to be known beforehand.
 
 This calculation knows nothing about the meaning of the arrow, but the Clerk does not need the meaning either. The other rules can be turned into calculations in the same way. So if somebody asks whether a list of lines is a proof of a statement, this is a question about two numbers.
 
@@ -111,7 +111,7 @@ This calculation knows nothing about the meaning of the arrow, but the Clerk doe
   <figcaption>Figure 4: A rule of the book, applied to signs and to numbers</figcaption>
 </figure>
 
-Ada wants to know whether the book can really express these calculations, since it has only addition and multiplication. For a division this is enough, says the Skeptic. That $$17$$ divided by $$5$$ is $$3$$ with the remainder $$2$$ can be written as $$17=5\times 3+2$$. But there is no sign for "power of ten" in the book, and a proof can have any number of lines. For both of these one needs an idea by Gödel, which is explained in the appendix. The result is a statement about two numbers $$p$$ and $$s$$. It says that $$p$$ is the number of a proof, and that this proof proves the statement with the number $$s$$. It is very long, but it contains nothing except numbers, addition, multiplication, and words such as "there is" and "for every".
+Ada wants to know whether the book can really express these calculations, since it has only addition and multiplication. For a division this is enough, says the Skeptic. That $$17$$ divided by $$5$$ is $$3$$ with the remainder $$2$$ can be written as $$17=5\times 3+2$$. But there is no sign for "power of ten" in the book, and a proof can have any number of lines. Both of these need an idea by Gödel, which is explained in the appendix. The result is a statement about two numbers $$p$$ and $$s$$. It says that $$p$$ is the number of a proof, and that this proof proves the statement with the number $$s$$. It is very long, but it contains nothing except numbers, addition, multiplication, and words such as "there is" and "for every".
 
 Then the book can also say that a statement has a proof, says the Skeptic. It says that there is such a number $$p$$. And if there is no such number, the statement has no proof (Figure 5).
 
@@ -145,7 +145,7 @@ The Skeptic crosses out Cleo's sentence. $$G$$ is a statement about numbers, it 
 
 The friends do not give up so quickly. You have only found a missing page, says Cleo to the Skeptic, and a missing page can be added. She writes a new sentence below the old one:
 
-> The book of arithmetic becomes complete if one adds the missing pages.
+> The book of arithmetic becomes complete if the missing pages are added.
 
 She begins with $$G$$. They know that it is true, so she takes a copy of the book of arithmetic and writes $$G$$ into it as a new axiom. Now $$G$$ has a proof, and this proof has only one line. What do you say now, she asks.
 
@@ -153,7 +153,7 @@ The Skeptic asks for the new book. $$G$$ says something only about the proofs in
 
 Cleo adds $$G_2$$ as well, and the Skeptic comes back with $$G_3$$ (Figure 7). Ben remarks that they could go on like this without end, and each time there would be another page missing.
 
-Then I will add all of them at once, says Cleo. She writes down a rule which says that $$G$$, $$G_2$$, $$G_3$$ and so on are all axioms. For any given line, one can find out whether it is one of these statements, so proofs can still be checked with this book. But the Skeptic remarks that this is again a book, and he writes down a statement for this one too.
+Then I will add all of them at once, says Cleo. She writes down a rule which says that $$G$$, $$G_2$$, $$G_3$$ and so on are all axioms. For any given line, the Clerk can find out whether it is one of these statements, so proofs can still be checked with this book. But the Skeptic remarks that this is again a book, and he writes down a statement for this one too.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/godel/7.png" alt="Figure 7: Every new book has a statement of its own that it cannot prove" loading="lazy">
@@ -192,13 +192,13 @@ The friends look for a gap in these steps. If one of the steps fails for a certa
   <figcaption>Figure 8: Three books that are complete, and what is missing in each of them</figcaption>
 </figure>
 
-Ben has found his gap in the last step. It works only if the book does not contradict itself, and so he has written a book that does. One of its axioms is $$0=1$$. From this contradiction every statement can be proved, and $$G$$ can be proved too. So no statement is undecidable in Ben's book. But it also proves that $$2+2=5$$, says the Skeptic. If a book proves everything, one does not learn anything from its proofs.
+Ben has found his gap in the last step. It works only if the book does not contradict itself, and so he has written a book that does. One of its axioms is $$0=1$$. From this contradiction every statement can be proved, and $$G$$ can be proved too. So no statement is undecidable in Ben's book. But it also proves that $$2+2=5$$, says the Skeptic. If a book proves everything, nobody learns anything from its proofs.
 
-Ada has looked at the second step, where a proof has to be checked. For this one must be able to recognize the axioms. On the first page of Ada's book it says: "Every true statement about numbers is an axiom." This book never contradicts itself, and every true statement has a proof in it, which consists of a single line.
+Ada has looked at the second step, where a proof has to be checked. For this, the Clerk must be able to recognize the axioms. On the first page of Ada's book it says: "Every true statement about numbers is an axiom." This book never contradicts itself, and every true statement has a proof in it, which consists of a single line.
 
 The Skeptic asks her whether "every even number greater than $$2$$ is the sum of two prime numbers" is an axiom of this book. Ada says that it is an axiom if it is true. The Skeptic replies that this was what he wanted to find out from the book. So nobody can check a proof with it.
 
-Cleo has thought about the first step. $$G$$ talks about proofs, and for this the rules had to be turned into calculations with addition and multiplication. So she has left out multiplication in her book. She has also found a method by which every statement in this book can be either proved or disproved. The Skeptic tries to write down $$G$$ in Cleo's book, and he does not succeed. With addition alone, one cannot describe how a proof is checked. But what else can one say in this book, he asks. One can say that $$2+2=4$$, or that every number is even or odd. But one cannot multiply two arbitrary numbers, and so one cannot even say what a prime number is.
+Cleo has thought about the first step. $$G$$ talks about proofs, and for this the rules had to be turned into calculations with addition and multiplication. So she has left out multiplication in her book. She has also found a method by which every statement in this book can be either proved or disproved. The Skeptic tries to write down $$G$$ in Cleo's book, and he does not succeed. With addition alone, he cannot describe how a proof is checked. But what else can one say in this book, he asks. Cleo can say that $$2+2=4$$, or that every number is even or odd. But she cannot multiply two arbitrary numbers, and so she cannot even say what a prime number is.
 
 The friends have found three real gaps, and the Skeptic has to admit that the word "every" was too much. But your books are not of much use, he says. Ben's book proves everything, nobody can check a proof with Ada's book, and most of mathematics is missing in Cleo's book. As soon as a book is good enough for mathematics, $$G$$ comes back. Ben would like to know what "good enough" means. So the Skeptic turns to a new page and writes down exactly which three conditions a book has to satisfy (Figure 9):
 
@@ -213,7 +213,7 @@ This is **Gödel's first incompleteness theorem**, which Kurt Gödel published i
 
 Lean is not a book from 1931, says Cleo. It is a modern program, and perhaps the theorem does not apply to it.
 
-The Skeptic asks her three questions. First he asks whether the rules of Lean are consistent, and Cleo says that everybody believes this. Then he asks whether one can recognize its axioms mechanically. Of course, says Cleo, this is what the program was made for. And finally he asks whether it contains the natural numbers, with addition and multiplication. Cleo has to say yes for the third time. So all three conditions are satisfied, says the Skeptic. Then there is a statement of this kind for Lean too, and Lean can neither prove nor disprove it.
+The Skeptic asks her three questions. First he asks whether the rules of Lean are consistent, and Cleo says that everybody believes this. Then he asks whether its axioms can be recognized mechanically. Of course, says Cleo, this is what the program was made for. And finally he asks whether it contains the natural numbers, with addition and multiplication. Cleo has to say yes for the third time. So all three conditions are satisfied, says the Skeptic. Then there is a statement of this kind for Lean too, and Lean can neither prove nor disprove it.
 
 Cleo still has some hope, because the computers become faster every year, and AI becomes more intelligent. But the Skeptic says that this does not help. They can find a proof sooner, but only if there is one.
 
@@ -225,7 +225,7 @@ Cleo has to accept the theorem, but she does not think that it is important. The
 
 The Skeptic turns back many pages in his notebook, to a question that is older than Gödel's theorem. It is about the sizes of infinite sets, he says. Are there more points on a line than natural numbers?
 
-Ben asks how one can compare them, if both of them are infinite. Ada explains that one arranges them in pairs. There are as many even numbers as natural numbers, for example, because one can put $$0$$ together with $$0$$, $$1$$ with $$2$$, $$2$$ with $$4$$, and so on, and nothing is left over on either side. Georg Cantor discovered that this does not work for the natural numbers and the points on a line. Whatever pairs one makes, some points are left over. So there are more points than numbers.
+Ben asks how they can be compared, if both of them are infinite. Ada explains that they are arranged in pairs. There are as many even numbers as natural numbers, for example, because we can put $$0$$ together with $$0$$, $$1$$ with $$2$$, $$2$$ with $$4$$, and so on, and nothing is left over on either side. Georg Cantor discovered that this does not work for the natural numbers and the points on a line. Whatever pairs we make, some points are left over. So there are more points than numbers.
 
 Then the Skeptic asks whether there is a set whose size lies between these two. The **continuum hypothesis** says that there is none. When David Hilbert made a list of the most important open problems in the year 1900, he put this question first. So mathematicians have really asked it, and it is undecidable. It cannot be written in the book of arithmetic, which is only about numbers. But there is another book, the book of sets, which contains the usual axioms about sets, and this book can neither prove the continuum hypothesis nor disprove it.
 
@@ -261,7 +261,7 @@ The same has been done for the continuum hypothesis, says the Skeptic, although 
 
 Cleo has to cross out her sentence. But she reminds the Skeptic of the list that she read out at the beginning. The Riemann hypothesis is not undecidable, she says, and neither are the other problems on this list, because Lean has accepted a proof for each of them. The Skeptic agrees. But could you have promised this before the proofs were found, he asks. She could not, and she cannot promise it for the next problem either.
 
-So Cleo takes the notebook, and in her very first claim she crosses out the word "every". Then she says that she can live with a few gaps. What matters is that one can rely on the rest. If a theorem prover has accepted a proof, there is no doubt any more, and this was never possible before. She writes down another claim:
+So Cleo takes the notebook, and in her very first claim she crosses out the word "every". Then she says that she can live with a few gaps. What matters is that she can rely on the rest. If a theorem prover has accepted a proof, there is no doubt any more, and this was never possible before. She writes down another claim:
 
 > Whatever a theorem prover has accepted is certain.
 
@@ -271,7 +271,7 @@ The Skeptic does not like the word "certain", and he looks for something that co
 
 Perhaps the last line of a proof does not say what you think it says, he begins. Then we read it, says Ada, together with the definitions that it uses. This is much less to read than seventeen million lines.
 
-Perhaps there is a mistake in the program, says the Skeptic. Lean was written by people, and people make mistakes. Cleo knows this, because she has built many machines herself. Mistakes have indeed been found in Lean, she says, and they have been corrected. But there are several other programs, written by different people, and one can give the same proof to all of them. For the Riemann hypothesis, they all came to the same result.
+Perhaps there is a mistake in the program, says the Skeptic. Lean was written by people, and people make mistakes. Cleo knows this, because she has built many machines herself. Mistakes have indeed been found in Lean, she says, and they have been corrected. But there are several other programs, written by different people, and the same proof can be given to all of them. For the Riemann hypothesis, they all came to the same result.
 
 But all these programs use the same rules, says the Skeptic. Perhaps the rules lead to a contradiction. Then everything can be proved with them, even that $$0=1$$. Every program would accept such a proof, because no rule has been broken.
 
@@ -283,7 +283,7 @@ Then it is not enough to look at the rules, says Cleo. We need a proof that they
 
 The Skeptic has an old entry about this too. About a hundred years ago, Hilbert wanted to write down all of mathematics as a book of rules, and he wanted a proof that this book never leads to a contradiction. Next to the entry it says that the proof is still owed. And how do you want to write down your statement, he asks. The book of arithmetic talks about numbers, and it has no word for "consistent", or even for "book".
 
-You have shown us yourself how to do this, says Ada. Proofs are numbers. A book is consistent if there is no proof of $$0=1$$ in it, because from a contradiction one could prove this line too. So we write that no number is the number of a proof of $$0=1$$. Inside the book, this is a statement about numbers like all the others. But we are looking at the book from outside, and we know what the numbers stand for, so we can read it as "this book is consistent" (Figure 12).
+You have shown us yourself how to do this, says Ada. Proofs are numbers. A book is consistent if there is no proof of $$0=1$$ in it, because this line could be proved from a contradiction too. So we write that no number is the number of a proof of $$0=1$$. Inside the book, this is a statement about numbers like all the others. But we are looking at the book from outside, and we know what the numbers stand for, so we can read it as "this book is consistent" (Figure 12).
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/godel/12.png" alt="Figure 12: The same fact, inside the book and outside it" loading="lazy">
@@ -327,15 +327,15 @@ The Skeptic says that he already has a book of this kind. He puts Ben's book on 
 
 Cleo has to cross out her claim. But now Ben does not understand why the theorem should be important. The book of arithmetic cannot prove that it is consistent, he says, and this looked like bad news. But the Skeptic has just shown that such a proof would be worth nothing, even if we had it. So what have we lost?
 
-Ada says that one has to look at what Hilbert wanted. He did not want a book to prove something about itself. He wanted to have a small and simple book, whose axioms nobody doubts, and this small book should prove that a large one is consistent. Such a proof would really help, because one trusts the small book already. So the question is not what a book says about itself, but whether we have a reason to trust it.
+Ada says that they have to look at what Hilbert wanted. He did not want a book to prove something about itself. He wanted to have a small and simple book, whose axioms nobody doubts, and this small book should prove that a large one is consistent. Such a proof would really help, because everybody trusts the small book already. So the question is not what a book says about itself, but whether we have a reason to trust it.
 
 This is what we have lost, says the Skeptic, because the theorem shows that Hilbert's plan does not work for the book of arithmetic. Suppose that a small book proves that the book of arithmetic is consistent, and that everything in the small book is also contained in the book of arithmetic. Then we can copy the proof, line by line, into the book of arithmetic. So the book of arithmetic would prove that it is consistent, and you have just seen that it cannot do this. If the whole book is not able to prove it, then a small part of it is not able to do it either.
 
 Cleo asks how mathematicians can know at all that the book of arithmetic is consistent. Ada gives her the usual reason. The axioms are true for the natural numbers, she says, and so everything that follows from them is true for the natural numbers too. But $$0=1$$ is not true for them, and therefore it cannot be proved. The friends find this convincing.
 
-The Skeptic asks in which book this argument is written. It cannot be the book of arithmetic, and Ada has to agree. The argument talks about all the natural numbers together, and about what is true for them, and for this one needs the axioms about sets. For Lean it is similar, she says. There is a proof that the rules of Lean are consistent if a certain system of axioms about sets is consistent. The Skeptic repeats the word "if". He asks her how she knows that the axioms about sets do not lead to a contradiction.
+The Skeptic asks in which book this argument is written. It cannot be the book of arithmetic, and Ada has to agree. The argument talks about all the natural numbers together, and about what is true for them, and this requires the axioms about sets. For Lean it is similar, she says. There is a proof that the rules of Lean are consistent if a certain system of axioms about sets is consistent. The Skeptic repeats the word "if". He asks her how she knows that the axioms about sets do not lead to a contradiction.
 
-This time the friends have no answer. They could write a third book, which proves that the second one is consistent, but then the Skeptic would ask the same question about the third one, and this would never come to an end. So at some point one has to trust a book of rules, although one cannot prove that it is consistent without trusting another book. This holds for the rules of Lean too. Cleo looks at her claim that whatever a theorem prover has accepted is certain, and she does not know whether she should cross it out.
+This time the friends have no answer. They could write a third book, which proves that the second one is consistent, but then the Skeptic would ask the same question about the third one, and this would never come to an end. So at some point they have to trust a book of rules, although they cannot prove that it is consistent without trusting another book. This holds for the rules of Lean too. Cleo looks at her claim that whatever a theorem prover has accepted is certain, and she does not know whether she should cross it out.
 
 ## Are the computer proofs worth nothing, then?
 
@@ -343,13 +343,13 @@ Now it is the Skeptic who makes a claim. He points to the list that Cleo read ou
 
 > No proof that Lean has accepted is certain, and so these proofs are worth nothing.
 
-You have always asked us for proofs, says Cleo, and now you owe us one. She puts the six lines about Euclid's triangle in front of him, and asks him which of these lines is wrong. The Skeptic reads them once more, and he has no objection to any of them. If one accepts the axioms, he says, then $$AC$$ and $$BC$$ are equal.
+You have always asked us for proofs, says Cleo, and now you owe us one. She puts the six lines about Euclid's triangle in front of him, and asks him which of these lines is wrong. The Skeptic reads them once more, and he has no objection to any of them. If we accept the axioms, he says, then $$AC$$ and $$BC$$ are equal.
 
 It is the same with the proof of the Riemann hypothesis, says Cleo. Gödel's first theorem says that for some statements there is no such list of lines. It does not damage the proofs that we have.
 
-If one accepts the axioms, repeats the Skeptic. But you have no proof that they never lead to a contradiction. If somebody finds one, all your proofs are lost.
+If we accept the axioms, repeats the Skeptic. But you have no proof that they never lead to a contradiction. If somebody finds one, all your proofs are lost.
 
-They are not lost, says Ada, because we know what people did when such things happened. Euclid had used an axiom without mentioning it, and for a long time hardly anybody noticed this. When it was noticed, nobody gave up the triangle. The axiom was added to the book, and the proof was still correct. In Frege's book, one axiom said too much. It said that there is a set for every property that one can think of, and from this Russell obtained his contradiction. Mathematicians replaced it by more careful axioms. After this, one could still prove that $$2+2=4$$, and that there are infinitely many prime numbers. So a contradiction would be bad for the rules, but probably not for the Riemann hypothesis. We would have to check its proof again with better rules.
+They are not lost, says Ada, because we know what people did when such things happened. Euclid had used an axiom without mentioning it, and for a long time hardly anybody noticed this. When it was noticed, nobody gave up the triangle. The axiom was added to the book, and the proof was still correct. In Frege's book, one axiom said too much. It said that there is a set for every property that anybody can think of, and from this Russell obtained his contradiction. Mathematicians replaced it by more careful axioms. After this, they could still prove that $$2+2=4$$, and that there are infinitely many prime numbers. So a contradiction would be bad for the rules, but probably not for the Riemann hypothesis. We would have to check its proof again with better rules.
 
 The Skeptic repeats the word "probably". Cleo replies that mathematicians have worked with the axioms of today for about a hundred years, and no contradiction has turned up. The Skeptic says that this is not a proof. Cleo agrees with him, but she thinks that it is a good reason, and the Skeptic cannot deny this. So he crosses out his claim, and writes a more careful one:
 
@@ -392,7 +392,7 @@ The Skeptic has nothing to object to this. But it is not everything that we have
 
 > A proof shows that a statement follows from the rules of a book. If the book is consistent and good enough for mathematics, it does not settle every question, and it cannot prove that it is consistent.
 
-The Skeptic reads it twice, and he agrees. But then he puts a small mark next to the words "if the book is consistent", and writes that a proof is still owed. Cleo says that this mark will probably stay there, and the Skeptic asks her whether she minds this. She does not. For two thousand years, people worked with Euclid's book, although not every axiom was written down in it, she says, and they found out a great deal. The Skeptic asks what they will do if somebody finds a contradiction in the rules of today. Then we will repair the rules, says Cleo, as it was done before. One can live with this.
+The Skeptic reads it twice, and he agrees. But then he puts a small mark next to the words "if the book is consistent", and writes that a proof is still owed. Cleo says that this mark will probably stay there, and the Skeptic asks her whether she minds this. She does not. For two thousand years, people worked with Euclid's book, although not every axiom was written down in it, she says, and they found out a great deal. The Skeptic asks what they will do if somebody finds a contradiction in the rules of today. Then we will repair the rules, says Cleo, as it was done before. We can live with this.
 
 The Skeptic thinks about it. He can live with it as well, he says, as long as he may keep his notebook.
 
@@ -435,7 +435,7 @@ The powers of ten, which we need for cutting a line into two parts, can be descr
 
 The work of the Clerk can be described with a sheet too. It contains all his intermediate results, every one of them follows from the earlier ones by a single step, and at the end it says "accepted". The article on [P versus NP]({% post_url 2026-12-25-p-versus-np %}) uses a sheet of this kind too.
 
-But the book talks only about numbers, so the whole sheet has to become a number, and it must be possible to read the entries again. If we simply wrote them one after another, we would need powers of $$10$$ in order to find an entry, and powers are what we wanted to explain. Gödel found another way, which uses remainders. For every list of numbers, one can find two numbers $$c$$ and $$d$$, such that the entries of the list are the remainders when $$c$$ is divided by $$d+1$$, by $$2d+1$$, by $$3d+1$$, and so on.
+But the book talks only about numbers, so the whole sheet has to become a number, and it must be possible to read the entries again. If we simply wrote them one after another, we would need powers of $$10$$ in order to find an entry, and powers are what we wanted to explain. Gödel found another way, which uses remainders. For every list of numbers, there are two numbers $$c$$ and $$d$$, such that the entries of the list are the remainders when $$c$$ is divided by $$d+1$$, by $$2d+1$$, by $$3d+1$$, and so on.
 
 For example, the list $$1,3,9$$ is contained in the numbers $$c=484$$ and $$d=6$$ (Figure 16). If we divide $$484$$ by $$7$$, by $$13$$ and by $$19$$, the remainders are $$1$$, $$3$$ and $$9$$.
 
@@ -450,7 +450,7 @@ To read an entry, we need only one division with a remainder, and we have seen t
 
 - **The proofs of the Riemann hypothesis.** The first proof was released on November 20, 2026 by the mathematician Levent Alpöge, who had developed it together with the AI model Claude. On the next day, the organizations behind Lean and its mathematical library confirmed that the statement and the proof are correct. OpenAI released its papers on arithmetic tensor geometry on December 12. They prove the extended Riemann hypothesis, which contains the ordinary one as a special case.
 - **The rules of Lean.** The Clerk's proof about the triangle is simplified. Lean is based on type theory, in which proofs look different, but for Gödel's theorems this does not matter. Type theory is explained in the articles on [this site]({% post_url 2026-12-25-type-theory-1-equality-and-univalence %}). That the rules of Lean are consistent, if certain axioms about sets are consistent, was proved by Mario Carneiro in 2019. These are the usual axioms, together with some stronger ones.
-- **Gödel's numbers.** There was no UTF-8 in 1931, so Gödel had to invent his own way of turning lines into numbers. It uses products of prime numbers. Any other way will do, as long as the text can be recovered from the number by a calculation. In UTF-8, many signs need several numbers in a row. The arrow in Figure 4 is stored as $$226$$, $$134$$ and $$146$$. If the line $$A$$ contains an arrow itself, one puts it in brackets, so that it is clear where it ends.
+- **Gödel's numbers.** There was no UTF-8 in 1931, so Gödel had to invent his own way of turning lines into numbers. It uses products of prime numbers. Any other way will do, as long as the text can be recovered from the number by a calculation. In UTF-8, many signs need several numbers in a row. The arrow in Figure 4 is stored as $$226$$, $$134$$ and $$146$$. If the line $$A$$ contains an arrow itself, it is put in brackets, so that it is clear where it ends.
 - **That $$G$$ cannot be disproved.** In the article, this follows because the book does not prove anything false about numbers, which is more than consistency. In 1936, John Barkley Rosser found a slightly different statement, for which consistency is enough. The theorem in the article is stated in this form.
 - **Enough arithmetic.** For the first theorem, a few simple axioms about addition and multiplication are sufficient. The second theorem needs somewhat more, for example proofs by induction. That the arithmetic of addition alone has a complete book was proved by Mojżesz Presburger in 1929.
 - **The continuum hypothesis.** The results of Gödel and Cohen assume that the axioms about sets are consistent. Whether the hypothesis is true is a question on which mathematicians do not agree. For $$G$$, everybody knows which numbers are meant, but for sets it is not clear that one of the many models is the right one.
