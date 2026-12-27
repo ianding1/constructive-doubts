@@ -28,5 +28,8 @@
             <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
         </div>
     </footer>
+{% if jekyll.environment == "production" %}
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f1be086d71954d0cb97ead62331277f7"}'></script><!-- End Cloudflare Web Analytics -->
+{% endif %}
 </body>
 </html>
