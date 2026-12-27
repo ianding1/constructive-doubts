@@ -176,26 +176,32 @@ So for every statement, Cleo asks **where** the ball has to be, so that the mach
   <figcaption>Figure 10: &quot;P or not P&quot; cannot be confirmed at the point 0</figcaption>
 </figure>
 
-In Ben's circle, the word "line" got a new meaning, and now the word "true" gets one, says Ada. A statement is true in Cleo's world if the machine can confirm it wherever the ball lies. So its region has to be the whole line. Ben wants to see an example, and Ada takes "not ($$P$$ and not $$P$$)". The ball is never on the right and on the left at the same time. The machine knows this without any measurement, and so it can confirm this statement everywhere.
+In Ben's circle, the word "line" got a new meaning, and now the word "true" gets one, says Ada. A statement is true in Cleo's world if the machine can confirm it wherever the ball lies. So its region has to be the whole line. Ben wants to see an example, and Ada takes "not ($$P$$ and not $$P$$)". The ball is never on the right and on the left at the same time. The machine knows this without any measurement, and so it can confirm this statement everywhere. It could do the same for every other statement in the place of $$P$$, because a statement and its opposite never hold together.
 
 Then the Clerk reads out Cleo's rules one after another, and they check them as they have checked the axioms of geometry. They find that a rule never leads from true statements to one that is not true. So everything that can be proved with Cleo's rules is true in this world. But "$$P$$ or not $$P$$" is not true in it, because its region has a gap. So it cannot be proved with Cleo's rules. The program for the labels does not exist, and the two books are really different.
 
-Is my rule false in your world, asks Ben. To find this out, he puts "not" in front of "$$P$$ or not $$P$$", and looks for the places where the machine can confirm this. It cannot be on the right or on the left, because there the machine confirms "$$P$$ or not $$P$$". Only the point $$0$$ is left. But no measurement can show that the ball lies exactly there. So the machine can confirm "not ($$P$$ or not $$P$$)" nowhere. I have never called your rule false, says Cleo. I only cannot prove it.
+So my rule is false in this world, says Ben, and he does not like such a world. It is not false, says Ada. There is only no proof of it. If you want to say that it is false, you have to prove the opposite, which is "not ($$P$$ or not $$P$$)".
 
-Now they can write down how the two books are related (Figure 11). With Cleo's rules one can prove less, but for the same reason they have more models. Ben's rules hold for the two values true and false. Cleo's rules hold for these two values too, and they also hold for the regions on the line. If one adds the law of excluded middle to Cleo's book, one loses the regions and keeps the two values.
+Ben tries it. The opposite says that neither $$P$$ nor "not $$P$$" holds. So "not $$P$$" would hold, because $$P$$ does not hold. And "not (not $$P$$)" would hold too, because "not $$P$$" does not hold. But then a statement and its opposite would hold together, and they have just seen that this never happens. The machine can confirm this everywhere, without any measurement. So in Cleo's world one can prove that the opposite of Ben's rule does not hold.
+
+Then I have won, says Ben. If the opposite does not hold, then my rule holds. Cleo does not allow this last step in her book. What they have proved is "not not ($$P$$ or not $$P$$)", and for Cleo this is not the same as "$$P$$ or not $$P$$". Suppose that the ball lies exactly at $$0$$. The machine knows that nobody will ever refute Ben's rule, and so it can confirm the statement with "not not". But it still cannot give a label, and so it cannot confirm the statement without "not not".
+
+Ben finds this very subtle, and Cleo reminds him of his two numbers. From his proof, she can learn that it is impossible that there are no such numbers. This is the statement with "not not", and she accepts it. But "there are such numbers" says more in her book, because then she must get the numbers. So I have never called your result false, she says, and your rule is not false either. There are only statements for which I can prove "not not $$P$$", and I cannot prove $$P$$.
+
+So in Cleo's book, one can never use "$$P$$ or not $$P$$", says the Skeptic. One can use it quite often, says Cleo. Is $$91$$ a prime number, or is it not? Her machine divides $$91$$ by all the smaller numbers, and it finds that $$91=7\cdot13$$. So it gives her the label "second", and it could do the same for every other number. For such statements, she can prove Ben's rule. But for the position of the ball, the machine cannot always give a label. She only refuses to have a rule for **all** statements, because then she would get labels that nobody has calculated.
+
+Now they can write down how the two books are related (Figure 11). With Cleo's rules one can prove less, but for the same reason they have more models. Her rules hold for the regions on the line, and they also hold for the two values true and false, with which Ben had begun. Ben's rules hold for the two values, but not for the regions.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/models/11.png" alt="Figure 11: With fewer rules, one can prove less, but there are more models" loading="lazy">
   <figcaption>Figure 11: With fewer rules, one can prove less, but there are more models</figcaption>
 </figure>
 
-So in Cleo's book, one can never say "$$P$$ or not $$P$$", says the Skeptic. One can say it quite often, says Cleo. Is $$91$$ a prime number, or is it not? Her machine divides $$91$$ by all the smaller numbers, and it finds that $$91=7\cdot13$$. So it gives her the label "second", and it could do the same for every other number. For such statements, she can prove Ben's rule. But for the position of the ball, the machine cannot always give a label. She only refuses to have a rule for **all** statements, because then she would get labels that nobody has calculated.
-
-Ben would like to have his proofs checked by a computer too, and for this he needs Cleo's book. So he wants to write his rule into it as an axiom. The Skeptic warns him that the book will break if one adds something that does not belong there. This can be checked too, says Ada. There is also a model of type theory in which the law of excluded middle holds, and so it does not lead to a contradiction. Many people who work with Lean add it in this way.
+Ben would like to have his proofs checked by a computer too, and for this he needs Cleo's book. So he wants to write his rule into it as an axiom. The Skeptic warns him that the book will break if one adds something that Cleo cannot prove. But they have just seen that nobody can refute the rule, says Ada, and there is also a model of type theory in which it holds. So it does not lead to a contradiction. Many people who work with Lean add it in this way.
 
 But then you have to pay for it, says Cleo to Ben. With the axiom, there is a name for the program that finds the labels, but nobody has written this program. When the machine arrives at the name, it stops, and it does not know what to do next. This is the same place at which the two numbers were lost.
 
-Ben does not need the numbers, and Cleo does. But this is no reason for a dispute any more. If Ben shows her a proof, they only have to check whether his rule has been used in it. Then both of them know whether Cleo has to accept the proof, and what she can do with it. The Skeptic has to cross out his sentence.
+Ben does not need the numbers, and Cleo does. But this is no reason for a dispute any more. If Ben shows her a proof, they only have to check whether his rule has been used in it. If it has not been used, Cleo accepts the proof and lets it run as a program. If it has been used, both of them know at which place the program would stop. The Skeptic has to cross out his sentence.
 
 ## Can a book be about nothing?
 
@@ -276,7 +282,7 @@ In the article, the friends check Cleo's rules for the regions on the line, and 
 
 A statement holds in the model if its region is the whole line. Let us check the most important rule of logic. If $$A$$ holds, and "if $$A$$, then $$B$$" holds, then $$B$$ should hold as well. The region of $$A$$ is the whole line, and every point of $$A$$ is also a point of $$B$$. So the region of $$B$$ is the whole line too.
 
-There is another famous law which does not hold for the regions. It says that $$A$$ follows from "not not $$A$$". Let $$A$$ be the statement whose region is the line without the point $$0$$. The largest open region that has nothing in common with it is empty, because a single point is not an open region. So "not $$A$$" gets the empty region, and "not not $$A$$" gets the whole line. But the region of $$A$$ is not the whole line.
+The article says that "not not $$A$$" is not the same as $$A$$ in this model. Here is an example with regions. Let $$A$$ be the statement whose region is the line without the point $$0$$. The largest open region that has nothing in common with it is empty, because a single point is not an open region. So "not $$A$$" gets the empty region, and "not not $$A$$" gets the whole line. But the region of $$A$$ is not the whole line.
 
 In 1938, Alfred Tarski proved that the line is a perfect test for Cleo's logic. A statement that is built from letters such as $$P$$ and $$Q$$ with "and", "or", "not" and "if" has a proof in intuitionistic logic exactly if it holds for all the open regions of the line.
 
