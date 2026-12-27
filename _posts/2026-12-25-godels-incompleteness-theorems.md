@@ -100,7 +100,7 @@ Then we can write these numbers one after another, says the Skeptic, and every s
 
 But a proof is not just any text, says Ben. Somebody has to check whether it is correct. The Clerk remarks that he does not have to understand the lines for this. He only compares signs, and he shows them the rule that he uses most often. When he has a line $$A$$ and a line $$A\to B$$, which means "if $$A$$, then $$B$$", he may write down the line $$B$$. For this he looks whether the second line really begins with $$A$$ and an arrow. Then he removes this beginning, and what is left is $$B$$.
 
-The same can be done with the numbers, says the Skeptic. To cut a long number into two parts, one divides it by a power of ten. The remainder is the number of $$B$$. The other part has to be the number of $$A$$ followed by the number of the arrow (Figure 4). In the figure, $$B$$ has five signs with three digits each, and so the power of ten is $$10^{15}$$.
+The same can be done with the numbers, says the Skeptic. To cut a long number into two parts, we divide it by a power of ten. The remainder is the number of $$B$$. The other part has to be the number of $$A$$ followed by the number of the arrow (Figure 4). In the figure, $$B$$ has five signs with three digits each, and so the power of ten is $$10^{15}$$.
 
 Ben asks what happens if $$B$$ is longer. The Skeptic replies that it is another power of ten in this case. The rule only says that **there is** a power of ten which cuts the line in the right place, and so the length of $$B$$ does not have to be known beforehand.
 
