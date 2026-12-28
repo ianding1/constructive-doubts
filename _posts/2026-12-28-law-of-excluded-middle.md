@@ -140,7 +140,7 @@ The Skeptic explains that he did not want to find a room, and that he only wante
 
 ## Appendix: the machine
 
-The Clerk and his pile are an example of an abstract machine with a stack, and the slips with a blank are the usual way to draw such a stack. Here we use a very small machine of this kind, which is due to Jean-Louis Krivine. Its programs are written in the lambda calculus, in which $$\lambda x.\,t$$ is the function that receives $$x$$ and gives back $$t$$. In this machine, all slips have the same form $$\underline{\hspace{2em}}\;u$$, which means that a function is going to be filled in, and that it will receive the input $$u$$. So it is enough to write down $$u$$.
+The Clerk and his pile are an abstract machine, and the pile is what programmers call a **stack**. Here we use a very small machine of this kind, which is due to Jean-Louis Krivine. Its programs are written in the lambda calculus, in which $$\lambda x.\,t$$ is the function that receives $$x$$ and gives back $$t$$. In this machine, all slips have the same form $$\underline{\hspace{2em}}\;u$$, which means that a function is going to be filled in, and that it will receive the input $$u$$. So it is enough to write down $$u$$.
 
 The state of the machine consists of a program $$t$$ and a pile $$\pi$$, and we write it as $$\langle t \mid \pi\rangle$$. We write $$u\cdot\pi$$ for the pile that has $$u$$ on the top and $$\pi$$ below it. The machine has four rules.
 
