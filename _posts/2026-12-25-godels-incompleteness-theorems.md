@@ -22,7 +22,7 @@ Ben likes the idea, although he would prefer an office that also explains the an
 It works like any other office, says Cleo. A customer comes in, writes a statement on a form, and hands in the application. The machine looks for a proof, and what it finds goes to the Clerk. He has two stamps. If there is a proof of the statement in front of him, he stamps the application **"proved"**. If there is a proof of the opposite, he stamps it **"disproved"** (Figure 1).
 
 <figure>
-  <img src="{{ site.baseurl }}/images/posts/godel/1.png" alt="Figure 1: The way of an application through the office" loading="lazy">
+  <img src="{{ site.baseurl }}/images/posts/godels-incompleteness-theorems/1.png" alt="Figure 1: The way of an application through the office" loading="lazy">
   <figcaption>Figure 1: The way of an application through the office</figcaption>
 </figure>
 
@@ -43,7 +43,7 @@ On the next morning, Cleo, Ada, Ben and the Clerk are standing behind the counte
 The Clerk checks whether his name and the date are in the right place, and then he reads the statement. He takes the stamp "proved" and holds it over the paper. If he stamps it, then the statement on the form is false, and the office has proved something that is false. He puts the stamp back. Then he takes the stamp "disproved". This would mean that the opposite has been proved, and the opposite says that the application will be stamped "proved" one day. But he has just seen that this must never happen. So he puts this stamp back too (Figure 2). There is a tray on the counter for applications that have not been decided yet, and the Clerk lays the paper into it.
 
 <figure>
-  <img src="{{ site.baseurl }}/images/posts/godel/2.png" alt="Figure 2: The first application. Both stamps would be wrong" loading="lazy">
+  <img src="{{ site.baseurl }}/images/posts/godels-incompleteness-theorems/2.png" alt="Figure 2: The first application. Both stamps would be wrong" loading="lazy">
   <figcaption>Figure 2: The first application. Both stamps would be wrong</figcaption>
 </figure>
 
@@ -56,21 +56,21 @@ Cleo looks at the application for a while, and then she gives it back to the Ske
 In the afternoon he comes back with a very long roll of paper. Before he hands it in, he asks Cleo how a computer stores a text. It is stored as numbers, says Cleo. In the usual way of doing this, which is called **UTF-8**, the digit $$1$$ is stored as $$49$$, for example, and the plus sign as $$43$$. Then we can write these numbers one after another, says the Skeptic, and every statement becomes a single long number (Figure 3). A proof is a list of lines, and so it becomes a number too, and even the seventeen million lines about the Riemann hypothesis are only one number, although it has a great many digits.
 
 <figure>
-  <img src="{{ site.baseurl }}/images/posts/godel/3.png" alt="Figure 3: Every line in the book becomes a number" loading="lazy">
+  <img src="{{ site.baseurl }}/images/posts/godels-incompleteness-theorems/3.png" alt="Figure 3: Every line in the book becomes a number" loading="lazy">
   <figcaption>Figure 3: Every line in the book becomes a number</figcaption>
 </figure>
 
 But the Clerk does more than read a text, says Ben, because he checks whether a proof is correct. The Skeptic asks the Clerk to show them once more what he does when he has a line $$A$$ and a line $$A\to B$$. The Clerk looks whether the second line begins with $$A$$ and an arrow. Then he removes this beginning, and what is left is $$B$$. The same can be done with the numbers. If a long number is divided by a suitable power of ten, the remainder is the number of $$B$$, and the other part has to be the number of $$A$$ followed by the number of the arrow (Figure 4). So this step is a calculation, and with the other rules it is similar. Whether a certain list of lines is a proof of a certain statement is only a question about two numbers.
 
 <figure>
-  <img src="{{ site.baseurl }}/images/posts/godel/4.png" alt="Figure 4: A rule of the book, applied to signs and to numbers" loading="lazy">
+  <img src="{{ site.baseurl }}/images/posts/godels-incompleteness-theorems/4.png" alt="Figure 4: A rule of the book, applied to signs and to numbers" loading="lazy">
   <figcaption>Figure 4: A rule of the book, applied to signs and to numbers</figcaption>
 </figure>
 
 Ada wants to know whether the book of arithmetic can express this, since it has only addition and multiplication. For a division it is enough, says the Skeptic, because "$$17$$ divided by $$5$$ is $$3$$ with the remainder $$2$$" can be written as $$17=5\times 3+2$$. For powers of ten, and for proofs with any number of lines, an idea by Gödel is needed, which is explained in the appendix. In the end there is a statement about two numbers $$p$$ and $$s$$. It says that $$p$$ is the number of a proof, and that this proof proves the statement with the number $$s$$. If the book says that there is such a number $$p$$, this means that the statement has a proof. And if it says that there is no such number, the statement has no proof (Figure 5).
 
 <figure>
-  <img src="{{ site.baseurl }}/images/posts/godel/5.png" alt="Figure 5: What the Skeptic wants to say, and how the book of arithmetic says it" loading="lazy">
+  <img src="{{ site.baseurl }}/images/posts/godels-incompleteness-theorems/5.png" alt="Figure 5: What the Skeptic wants to say, and how the book of arithmetic says it" loading="lazy">
   <figcaption>Figure 5: What the Skeptic wants to say, and how the book of arithmetic says it</figcaption>
 </figure>
 
@@ -85,7 +85,7 @@ The Clerk goes through the whole roll. All the signs are in his book, and the st
 Then he waits for the machine. Cleo still hopes for a proof of $$G$$, because perhaps the office can live with a single wrong stamp. But Ada thinks it through to the end. If there were a proof of $$G$$, then the Clerk could check it. This checking is a calculation, and the book of arithmetic can carry out every calculation of this kind. So the book could also prove that $$G$$ has a proof, and this is the opposite of $$G$$. The Clerk would have to put both stamps on the same application (Figure 6).
 
 <figure>
-  <img src="{{ site.baseurl }}/images/posts/godel/6.png" alt="Figure 6: What would happen if the book could prove G" loading="lazy">
+  <img src="{{ site.baseurl }}/images/posts/godels-incompleteness-theorems/6.png" alt="Figure 6: What would happen if the book could prove G" loading="lazy">
   <figcaption>Figure 6: What would happen if the book could prove G</figcaption>
 </figure>
 
@@ -104,7 +104,7 @@ When the Skeptic comes in, they show him the stamp. He thanks them and asks for 
 On the next day Cleo has added $$G_2$$ to the book, and the Skeptic comes with $$G_3$$ (Figure 7). After a week, the Clerk greets him by name. Cleo does not want to go on like this for a whole year, and so she writes a rule into the book which says that $$G$$, $$G_2$$, $$G_3$$ and so on are all axioms. The Clerk can find out for every line whether it is one of these statements, and so he can work with this book. But this is again a book, and the Skeptic has brought a statement for it.
 
 <figure>
-  <img src="{{ site.baseurl }}/images/posts/godel/7.png" alt="Figure 7: Every new book has a statement of its own that it cannot prove" loading="lazy">
+  <img src="{{ site.baseurl }}/images/posts/godels-incompleteness-theorems/7.png" alt="Figure 7: Every new book has a statement of its own that it cannot prove" loading="lazy">
   <figcaption>Figure 7: Every new book has a statement of its own that it cannot prove</figcaption>
 </figure>
 
@@ -125,7 +125,7 @@ Cleo looks at the problem as a programmer. In order to write down $$G$$, the Ske
 So they have found three books for which no application has to wait, and nobody wants to use any of them. Ada has looked at all three offices, and she notices that each of them has given up something else (Figure 8). The Skeptic's book is not consistent. In Ben's book, nobody can recognize the axioms. And in Cleo's book there is not enough arithmetic. If an office does not want to give up any of these three things, then it needs a tray.
 
 <figure>
-  <img src="{{ site.baseurl }}/images/posts/godel/8.png" alt="Figure 8: Three offices without a tray, and what each of them has given up" loading="lazy">
+  <img src="{{ site.baseurl }}/images/posts/godels-incompleteness-theorems/8.png" alt="Figure 8: Three offices without a tray, and what each of them has given up" loading="lazy">
   <figcaption>Figure 8: Three offices without a tray, and what each of them has given up</figcaption>
 </figure>
 
@@ -134,7 +134,7 @@ When she explains this to the Skeptic, he has nothing to add, except that it can
 > If a book of rules is consistent, if its axioms can be recognized by a mechanical method, and if it contains enough arithmetic, then there is a statement about numbers that this book can neither prove nor disprove.
 
 <figure>
-  <img src="{{ site.baseurl }}/images/posts/godel/9.png" alt="Figure 9: Gödel's first theorem, with its three conditions" loading="lazy">
+  <img src="{{ site.baseurl }}/images/posts/godels-incompleteness-theorems/9.png" alt="Figure 9: Gödel's first theorem, with its three conditions" loading="lazy">
   <figcaption>Figure 9: Gödel's first theorem, with its three conditions</figcaption>
 </figure>
 
@@ -153,7 +153,7 @@ $$a+b=b+a,\qquad (a+b)+c=a+(b+c),\qquad a+0=a.$$
 Then he hands in the statement that there is an $$x$$ with $$x+1=0$$. Ben wants to have it stamped "disproved", because the axioms hold for the natural numbers, and no natural number comes before $$0$$. Cleo wants to have it stamped "proved", and she points to the clock on the wall, which has the hours from $$0$$ to $$11$$. Five hours after ten o'clock it is three o'clock, and so on the clock $$10+5=3$$. The three axioms hold there too, and one hour after eleven it is $$0$$ again, and so $$11+1=0$$ (Figure 10).
 
 <figure>
-  <img src="{{ site.baseurl }}/images/posts/godel/10.png" alt="Figure 10: Three axioms that hold for the numbers and also for the clock" loading="lazy">
+  <img src="{{ site.baseurl }}/images/posts/godels-incompleteness-theorems/10.png" alt="Figure 10: Three axioms that hold for the numbers and also for the clock" loading="lazy">
   <figcaption>Figure 10: Three axioms that hold for the numbers and also for the clock</figcaption>
 </figure>
 
@@ -174,7 +174,7 @@ In the meantime the Clerk puts his papers in order, as he does before every insp
 The Clerk lays the paper next to the new application, and he looks from one to the other. This is the rule that he uses most often. On one paper there is a line $$A\to B$$, and on the other paper there is $$A$$. If he stamps the certificate, he may remove the beginning, and what is left is $$G$$ (Figure 11). Then he would have a proof of $$G$$, and he would have to stamp the application that is still lying in the tray. But if the book is consistent, there is no proof of $$G$$.
 
 <figure>
-  <img src="{{ site.baseurl }}/images/posts/godel/11.png" alt="Figure 11: If the office gave itself the certificate, it would also have to stamp G" loading="lazy">
+  <img src="{{ site.baseurl }}/images/posts/godels-incompleteness-theorems/11.png" alt="Figure 11: If the office gave itself the certificate, it would also have to stamp G" loading="lazy">
   <figcaption>Figure 11: If the office gave itself the certificate, it would also have to stamp G</figcaption>
 </figure>
 
@@ -221,7 +221,7 @@ This text also has a number, which we call $$t$$. We fill the text with its own 
 What does $$G$$ talk about? It talks about the statement that we get when text number $$t$$ is filled with its own number. But text number $$t$$ is the text above, and when we filled it with its own number, we got $$G$$. So the statement that $$G$$ talks about is $$G$$ itself, and $$G$$ says that it has no proof.
 
 <figure>
-  <img src="{{ site.baseurl }}/images/posts/godel/12.png" alt="Figure 12: Filling a text with its own number" loading="lazy">
+  <img src="{{ site.baseurl }}/images/posts/godels-incompleteness-theorems/12.png" alt="Figure 12: Filling a text with its own number" loading="lazy">
   <figcaption>Figure 12: Filling a text with its own number</figcaption>
 </figure>
 
@@ -244,7 +244,7 @@ But the book talks only about numbers, so the whole sheet has to become a number
 For example, the list $$1,3,9$$ is contained in the numbers $$c=484$$ and $$d=6$$ (Figure 13). If we divide $$484$$ by $$7$$, by $$13$$ and by $$19$$, the remainders are $$1$$, $$3$$ and $$9$$.
 
 <figure>
-  <img src="{{ site.baseurl }}/images/posts/godel/13.png" alt="Figure 13: The numbers 484 and 6 contain the list 1, 3, 9" loading="lazy">
+  <img src="{{ site.baseurl }}/images/posts/godels-incompleteness-theorems/13.png" alt="Figure 13: The numbers 484 and 6 contain the list 1, 3, 9" loading="lazy">
   <figcaption>Figure 13: The numbers 484 and 6 contain the list 1, 3, 9</figcaption>
 </figure>
 

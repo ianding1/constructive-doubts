@@ -28,7 +28,7 @@ Cleo has to admit that she does not know. She has heard that there are sentences
 She types the three axioms into the computer. It already knows the rules of logic, which say how a new sentence can be obtained from the sentences that are already there. The axioms together with these rules are called a **formal system**, and a **proof** is a list of sentences in which every sentence is an axiom or is obtained from earlier ones by a rule. The computer writes down all these lists, ordered by their length. If there is a proof, its turn will come at some time (Figure 1).
 
 <figure>
-  <img src="{{ site.baseurl }}/images/posts/models/1.png" alt="Figure 1: The computer goes through all the proofs, and it stops if one of the two sentences comes" loading="lazy">
+  <img src="{{ site.baseurl }}/images/posts/proofs-and-models/1.png" alt="Figure 1: The computer goes through all the proofs, and it stops if one of the two sentences comes" loading="lazy">
   <figcaption>Figure 1: The computer goes through all the proofs, and it stops if one of the two sentences comes</figcaption>
 </figure>
 
@@ -39,7 +39,7 @@ The printer begins to work, and one proof after another comes out of it, but the
 Nobody wants to look at a printer for the whole evening, and so they put the cards on the table. There are seven of them, and on each of them there are three pictures (Figure 2). One of the players names two pictures, and whoever is the first to find the card with both of them wins the round.
 
 <figure>
-  <img src="{{ site.baseurl }}/images/posts/models/2.png" alt="Figure 2: The seven cards" loading="lazy">
+  <img src="{{ site.baseurl }}/images/posts/proofs-and-models/2.png" alt="Figure 2: The seven cards" loading="lazy">
   <figcaption>Figure 2: The seven cards</figcaption>
 </figure>
 
@@ -48,7 +48,7 @@ Ben loses one round after another, because he is still thinking about his theore
 Ben forgets to name the pictures. For any two pictures, there is exactly one card on which both of them are. He has read this sentence every day for three weeks, he says, only with other words. He takes the book and reads the other axioms aloud, and he says "picture" for "point" and "card" for "line". On every card there are at least two pictures. The pictures are not all on the same card. All three axioms are true for the game (Figure 3).
 
 <figure>
-  <img src="{{ site.baseurl }}/images/posts/models/3.png" alt="Figure 3: The axioms in the book, and how they can be read for the cards" loading="lazy">
+  <img src="{{ site.baseurl }}/images/posts/proofs-and-models/3.png" alt="Figure 3: The axioms in the book, and how they can be read for the cards" loading="lazy">
   <figcaption>Figure 3: The axioms in the book, and how they can be read for the cards</figcaption>
 </figure>
 
@@ -57,7 +57,7 @@ Ben is delighted. If the cards fulfill the axioms, he says, then he can look at 
 So the sentence that he wants to prove is false for the cards. In the plane it is true, and there he can draw as many examples as he likes (Figure 4).
 
 <figure>
-  <img src="{{ site.baseurl }}/images/posts/models/4.png" alt="Figure 4: Ben's sentence is true for the plane, but it is false for the cards" loading="lazy">
+  <img src="{{ site.baseurl }}/images/posts/proofs-and-models/4.png" alt="Figure 4: Ben's sentence is true for the plane, but it is false for the cards" loading="lazy">
   <figcaption>Figure 4: Ben's sentence is true for the plane, but it is false for the cards</figcaption>
 </figure>
 
@@ -70,7 +70,7 @@ It has to be right for both of them, says Ada. The three axioms are true for the
 Now Cleo expects that the computer is going to print the opposite. But the same thought can be used once more, says Ben. The three axioms are also true for the plane, and so everything that is printed is true for the plane. If there were a proof of the opposite, any two lines in the plane would have to meet, and everybody can draw two lines that do not. So this proof will never come either (Figure 5).
 
 <figure>
-  <img src="{{ site.baseurl }}/images/posts/models/5.png" alt="Figure 5: Whichever of the two had a proof, it would have to be true where it is false" loading="lazy">
+  <img src="{{ site.baseurl }}/images/posts/proofs-and-models/5.png" alt="Figure 5: Whichever of the two had a proof, it would have to be true where it is false" loading="lazy">
   <figcaption>Figure 5: Whichever of the two had a proof, it would have to be true where it is false</figcaption>
 </figure>
 
@@ -91,7 +91,7 @@ Then she goes through all the questions that can be asked about these things, on
 And what are these points, asks Ben. They are the names, says Cleo. She cuts three cards out of a printed page, and on each of them she writes two of the letters (Figure 6). The Skeptic turns the cards over in order to see whether there is something on the back.
 
 <figure>
-  <img src="{{ site.baseurl }}/images/posts/models/6.png" alt="Figure 6: A model that is made of nothing but names" loading="lazy">
+  <img src="{{ site.baseurl }}/images/posts/proofs-and-models/6.png" alt="Figure 6: A model that is made of nothing but names" loading="lazy">
   <figcaption>Figure 6: A model that is made of nothing but names</figcaption>
 </figure>
 
@@ -112,14 +112,14 @@ His first objection is that Cleo may get stuck. There may be a question for whic
 The second objection of the Skeptic is that there may be infinitely many questions. Cleo can answer them one after another, and there may be no contradiction after any single answer. But this does not mean, he says, that there is no contradiction in all the answers together. Now Ada answers him. If there were a contradiction, she says, then it would have a proof, and a proof is a finite list of sentences. So it could use only finitely many of the answers, for example those to the questions 2, 3 and 5. But these three answers were already on the paper after question 5, and so the contradiction would have been there after question 5. The Skeptic has just admitted that there was none (Figure 7).
 
 <figure>
-  <img src="{{ site.baseurl }}/images/posts/models/7.png" alt="Figure 7: A contradiction in the infinite list would have appeared after finitely many answers" loading="lazy">
+  <img src="{{ site.baseurl }}/images/posts/proofs-and-models/7.png" alt="Figure 7: A contradiction in the infinite list would have appeared after finitely many answers" loading="lazy">
   <figcaption>Figure 7: A contradiction in the infinite list would have appeared after finitely many answers</figcaption>
 </figure>
 
 So they do not need any luck. If there is no proof of a sentence, there is always a model for which it is false. This is the **completeness theorem**, which Kurt Gödel proved in 1929. The method with the names was found by Leon Henkin twenty years later (Figure 8).
 
 <figure>
-  <img src="{{ site.baseurl }}/images/posts/models/8.png" alt="Figure 8: If there is no proof of a sentence, there is always a model for which it is false" loading="lazy">
+  <img src="{{ site.baseurl }}/images/posts/proofs-and-models/8.png" alt="Figure 8: If there is no proof of a sentence, there is always a model for which it is false" loading="lazy">
   <figcaption>Figure 8: If there is no proof of a sentence, there is always a model for which it is false</figcaption>
 </figure>
 
