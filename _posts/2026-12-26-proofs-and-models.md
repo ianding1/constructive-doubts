@@ -2,7 +2,7 @@
 layout: post
 title: "Proofs and Models"
 subtitle: "How can you know that there is no proof?"
-description: "A dialogue about a computer that searches for a proof, and about a game of cards that knows the answer."
+description: "A dialogue about a computer that searches for a proof, a game of cards that shows there is none, and what Gödel’s completeness theorem says about proofs and models."
 date: 2026-12-26 10:00:00 -0800
 tags: [mathematics]
 featured: true
