@@ -2,7 +2,7 @@
 layout: post
 title: "Gödel’s Incompleteness Theorems and the Limits of Proof"
 subtitle: "If a machine can check every proof, can every question be settled?"
-description: "A dialogue about an office that promises to answer every question, an application that nobody can stamp, and what Gödel’s two theorems say about proofs."
+description: "A dialogue that explains Gödel’s two theorems: why rules that a machine can check cannot settle every question about numbers without contradicting themselves, and why they cannot prove that they are free of contradictions."
 date: 2026-12-25 14:00:00 -0800
 tags: [mathematics]
 featured: true
