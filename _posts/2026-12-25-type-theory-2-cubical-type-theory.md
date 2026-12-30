@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Introduction to Type Theory, Part 2: Cubical Type Theory"
+title: "Homotopy Type Theory, Part 2: Cubical Type Theory"
 subtitle: "How do we get a stuck machine running again?"
 description: "How cubical type theory makes the univalence axiom compute, by turning proofs of equality into paths with a slider."
 date: 2026-12-25 00:03:00 -0800
