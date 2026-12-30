@@ -357,6 +357,8 @@ So a type can be seen not only as a collection of elements but also as a shape. 
 
 Looking back, all three discussions were about the same thing. The first left a gap. The rules did not say whether every proof of $$x=x$$ is equal to $$\mathsf{refl}$$. The second turned proofs of equalities into real paths, along which the transporter can compute. The third put a path into the definition of a type, and showed by computation that going around once really is not the same as standing still.
 
+The Clerk collects their sheets and puts them into a file. He cannot close it yet, he says, because there is a form for every shape, and the form asks whether the circle is in one piece. Ben laughs, because anybody can see that. The Clerk still needs a proof, and so they agree to meet at his office in a few days.
+
 Before they part, the Skeptic leaves them with a question, as he always does. A definition of a type can contain points, and it can contain paths. Could it contain a surface? Imagine a type with a single point and a surface whose whole edge is gathered into that point, like a piece of cloth wrapped up into a ball. There are ways of going around on a sphere too. Can they also be counted clearly with integers, as they can on the circle?
 
 This time the Clerk does not reach for his book. Among questions of this kind, he says, there are many whose answers nobody knows even today.
