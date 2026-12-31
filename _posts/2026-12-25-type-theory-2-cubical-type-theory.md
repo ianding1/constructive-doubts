@@ -82,7 +82,7 @@ Next is reversing. Ben says that we only need to push the slider the other way. 
 
 The Skeptic asks whether reversing twice gives back the original proof. He remembers that last time this had to be proved by path induction. Before Ben can speak, the Clerk answers. Seen from the other end twice, $$\bar{\bar i}$$ is just $$i$$, so $$p(\bar{\bar i})$$ is just $$p(i)$$. He can see this for himself, and no proof is needed.
 
-The Skeptic brings out a step from last time's induction, which goes from $$a=b$$ to $${\textcolor{orange}{\bullet}} a={\textcolor{orange}{\bullet}} b$$. Ben says that this means adding a bead in front of $$p(i)$$. And it works for more than beads. Whatever machine $$h$$ we put $$p(i)$$ into, the result $$h(p(i))$$ is a path from $$h(x)$$ to $$h(y)$$.
+The Skeptic brings out a step from last time's induction, which goes from $$a=b$$ to $${\textcolor{orange}{\bullet}} a={\textcolor{orange}{\bullet}} b$$. Ben says that this means adding a bead in front of $$p(i)$$. And it works for more than beads. Whatever machine $$h$$ we put $$p(i)$$ into, the result $$h(p(i))$$ is a path from $$h(x)$$ to $$h(y)$$. This gives a tool of type $$(x=y)\to(h(x)=h(y))$$ for every machine $$h$$.
 
 The last one is joining. Given proofs of $$x=y$$ and $$y=z$$, how do we get a proof of $$x=z$$? Without much thought, Ben says that we use the first half of the slider for the first path and the second half for the second. This is what the Skeptic has been waiting for. He opens his notebook and reads out what the Clerk said a moment ago: there is no "half" on the slider. Ben is taken aback. He admits that he cannot think of another way for now, and that it will have to wait. The Skeptic makes another note.
 
@@ -94,7 +94,11 @@ Of course they are, says Cleo. Whatever goes in, the results are equal. She hand
 
 She then brings out the machine that came from the induction, which takes any $$a$$ and $$b$$ and hands over a proof of $$a+b=b+a$$. The Skeptic shakes his head. This machine has to receive $$a$$ and $$b$$ first, and only then can it show that two **results** are equal. His question is whether the two **machines** are equal before anything has been put in. Under last time's rules, there really was no way to get from the first to the second.
 
-This machine was Ben's proof. He looks at it for a while, and says that it can be used in another way. Call it $$H$$. Given $$a$$ and $$b$$, it produces a proof. But now a proof is itself a machine with a slider, and only when it is also given the slider position $$i$$ does it produce the final result $$H(a,b,i)$$. So $$H$$ needs two things in all. One is the input $$a$$ and $$b$$, the other is the slider position $$i$$, and either of them may be given first (Figure 4).
+This machine was Ben's proof. He looks at it for a while, and says that it can be used in another way. He calls it $$H$$, and its type is
+
+$$H:(a:\mathbb N)\to(b:\mathbb N)\to(a+b=b+a).$$
+
+Given $$a$$ and $$b$$, it produces a proof. But now a proof is itself a machine with a slider, and only when it is also given the slider position $$i$$ does it produce the final result $$H(a,b,i)$$. So $$H$$ needs two things in all. One is the input $$a$$ and $$b$$, the other is the slider position $$i$$, and either of them may be given first (Figure 4).
 
 If the input is given first, what remains is the slider. As the slider is pushed, the result goes from $$a+b$$ to $$b+a$$. This is what they already had last time.
 
@@ -105,7 +109,11 @@ If the slider position is given first, what remains is the input, so what we are
   <figcaption>Figure 4: Either one can be given first</figcaption>
 </figure>
 
-The Clerk pushes the slider to both ends, checks each time, and does not send it back. This result is called **function extensionality**: if two machines give equal results for every input, then the two machines are equal. Under last time's rules it could only be added as an axiom, and the transporter would have stopped when it met it, just as it stopped at $$\mathsf{ua}(e)$$. Now it is a **theorem** with a proof, and the proof is just a change of order.
+The Clerk pushes the slider to both ends, checks each time, and does not send it back. This result is called **function extensionality**: if two machines $$f$$ and $$g$$ give equal results for every input, then the two machines are equal. As a type, it is
+
+$$\big((x:A)\to(f(x)=g(x))\big)\to(f=g).$$
+
+Under last time's rules it could only be added as an axiom, and the transporter would have stopped when it met it, just as it stopped at $$\mathsf{ua}(e)$$. Now it is a **theorem** with a proof, and the proof is just a change of order.
 
 The Skeptic finds this suspicious. Suppose there are two programs that sort numbers, he says. One keeps swapping neighbors, and the other splits the list in half, sorts each half, and merges them. Their code is different, and one is much faster than the other. Does this mean that they are equal too?
 
@@ -115,7 +123,7 @@ Ben says that if the question is whether the two pieces of code are the same, th
 
 Now that proofs have sliders, the transporter has to be rebuilt as well. Cleo wants to start immediately, but Ada asks her to wait until the rules have been written down clearly.
 
-The old transporter had two inputs, one for the type with a blank and one for the proof of the equality. Ada says that since a proof is now $$p(i)$$, we may as well put it straight into the blank. For example, suppose the type with a blank is "a row of $$\underline{\quad}$$", written $$\mathsf{Row}_{\underline{\quad}}$$, and the proof is $$p:\square=\triangle$$. Filling it in gives $$\mathsf{Row}_{p(i)}$$. When the slider is at $$0$$ this is a row of squares, and when it is at $$1$$ it is a row of triangles. In this way the two inputs become one. All that goes in is a **type with a slider**, $$A(i)$$, and the job of the transporter is to turn an element of $$A(0)$$ into an element of $$A(1)$$ (Figure 5).
+The old transporter had two inputs, one for the type with a blank and one for the proof of the equality. Ada says that since a proof is now $$p(i)$$, we may as well put it straight into the blank. For example, suppose the type with a blank is "a row of $$\underline{\quad}$$", written $$\mathsf{Row}_{\underline{\quad}}$$, and the proof is $$p:\square=\triangle$$. Filling it in gives $$\mathsf{Row}_{p(i)}$$. When the slider is at $$0$$ this is a row of squares, and when it is at $$1$$ it is a row of triangles. In this way the two inputs become one. All that goes in is a **type with a slider**, $$A(i)$$, and what the transporter makes from it is a machine of type $$A(0)\to A(1)$$ (Figure 5).
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-2/5.png" alt="Figure 5: Two inputs become one" loading="lazy">
@@ -131,7 +139,7 @@ Inside the machine are the rules that Ada found earlier. The Skeptic asks her to
 
 A square does not vary with the slider, so its elements always remain themselves and can be sent out unchanged. In the figure this is drawn as a gray double line, whose two ends are the same thing. For a row and for a pair, each member slides across on its own.
 
-At the machine, the Skeptic interrupts. Suppose the type is $$B(i)\to C(i)$$. What is put into the new machine is an element of $$B(1)$$, but the original machine accepts only elements of $$B(0)$$. How can it run? Ada says that here the sliding takes a detour. First, what was put in slides backward along $$B(i)$$ to the $$0$$ end. There the original machine runs. Then the result slides along $$C(i)$$ to the $$1$$ end and is sent out. The slider can be pushed in either direction, so sliding backward uses the same transporter.
+At the machine, the Skeptic interrupts. Suppose the type is $$B(i)\to C(i)$$. Then the original machine has the type $$B(0)\to C(0)$$, and the transporter has to turn it into a new machine of type $$B(1)\to C(1)$$. What is put into the new machine is an element of $$B(1)$$, but the original machine accepts only elements of $$B(0)$$. How can it run? Ada says that here the sliding takes a detour. First, what was put in slides backward along $$B(i)$$ to the $$0$$ end. There the original machine runs. Then the result slides along $$C(i)$$ to the $$1$$ end and is sent out. The slider can be pushed in either direction, so sliding backward uses the same transporter.
 
 With these rules, Cleo soon has the machine built. She announces that from beginning to end this machine never asks which kind of proof was put in, so the complaint about endless patches no longer applies.
 

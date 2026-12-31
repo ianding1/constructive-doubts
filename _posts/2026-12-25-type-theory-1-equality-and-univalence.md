@@ -158,7 +158,11 @@ So there are two different kinds of equality here. One is what the Clerk can see
 
 Before looking for a proof, Ben asks a question. Suppose he does find a proof of $$b+a=a+b$$. What good will it do? The row of blocks in his hands still has type $$\mathsf{Row}(b+a)$$.
 
-Ada reminds him of another rule in the book: **every proof of an equality can be used to run a transporter.** To use it, first prepare a type with a blank in it, such as $$\mathsf{Row}(\underline{\quad})$$. We write such a type as $$P(\underline{\quad})$$. Then put in a proof of $$x=y$$. The transporter turns an element of $$P(x)$$ into an element of $$P(y)$$, which means that it replaces the $$x$$ in the blank by $$y$$ (Figure 7).
+Ada reminds him of another rule in the book: **every proof of an equality can be used to run a transporter.** To use it, first prepare a type with a blank in it, such as $$\mathsf{Row}(\underline{\quad})$$. We write such a type as $$P(\underline{\quad})$$. Then put in a proof of $$x=y$$. The transporter turns an element of $$P(x)$$ into an element of $$P(y)$$, and so its type is
+
+$$(x=y)\to P(x)\to P(y).$$
+
+In other words, it replaces the $$x$$ in the blank by $$y$$ (Figure 7).
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-1/7.png" alt="Figure 7: The transporter" loading="lazy">
@@ -190,7 +194,11 @@ If the slots hold a statement $$P(n)$$ about $$n$$ instead of blocks, the first 
 
 ## Reversing and joining
 
-Before he starts on the proof, Ben prepares two small tools. One reverses an equality, going from $$x=y$$ to $$y=x$$. The other joins two equalities, going from $$x=y$$ and $$y=z$$ to $$x=z$$. We normally take both for granted, but the Clerk's rules contain only $$\mathsf{refl}$$ and the transporter, so these have to do the work.
+Before he starts on the proof, Ben prepares two small tools. One reverses an equality, and the other joins two equalities. Their types are
+
+$$\begin{aligned}\text{reversing:}\quad&(x=y)\to(y=x)\\\text{joining:}\quad&(x=y)\to(y=z)\to(x=z)\end{aligned}$$
+
+We normally take both for granted, but the Clerk's rules contain only $$\mathsf{refl}$$ and the transporter, so these have to do the work.
 
 The method is to leave the blank inside an equality. An equality is also a type, so it can be given to the transporter like any other. To reverse, leave the blank on the left of the equals sign, as in $$\underline{\quad}=x$$, and run the transporter with $$x=y$$. It turns $$x=x$$ into $$y=x$$, and $$x=x$$ can be proved by $$\mathsf{refl}$$. Joining uses the same machine. The blank is now on the right of the equals sign, and the equality $$x=y$$ that we already have is moved to $$x=z$$ (Figure 9).
 
@@ -201,7 +209,9 @@ The method is to leave the blank inside an equality. An equality is also a type,
 
 ## Ben's proof
 
-With these tools, Ben can begin. What he needs is a machine that sends out a proof of $$b+a=a+b$$ for every $$a$$ and $$b$$.
+With these tools, Ben can begin. What he needs is a machine that sends out a proof of $$b+a=a+b$$ for every $$a$$ and $$b$$, and its type is
+
+$$(a:\mathbb N)\to(b:\mathbb N)\to(b+a=a+b).$$
 
 The difficulty is that $$b$$ is an unopened bag. Ben cannot open it, but he knows that there are only two possibilities for what is inside. Either it is $$0$$, or there is a bead at the front. So he has only two things to do. First, he prepares a proof for the case where $$b$$ is $$0$$. Second, he builds a machine that takes in a proof about $$b$$ and sends out a proof about $${\textcolor{orange}{\bullet}} b$$. Starting from $$0$$ and using this machine again and again, with one more bead each time, he can reach any number at all (Figure 10). This is the **mathematical induction** that we learn at school.
 
@@ -229,7 +239,7 @@ Now it is Cleo's turn. She hands in a very well made joining machine. Unfortunat
 
 The Skeptic points out that the claim is about squares, so this machine does not even have the right shape. To be more precise, let us write $$\mathsf{Row}_\square(n)$$ for the type of a row of squares and $$\mathsf{Row}_\triangle(n)$$ for the type of a row of triangles. The earlier $$\mathsf{Row}(n)$$ means the first of these. The Clerk checks as usual, finds $$\square$$ on one side and $$\triangle$$ on the other, sees that the names are different, and has to agree with the Skeptic.
 
-Cleo is not troubled by this. Squares and triangles each come in red and blue, she says, and apart from the name there is no difference between them. Why should they not count as the same? To make her point, she builds two small machines on the spot. One turns a square into a triangle of the same color, and the other turns a triangle back into a square. Whatever is put in, converting it there and back gives what we started with (Figure 12, bottom). In mathematics, such a pair of **conversion functions** is called an **equivalence**, and is written $$\square\simeq\triangle$$. We will call Cleo's pair $$e$$. "You see," says Cleo, "these two types can be converted into each other at any time. Why bother to tell them apart?"
+Cleo is not troubled by this. Squares and triangles each come in red and blue, she says, and apart from the name there is no difference between them. Why should they not count as the same? To make her point, she builds two small machines on the spot. One has the type $$\square\to\triangle$$ and turns a square into a triangle of the same color, and the other has the type $$\triangle\to\square$$ and turns a triangle back into a square. Whatever is put in, converting it there and back gives what we started with (Figure 12, bottom). In mathematics, such a pair of **conversion functions** is called an **equivalence**, and is written $$\square\simeq\triangle$$. We will call Cleo's pair $$e$$. "You see," says Cleo, "these two types can be converted into each other at any time. Why bother to tell them apart?"
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-1/12.png" alt="Figure 12: Cleo's joining machine and her conversion functions" loading="lazy">
@@ -251,7 +261,7 @@ Moving things along an equivalence is **manual**, and moving them along an equal
   <figcaption>Figure 13: Moving automatically and moving by hand</figcaption>
 </figure>
 
-So Cleo makes a proposal. Since the transporter is so useful, why not add a new rule: **whenever there is a pair of conversion functions $$e$$ between two types, it can be used to make a proof that the two types are equal, written $$\mathsf{ua}(e)$$.** For her own pair, this gives
+So Cleo makes a proposal. Since the transporter is so useful, why not add a new rule: **whenever there is a pair of conversion functions $$e$$ between two types, it can be used to make a proof that the two types are equal, written $$\mathsf{ua}(e)$$.** For squares and triangles, $$\mathsf{ua}$$ is a machine of type $$(\square\simeq\triangle)\to(\square=\triangle)$$, and if Cleo puts in her own pair, she gets
 
 $$\mathsf{ua}(e):\square=\triangle.$$
 
@@ -304,7 +314,11 @@ The type $$P(\underline{\quad})$$ used by the transporter has only one blank, wh
 >
 > **It is enough to prove**: $$C(x,\mathsf{refl})$$ is true.
 
-There is one condition. Whichever $$y$$ and whichever $$p$$ are put into the blanks, the result must be a meaningful type. This rule is called **path induction**. It is very similar to mathematical induction. For natural numbers, we prove only the case of $$0$$ and the case of adding a bead, and induction gives all the other numbers. For equalities, we prove only the case of $$\mathsf{refl}$$, and all the other $$C(y,p)$$ follow.
+There is one condition. Whichever $$y$$ and whichever $$p$$ are put into the blanks, the result must be a meaningful type. This rule is called **path induction**. If $$A$$ is the type to which $$x$$ and $$y$$ belong, the whole rule can be written as the type of a machine:
+
+$$\begin{aligned}&C(x,\mathsf{refl})\\&\qquad\to(y:A)\to(p:x=y)\to C(y,p).\end{aligned}$$
+
+It is very similar to mathematical induction. For natural numbers, we prove only the case of $$0$$ and the case of adding a bead, and induction gives all the other numbers. For equalities, we prove only the case of $$\mathsf{refl}$$, and all the other $$C(y,p)$$ follow.
 
 Let us look first at an example where it works. Ben's reversing tool turns a proof $$p$$ of $$x=y$$ into a proof of $$y=x$$, which we write as $$p^{-1}$$. If we reverse it again, we should be back at the original $$p$$, that is, $$(p^{-1})^{-1}=p$$. This is proved in three steps:
 
@@ -316,7 +330,7 @@ That completes the proof. We checked only $$\mathsf{refl}$$, but the conclusion 
 
 ## Ben's attempt
 
-Seeing this, Ben is even more convinced of his idea. If it is enough to check $$\mathsf{refl}$$, then surely "every proof of $$x=x$$ is $$\mathsf{refl}$$" must be easy to prove. He follows the same three steps.
+Seeing this, Ben is even more convinced of his idea. If it is enough to check $$\mathsf{refl}$$, then surely "every proof of $$x=x$$ is $$\mathsf{refl}$$" must be easy to prove. He writes it down as the type $$(p:x=x)\to(p=\mathsf{refl})$$, and he follows the same three steps.
 
 In step one he leaves a blank, and gets $$\underline{\quad}=\mathsf{refl}$$. In step three he puts in $$\mathsf{refl}$$, and gets $$\mathsf{refl}=\mathsf{refl}$$, which the Clerk will naturally accept. Ben thinks that he has finished, but the Skeptic points out that he has skipped step two.
 

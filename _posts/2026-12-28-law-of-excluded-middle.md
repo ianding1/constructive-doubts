@@ -50,7 +50,13 @@ Now Cleo is convinced that no program will ever give them the number. She even f
 
 > Either there is a free room, or there is none.
 
-Ben cannot see anything special in this sentence. One of the two is the case, whether anybody has called the rooms or not. In his logic, every statement is either true or not true, and there is nothing in between. This is called the **law of excluded middle**, and his sentence is only an example of it. A logic with this law is called **classical logic**, and most mathematicians use it without thinking about it. Cleo uses **intuitionistic logic**, and there the law is not among the rules. For her, a proof is something that you can run like a program, and so whoever says "or" has to say which of the two is the case. The Skeptic is pleased to hear this. Then the law of excluded middle is simply a sentence that cannot be run, he says, and everything that is proved with it is empty.
+Ben cannot see anything special in this sentence. One of the two is the case, whether anybody has called the rooms or not. In his logic, every statement is either true or not true, and there is nothing in between. This is called the **law of excluded middle**, and his sentence is only an example of it. A logic with this law is called **classical logic**, and most mathematicians use it without thinking about it. Cleo uses **intuitionistic logic**, and there the law is not among the rules. For her, a proof is something that you can run like a program, and so whoever says "or" has to say which of the two is the case.
+
+In order to show what she means, she writes Ben's sentence as a **type**, which says what a program receives and what it gives back. An arrow $$A\to B$$ stands for a program that receives a proof of $$A$$ and gives back a proof of $$B$$. A proof of $$\mathsf{Free}(n)$$ is a proof that room $$n$$ is free, and a proof of $$\exists n.\,\mathsf{Free}(n)$$ consists of a number $$n$$ and a proof that this room is free. She calls this type $$S$$. Finally, $$\bot$$ is a contradiction, for which there is no proof. That there is no free room means that a free room would lead to a contradiction, and this is $$S\to\bot$$. With a plus sign for "or", Ben's sentence becomes
+
+$$S+(S\to\bot),\qquad\text{where } S=\exists n.\,\mathsf{Free}(n).$$
+
+A program for this type would have to give back one of the two sides, and it would have to know which one. The Skeptic is pleased to hear this. Then the law of excluded middle is simply a sentence that cannot be run, he says, and everything that is proved with it is empty.
 
 ## Who can answer the question?
 
@@ -70,13 +76,19 @@ The Clerk agrees to carry out the plan, together with Ben's program, which is so
 
 One place in the plan is still empty, because somebody has to answer the question of Ben's program. This is the place where Ben has used the law of excluded middle. The law promises that there is always one of the two answers, but it does not say who is going to give it.
 
-Ada asks what exactly this person would have to say. If there is a free room, he has to say its number, because Ben's program needs it. If there is none, Cleo thinks that the word "none" is enough, because then the program gives back $$0$$ and does not need to know anything else. But the Skeptic wants to know what happens if room $$0$$ is occupied, and he finds a free room later. Then Ben's claim is false for room $$0$$, and he would like to complain about it. Ben replies that this would not be the fault of his program, which has only relied on the answer that there is no free room. So the Skeptic would have to complain to the person who has given this answer.
+Ada asks what exactly this person would have to say. If there is a free room, he has to say its number, because Ben's program needs it. If there is none, Ben thinks that the word "none" is enough, because then his program gives back $$0$$ and does not need to know anything else. But the Skeptic wants to know what happens if room $$0$$ is occupied, and he finds a free room later. Then Ben's claim is false for room $$0$$, and he would like to complain about it. Ben replies that this would not be the fault of his program, which has only relied on the answer that there is no free room. So the Skeptic would have to complain to the person who has given this answer.
 
-Then the answer "none" has to come with a complaint form, says Cleo, and Ben's program can pass it on together with room $$0$$. The form says "If you find a free room after all, write its number here and bring it back." As long as nobody finds a free room, nobody needs the form. What will happen if somebody hands it in is not written anywhere yet.
+Then the answer "none" has to come with a complaint form, says Cleo, and this is what $$S\to\bot$$ on her paper stands for. It is something that receives a free room, and nobody expects that it will ever be used. Ben's program can pass it on together with room $$0$$. The form says "If you find a free room after all, write its number here and bring it back." As long as nobody finds a free room, nobody needs the form. What will happen if somebody hands it in is not written anywhere yet.
+
+Now Cleo can write down the type of Ben's program as well. It receives the answer to its question, and it gives back a number $$n$$ together with a proof of what Ben has claimed about this room:
+
+$$\begin{aligned}&\big(S+(S\to\bot)\big)\\&\qquad\to\;\exists n.\,\big((\mathsf{Free}(n)\to\bot)\to(S\to\bot)\big)\end{aligned}$$
+
+The part after $$\exists n$$ says that if room $$n$$ is occupied, then the whole hotel is full. For room $$0$$, the form is all that is needed to prove it.
 
 The Skeptic knows somebody who would be the right man for this job. He once stayed in a hotel where the porter answered every question with "No". When you asked him whether there was a free table, he said that there was none, and when you asked him whether there was a later train, he said that there was none either. He would go very well with Ben's proof, because neither of them knows anything, and neither of them is embarrassed about it.
 
-Cleo asks him what the porter did when somebody complained. This he does not know, because he has never seen it. But Ada has been looking at the complaint form, and she notices that nobody can hand it in without writing the number of a free room on it. This number is exactly what the porter would need for the other answer. If he had known it when he was asked, he could have said that there is a free room, and which one it is (Figure 6).
+Cleo asks him what the porter did when somebody complained. This he does not know, because he has never seen it. But Ada has been looking at the complaint form, and she notices that nobody can hand it in without writing the number of a free room on it. What the form receives is a proof of $$S$$, and a proof of $$S$$ is exactly what the porter would need for the other answer. If he had known the number when he was asked, he could have said that there is a free room, and which one it is (Figure 6).
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/lem/6.png" alt="Figure 6: A complaint about one answer contains everything that is needed for the other one" loading="lazy">
@@ -96,7 +108,11 @@ If the porter had a copy of the pile from the moment when he was asked, he could
   <figcaption>Figure 7: What the porter does with the pile</figcaption>
 </figure>
 
-Ben asks whether this is supposed to be the law of excluded middle. It is a program that does what the law promises, says Cleo. Whenever somebody asks whether there is something or not, it has an answer, and since the instructions do not mention any hotel, this works for every other question too. The Skeptic finds that it is the program of a liar who hopes that nobody will notice it.
+Ben asks whether this is supposed to be the law of excluded middle. It is a program that does what the law promises, says Cleo. Whenever somebody asks whether there is something or not, it has an answer, and since the instructions do not mention any hotel, this works for every other question too. The hotel was only the example $$A=S$$, and with $$\forall A$$ for "for every statement $$A$$", the type of the program is
+
+$$\mathsf{porter}:\;\forall A.\;A+(A\to\bot).$$
+
+The Skeptic finds that it is the program of a liar who hopes that nobody will notice it.
 
 ## What happens during the night?
 
@@ -132,7 +148,11 @@ There is a slow elevator in the hotel, and Cleo uses the time to think about her
 
 So the copy has to stay, because every slip can be filled in only once, and the porter has given two answers. Ada asks whether Cleo has used anything else in her plan that does not belong to intuitionistic logic. Cleo goes through the plan once more. The Clerk and Ben's program only do things that she has always allowed. The porter is the only one who does something new, and the only new thing is that he copies the pile. So this is the whole difference between her logic and Ben's, which they have discussed so many times. In classical logic, it is allowed to make a copy of what still has to be done.
 
-Now Cleo also remembers where she has seen this kind of copy before. The programming language Scheme has a command for it, which is called **call/cc**, and programmers use it in order to jump out of a long calculation, or to return to an earlier point of it. She has always thought that it is only a trick for programmers. But Ada has read that it has a meaning in logic too, which was discovered by Timothy Griffin in 1990. Without this command, programs are proofs in intuitionistic logic. If call/cc is added, they become proofs in classical logic, and the law of excluded middle is one of the programs that can be written with it. So Ben can keep his law, and Cleo can run it.
+Now Cleo also remembers where she has seen this kind of copy before. The programming language Scheme has a command for it, which is called **call/cc**, and programmers use it in order to jump out of a long calculation, or to return to an earlier point of it. She has always thought that it is only a trick for programmers. But Ada has read that it has a meaning in logic too, which was discovered by Timothy Griffin in 1990. If the pile is waiting for a proof of $$A$$, then its copy is something that receives a proof of $$A$$. It never comes back to the place where it has been used, and so it may promise to prove anything, and its type is $$A\to B$$ for any $$B$$. The command gives this copy to a program, and what the program gives back is a proof of $$A$$, for which the pile is waiting. This means that the type of call/cc is
+
+$$\big((A\to B)\to A\big)\to A,$$
+
+and this is a statement that cannot be proved in intuitionistic logic. Without this command, programs are proofs in intuitionistic logic. If call/cc is added, they become proofs in classical logic, and the law of excluded middle is one of the programs that can be written with it. So Ben can keep his law, and Cleo can run it.
 
 The elevator stops, and they find room $$17$$. The Skeptic has been looking at the page in his notebook. The sentence that Ben's proof does not know which room it is talking about is still correct, he says, and he does not see any reason to cross it out. The proof did not know it, and the porter did not know it either. Nobody contradicts him. But somebody must have found the room, says Ada, because they are standing in it.
 
@@ -153,7 +173,7 @@ $$\begin{aligned}
 
 The first two rules are the lambda calculus. An input is put on the pile, and a function takes its input from the top of the pile. In the third rule, $$\mathsf{copy}$$ is the command that is called call/cc in Scheme. The pile $$\pi$$ appears twice on the right side, once inside $$k_\pi$$ as a copy, and once as the pile that is still in use. In the last rule, the present pile $$\pi'$$ is thrown away, and the copy $$\pi$$ takes its place.
 
-Let $$P$$ be any statement. In intuitionistic logic, a proof of "$$P$$ or not $$P$$" is either $$\mathsf{yes}\,a$$, where $$a$$ is a proof of $$P$$, or $$\mathsf{no}\,f$$, where $$f$$ is a function that receives a proof of $$P$$ and leads to a contradiction. This $$f$$ is the form for complaints. The porter is the program
+Let $$P$$ be any statement. In intuitionistic logic, a proof of $$P+(P\to\bot)$$ is either $$\mathsf{yes}\,a$$, where $$a$$ is a proof of $$P$$, or $$\mathsf{no}\,f$$, where $$f$$ is a function that receives a proof of $$P$$ and leads to a contradiction. This $$f$$ is the form for complaints. The porter is the program
 
 $$\mathsf{porter} \;=\; \mathsf{copy}\,\big(\lambda k.\ \mathsf{no}\,(\lambda a.\ k\,(\mathsf{yes}\,a))\big)$$
 
@@ -177,11 +197,7 @@ $$\begin{aligned}
 
 Now the answer is "yes", and the pile is the old one.
 
-Every program also has a type, which is the statement that it proves. The function $$k_\pi$$ receives a proof of some $$A$$, and since it never comes back, it may promise to prove anything, and so its type is $$A\to B$$ for every $$B$$. The type of $$\mathsf{copy}$$ is therefore
-
-$$((A\to B)\to A)\to A$$
-
-This is **Peirce's law**, named after Charles Sanders Peirce. If it is added to intuitionistic logic, the result is classical logic.
+The copy $$k_\pi$$ has the type $$A\to B$$, and $$\mathsf{copy}$$ has the type $$((A\to B)\to A)\to A$$, as Ada has explained in the elevator. This statement is called **Peirce's law**, named after Charles Sanders Peirce. If it is added to intuitionistic logic, the result is classical logic.
 
 ## Notes
 

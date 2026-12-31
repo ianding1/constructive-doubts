@@ -20,7 +20,7 @@ Today, a letter from the workshop has arrived. It says that the machine has been
 
 ## A circle and a lollipop
 
-The circle has one point, $$\mathsf{base}$$, and one path, $$\mathsf{loop}$$, which leads from $$\mathsf{base}$$ back to $$\mathsf{base}$$. The machine was built for another shape, which has two points, $$N$$ and $$S$$. There is a path $$\ell$$, which leads from $$S$$ back to $$S$$, and there is another path $$t$$, which leads from $$N$$ to $$S$$ (Figure 1). It looks like a lollipop, and $$t$$ is its stick.
+The circle has one point, $$\mathsf{base}$$, and one path, $$\mathsf{loop}$$, which leads from $$\mathsf{base}$$ back to $$\mathsf{base}$$. The machine was built for another shape, which has two points, $$N$$ and $$S$$. There is a path $$\ell$$, which leads from $$S$$ back to $$S$$, and there is another path $$t$$, which leads from $$N$$ to $$S$$ (Figure 1). It looks like a lollipop, and $$t$$ is its stick. The type of the positions on it is written $$\mathsf{Lollipop}$$, and the type of the positions on the circle is written $$\bigcirc$$, as before.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-5/1.png" alt="Figure 1: The circle, the lollipop, and the machines f and g" loading="lazy">
@@ -29,7 +29,7 @@ The circle has one point, $$\mathsf{base}$$, and one path, $$\mathsf{loop}$$, wh
 
 The machine begins every piece of metal at $$N$$, at the end of the stick, and so all the arcs would have a straight piece at the beginning. Ben wants to send it back. A lollipop is not a circle, he says. Ada thinks that the stick does not matter, because it can be made shorter and shorter until it disappears, and then a circle is left. So they do not need another machine, they only have to hide the stick. People use an **adapter** when a plug does not fit into a socket, and in the same way, they can put an adapter around the machine.
 
-Cleo designs it at once. For the way in, she needs a machine $$f$$, which turns a position on the circle into a position on the lollipop. It sends $$\mathsf{base}$$ to $$S$$ and $$\mathsf{loop}(i)$$ to $$\ell(i)$$. For the way out, she needs a machine $$g$$, which turns a position on the lollipop into a position on the circle. It sends $$S$$ to $$\mathsf{base}$$ and $$\ell(i)$$ to $$\mathsf{loop}(i)$$, and it sends $$N$$ and the whole stick to $$\mathsf{base}$$ as well. If the pointer goes from $$\mathsf{base}$$ to a position $$x$$, the machine bends a piece of metal that leads from $$N$$ along the stick to $$S$$ and then to $$f(x)$$. When it is brought out through $$g$$, the stick disappears, and what is left should be the arc that was ordered (Figure 2).
+Cleo designs it at once. For the way in, she needs a machine $$f:\bigcirc\to\mathsf{Lollipop}$$, which turns a position on the circle into a position on the lollipop. It sends $$\mathsf{base}$$ to $$S$$ and $$\mathsf{loop}(i)$$ to $$\ell(i)$$. For the way out, she needs a machine $$g:\mathsf{Lollipop}\to\bigcirc$$, which turns a position on the lollipop into a position on the circle. It sends $$S$$ to $$\mathsf{base}$$ and $$\ell(i)$$ to $$\mathsf{loop}(i)$$, and it sends $$N$$ and the whole stick to $$\mathsf{base}$$ as well. If the pointer goes from $$\mathsf{base}$$ to a position $$x$$, the machine bends a piece of metal that leads from $$N$$ along the stick to $$S$$ and then to $$f(x)$$. When it is brought out through $$g$$, the stick disappears, and what is left should be the arc that was ordered (Figure 2). The way of the pointer and the arc are both paths from $$\mathsf{base}$$ to $$x$$, and so the machine with its adapter has the type $$(\mathsf{base}=x)\to(\mathsf{base}=x)$$ for every $$x$$.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-5/2.png" alt="Figure 2: The machine with its adapter" loading="lazy">
@@ -50,7 +50,11 @@ This is the usual requirement when two kinds of things should count as the same.
 
 Ben has a doubt about the inner trip. The machine $$f$$ never sends anything to $$N$$. If the trip starts at $$N$$, it goes out and comes in again at $$S$$. Ada says that this would be a problem if the two shapes were only sets of points, because then the lollipop would have more of them. But here, two positions are equal if there is a path between them, and $$N$$ is equal to $$S$$ along the stick. So the points of the two shapes do not have to match. What has to match is which positions are connected, and how many different paths there are between them. The stick does not change this.
 
-For both trips, the Skeptic has to give a proof to the Clerk, and he has to build the adapter as these proofs say. Now Ben is satisfied. He does not see anything in this specification that the Skeptic could do in a different way.
+For both trips, the Skeptic has to give a proof to the Clerk, and the two proofs must have these types:
+
+$$\begin{aligned}\text{outer trip:}\quad&(x:\bigcirc)\to(g(f(x))=x)\\\text{inner trip:}\quad&(y:\mathsf{Lollipop})\to(f(g(y))=y)\end{aligned}$$
+
+He also has to build the adapter as these proofs say. Now Ben is satisfied. He does not see anything in this specification that the Skeptic could do in a different way.
 
 ## An arc of 90 degrees
 
@@ -137,9 +141,11 @@ The Skeptic tries it with five turns and then with a hundred, and he always gets
 
 ## Closing
 
-The Clerk writes a new definition into his book. A machine $$f$$ is called an **equivalence** if there are a machine $$g$$, proofs for both trips and a proof that they agree.
+The Clerk writes a new definition into his book. For any two types $$A$$ and $$B$$, a machine $$f:A\to B$$ is called an **equivalence** if there are a machine $$g$$, proofs for both trips and a proof that they agree. All of this together is an element of a single type:
 
-Ada tells him what she likes about this definition. Suppose that two people receive the same machine $$f$$, and each of them finds the rest. They may write down very different things, one of them with three turns and the other one with none, but there is always a path from one result to the other. So "$$f$$ is an equivalence" is a mere proposition.
+$$\begin{aligned}&(g:B\to A)\\&\times\;(\eta:(x:A)\to(g(f(x))=x))\\&\times\;(\varepsilon:(y:B)\to(f(g(y))=y))\\&\times\;((x:A)\to(f(\eta(x))=\varepsilon(f(x))))\end{aligned}$$
+
+Ada tells him what she likes about this definition. Suppose that two people receive the same machine $$f$$, and each of them finds the rest. They may write down very different things, one of them with three turns and the other one with none, but there is always a path from one result to the other. So the type that the Clerk has written down, "$$f$$ is an equivalence", is a mere proposition.
 
 Ben has never understood why anybody should want to have such a type. In a mere proposition, there is nothing to discover, and he finds it the most boring type in the whole archive. But this is what they needed today, says Ada. They only wanted to know that the adapter works. When a statement is a mere proposition, they may give it to anybody, even to the Skeptic, and whatever proof he brings back, nothing that depends on it will be different.
 

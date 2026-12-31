@@ -49,8 +49,10 @@ Ben suggests that she choose something else for $$\mathsf{base}$$. For example, 
 
 The Skeptic has been watching her, and he offers to save her the rest of the evening. Suppose that somebody has built this machine, he says. For $$\mathsf{base}$$, it sends out some path, and this path makes $$n$$ turns. Now the position goes around the circle once, and the path that leads to it is pulled along. When the position is back at $$\mathsf{base}$$, the path makes $$n+1$$ turns. But for $$\mathsf{base}$$, the machine sends out a path with $$n$$ turns. So $$n$$ would be equal to $$n+1$$, and this is impossible.
 
-The Clerk checks the proof and stamps it. Now there is a sheet in the file that says:
+The Clerk checks the proof and stamps it. It is a machine that would turn Cleo's machine into an element of the empty type, and so there is now a sheet in the file with this type and its meaning:
 
+> $$\big((x:\bigcirc)\to(\mathsf{base}=x)\big)\to\bot$$
+>
 > It is not true that for every position, there is a path from $$\mathsf{base}$$ to it.
 
 Ben thinks that this is absurd. If it is not true, then the Skeptic should show him a position that he cannot reach. The Skeptic chooses $$\mathsf{loop}(i)$$ with the slider somewhere near the beginning, and Ben goes along $$\mathsf{loop}$$ until he is there. The Skeptic chooses a position near the end, and Ben goes there too. After the fifth position, the Skeptic gives up.
@@ -78,6 +80,8 @@ Ben thinks that this is easy. Cleo once added an axiom that makes equivalent typ
 
 The Clerk looks for the word "statement" in his book and does not find it. In his book, there are only types, and a proof is an element of a type. So he writes down the axiom like this:
 
+> $$\begin{aligned}&(A:\mathsf{Type})\to(x:A)\\&\qquad\to(y:A)\to(x=y)\end{aligned}$$
+>
 > For every type $$A$$, any two elements of $$A$$ are equal.
 
 With this axiom, the Clerk accepts Cleo's machine, because now he finds a rule that makes $$\mathsf{loop}$$ equal to $$\mathsf{refl}$$. The Skeptic asks him to take out another sheet, which is also in the file. On this one, Cleo used the machine $$\mathsf{Color}$$, which puts squares above the circle, and red and blue change places with every turn. A red square that is moved along $$\mathsf{refl}$$ stays red, and if it is moved along $$\mathsf{loop}$$, it becomes blue (Figure 3). "If the two paths are equal, then red is equal to blue," he says to Ben. "Your axiom proves Cleo's statement, and it proves every false statement too."
@@ -93,7 +97,11 @@ Ben asks the Clerk to cross out the axiom.
 
 Ada still wants the same thing as Ben. For the question on the form, it should make no difference whether one goes around the circle or stands still. But this time, red must not become equal to blue. So she looks for a statement for which the difference between two proofs has never caused any trouble.
 
-She finds one among the numbers. Two natural numbers can be equal in only one way, so $$2=2$$ has only one proof. If Ben and Cleo both prove it, their proofs are equal, and the Clerk does not need an axiom for this. A type in which any two elements are equal is called a **mere proposition**. The only thing that one can learn about it is whether it has an element, and this is all that the form asks for.
+She finds one among the numbers. Two natural numbers can be equal in only one way, so $$2=2$$ has only one proof. If Ben and Cleo both prove it, their proofs are equal, and the Clerk does not need an axiom for this. A type $$A$$ in which any two elements are equal is called a **mere proposition**. For such a type, there is a machine of type
+
+$$(x:A)\to(y:A)\to(x=y).$$
+
+This is what Ben's axiom says about all types, and here it is only required of a single one. If a type is a mere proposition, we can only learn whether it has an element, and this is all that the form asks for.
 
 The type $$\mathsf{base}=\mathsf{base}$$ is not a mere proposition, because it has a different element for every number of turns. Ben's axiom said that these elements are equal, although $$\mathsf{Color}$$ can tell them apart. Ada would like to leave this type as it is and put a second one next to it. The second type should have an element whenever the first one has an element, and it should be a mere proposition.
 
@@ -141,11 +149,13 @@ Ada reads out the two types. The Skeptic's sheet is about $$\mathsf{base}=x$$. I
 
 ## Can the path be taken out again?
 
-Ben is satisfied, but he does not want to stop here. If there is a path to every position, he says, then one can take it out and look at it. He only needs a machine that turns an element of $$\lVert A\rVert$$ into an element of $$A$$, for every type $$A$$.
+Ben is satisfied, but he does not want to stop here. If there is a path to every position, he says, then one can take it out and look at it. He only needs a machine that turns an element of $$\lVert A\rVert$$ into an element of $$A$$, for every type $$A$$:
+
+$$(A:\mathsf{Type})\to\lVert A\rVert\to A.$$
 
 The Skeptic picks up Cleo's sheet. For every position on the circle, he says, he can use Ben's machine to take out the path, and so he can state a path for every position. This contradicts his own proof, which says that this is impossible.
 
-Cleo can also see where such a machine gets stuck. The definition of $$\lVert A\rVert$$ contains paths, and so a machine that receives its elements must also say what it sends out along these paths. Suppose that a machine receives an element of $$\lVert\mathsf{base}=\mathsf{base}\rVert$$ and sends out the number of turns. For $$\lvert\mathsf{refl}\rvert$$ it sends out $$0$$, and for $$\lvert\mathsf{loop}\rvert$$ it sends out $$1$$. The two inputs are connected by a path, so the Clerk wants a path from $$0$$ to $$1$$, and there is none (Figure 6, top).
+Cleo can also see where such a machine gets stuck. The definition of $$\lVert A\rVert$$ contains paths, and so a machine that receives its elements must also say what it sends out along these paths. Suppose that a machine of type $$\lVert\mathsf{base}=\mathsf{base}\rVert\to\mathbb Z$$ sends out the number of turns. For $$\lvert\mathsf{refl}\rvert$$ it sends out $$0$$, and for $$\lvert\mathsf{loop}\rvert$$ it sends out $$1$$. The two inputs are connected by a path, so the Clerk wants a path from $$0$$ to $$1$$, and there is none (Figure 6, top).
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-4/6.png" alt="Figure 6: If two inputs are connected, the results must be connected too" loading="lazy">
@@ -156,15 +166,19 @@ So one can put a path into this type, says the Skeptic, and then nobody can ask 
 
 There are questions that one can ask, says Cleo. All the results have to be connected by paths, and in a mere proposition they always are (Figure 6, bottom). This gives her a rule, and the Clerk copies it into his book:
 
-> Let $$P$$ be a mere proposition. To build a machine from $$\lVert A\rVert$$ to $$P$$, it is enough to build a machine from $$A$$ to $$P$$.
+> Let $$P$$ be a mere proposition. To build a machine of type $$\lVert A\rVert\to P$$, it is enough to build a machine of type $$A\to P$$.
 
-Ben sees what this means for the circle. Suppose that there is a statement about every position $$x$$, and that it is always a mere proposition. If he has a proof of it at $$\mathsf{base}$$, he can take a path from $$\mathsf{base}$$ to $$x$$ and move the proof along it, and then he has a proof at $$x$$. He does not know which path it is, but by Cleo's rule, he may work with it as if he did. So a mere proposition that is true at $$\mathsf{base}$$ is true on the whole circle. The Clerk writes this down too.
+Ben sees what this means for the circle. Suppose that there is a statement $$P(x)$$ about every position $$x$$, and that it is always a mere proposition. If he has a proof of it at $$\mathsf{base}$$, he can take a path from $$\mathsf{base}$$ to $$x$$ and move the proof along it, and then he has a proof at $$x$$. He does not know which path it is, but by Cleo's rule, he may work with it as if he did. So a mere proposition that is true at $$\mathsf{base}$$ is true on the whole circle, and the Clerk writes this down too:
+
+> Let $$P(x)$$ be a mere proposition for every $$x$$. Then there is a machine of type $$P(\mathsf{base})\to(x:\bigcirc)\to P(x)$$.
 
 ## What can be computed with a hidden path?
 
 Until now, only proofs have come out of a truncation, says the Skeptic. He wants to know whether a machine can also compute something with a path that nobody is allowed to see.
 
-Cleo takes the squares above the circle as an example. Above $$\mathsf{base}$$ there are two of them, a red one and a blue one. Above every other position there are also two elements, but there nobody can say which of them is red, because the colors change places with every turn. So she chooses a task for which one does not have to know this. The Skeptic points to an element $$a$$ above some position $$x$$, and her machine sends out the other element $$b$$ (Figure 7).
+Cleo takes the squares above the circle as an example. Above $$\mathsf{base}$$ there are two of them, a red one and a blue one. Above every other position there are also two elements, but there nobody can say which of them is red, because the colors change places with every turn. So she chooses a task for which nobody has to know this. The Skeptic points to an element $$a$$ above some position $$x$$, and her machine sends out the other element $$b$$ (Figure 7). The elements above $$x$$ form the type $$\mathsf{Color}(x)$$, and so the type of her machine is
+
+$$(x:\bigcirc)\to\mathsf{Color}(x)\to\mathsf{Color}(x).$$
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-4/7.png" alt="Figure 7: What lies above the circle, and what Cleo's machine does" loading="lazy">
@@ -184,7 +198,11 @@ Cleo has proved that there is a path to every position. But this path is in the 
   <figcaption>Figure 8: Two different paths, and the same result</figcaption>
 </figure>
 
-So the result does not depend on the path. The Clerk asks for a proof, because he may only use a path from the truncation if the result lies in a mere proposition. Cleo shows him that it does. Her machine sends out an element that is different from $$a$$, and there is only one such element. (The details are in the appendix.) The Clerk stamps the machine.
+So the result does not depend on the path. The Clerk is not allowed to accept this yet. He may only use a path from the truncation if the result lies in a mere proposition, and $$\mathsf{Color}(x)$$ is not one, because it has two different elements. Cleo changes the machine a little, so that it also sends out a proof that $$b$$ is different from $$a$$:
+
+$$\begin{aligned}&(x:\bigcirc)\to(a:\mathsf{Color}(x))\\&\qquad\to(b:\mathsf{Color}(x))\times(b\neq a)\end{aligned}$$
+
+Now the result is a pair, and because there is only one element that is different from $$a$$, there is only one such pair. This means that the result lies in a mere proposition. (The details are in the appendix.) The Clerk stamps the machine.
 
 The Skeptic chooses a position in the middle and points to one of the two elements. The machine sends out the other one. He puts this one in as well, and the first one comes back. Then he asks which path the machine has used. Nobody can tell him, says Cleo, and he would not notice any difference.
 
@@ -208,11 +226,7 @@ When the Skeptic found a hole in the picture of the truncation, Ben proved that 
 
 ## Appendix: how Cleo's last machine is built
 
-Cleo's last machine receives a position $$x$$ and an element $$a$$ above it, and it sends out the other element above $$x$$. The elements above $$x$$ form the type $$\mathsf{Color}(x)$$. To satisfy the Clerk, the machine also sends out a proof that its result $$b$$ is different from $$a$$, and so it has the following type:
-
-$$\begin{aligned}&(x:\bigcirc)\to(a:\mathsf{Color}(x))\\&\qquad\to(b:\mathsf{Color}(x))\times(b\neq a)\end{aligned}$$
-
-The proof is necessary. Without it, the result would lie in $$\mathsf{Color}(x)$$, which has two different elements, and Cleo's rule could not be used. With the proof, the result lies in a mere proposition, and there are two reasons for this:
+Cleo's last machine receives a position $$x$$ and an element $$a$$ above it, and it sends out the other element $$b$$ together with a proof of $$b\neq a$$. The type of these pairs is a mere proposition, for two reasons:
 
 - The second component, $$b\neq a$$, is short for $$(b=a)\to\bot$$. Two machines of this type are equal if they give equal results for every input, and any two elements of $$\bot$$ are equal, because there are none. So $$b\neq a$$ is a mere proposition, and two results are equal as soon as their first components are equal.
 - There is at most one $$b$$ that is different from $$a$$. Above $$\mathsf{base}$$, this is true because there are only two squares. "There is at most one" is itself a mere proposition, and so by Ben's rule, it is true on the whole circle.

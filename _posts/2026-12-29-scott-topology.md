@@ -13,7 +13,7 @@ The Clerk is waiting too. He keeps a **register** of all the programs in the com
 
 Ben does not think that anybody has to wait for this. A program is only a function, he says, which receives an input and gives back an output. If they understand which functions these programs are, they can fill in this row by thinking about it, and then they can go to dinner.
 
-The Skeptic does not believe that there can be such a file at all. The mirror can receive every program, and so there must be a row in its file for every program in the register, even for the mirror itself. He calls the collection of all the files $$D$$, and to keep things simple, he only considers programs that receive a program and give back a program. Then every file in $$D$$ describes a function from $$D$$ to $$D$$, because it says which file the result has if the file of the input is known. And if a program is only a function, every function from $$D$$ to $$D$$ needs a file. So $$D$$ would have to be the same as the collection of its own functions, and he writes this on a sheet of paper:
+The Skeptic does not believe that there can be such a file at all. The mirror can receive every program, and so there must be a row in its file for every program in the register, even for the mirror itself. He calls the collection of all the files $$D$$, and to keep things simple, he only considers programs that receive a program and give back a program. Then every file in $$D$$ describes a function from $$D$$ to $$D$$, because it says which file the result has if the file of the input is known. Such a function has the **type** $$D\to D$$, and the function of the mirror is one of them. And if a program is only a function, every function from $$D$$ to $$D$$ needs a file. So $$D$$ would have to be the same as the collection of its own functions, and he writes this on a sheet of paper:
 
 $$D \;=\; (D\to D)$$
 
@@ -30,7 +30,7 @@ Ben knows this theorem, and there is no mistake in it. But Cleo gave the mirror 
 
 ## What does a blank row mean?
 
-The Skeptic picks another file out of the register, which looks much simpler. It belongs to a program that was found on an old computer in the cellar, and this program receives a number and gives back a number. Its file is a simple list, with one row for every input, and in each row there is room for the result. For the number $$3$$ the result was $$6$$, and the Clerk has written this down. For the number $$5$$ the program has been running since yesterday on a second screen. Cleo is sure that it hangs, but the row for $$5$$ is blank (Figure 2). The Clerk only writes down what has been seen, and nobody has seen that there is no result for $$5$$. There just has not been one so far. If it comes, he will fill in the row, and he writes in ink, so that nothing is ever crossed out.
+The Skeptic picks another file out of the register, which looks much simpler. It belongs to a program that was found on an old computer in the cellar, and this program receives a number and gives back a number, and so the type of its function is $$\mathbb N\to\mathbb N$$. Its file is a simple list, with one row for every input, and in each row there is room for the result. For the number $$3$$ the result was $$6$$, and the Clerk has written this down. For the number $$5$$ the program has been running since yesterday on a second screen. Cleo is sure that it hangs, but the row for $$5$$ is blank (Figure 2). The Clerk only writes down what has been seen, and nobody has seen that there is no result for $$5$$. There just has not been one so far. If it comes, he will fill in the row, and he writes in ink, so that nothing is ever crossed out.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/scott/2.png" alt="Figure 2: Two rows in the file of the program from the cellar" loading="lazy">
@@ -65,7 +65,7 @@ In mathematics, sets that can be combined like this are called a **topology**. S
 
 ## Are there not too many functions?
 
-The Skeptic reminds them of Cantor. There are still more functions than files, and so far they have not got rid of a single one. Cantor's proof even shows them a function for which there can be no file. If $$x$$ is any program, he writes $$x\,x$$ for what comes out when $$x$$ receives itself. This is what the mirror gives back if it receives $$x$$, and the Skeptic only has to change the mirror a little. He takes two different results $$a$$ and $$b$$, and he defines
+The Skeptic reminds them of Cantor. There are still more functions than files, and so far they have not got rid of a single one. Cantor's proof even shows them a function for which there can be no file. If $$x$$ is any program, he writes $$x\,x$$ for what comes out when $$x$$ receives itself. This is what the mirror gives back if it receives $$x$$, and the Skeptic only has to change the mirror a little. He takes two different results $$a$$ and $$b$$, and he defines a function $$d$$ of type $$D\to D$$:
 
 $$d\,x \;=\; \text{if } x\,x \text{ is } a \text{ then } b \text{ else } a$$
 
@@ -109,7 +109,7 @@ Ada suggests that they give a name to every possible page 1 too, so that they on
   <figcaption>Figure 6: There are two ways to fill in page 0, and three ways to fill in page 1. The fourth way is not a continuous function</figcaption>
 </figure>
 
-The collection of the three pages is called $$D_1$$, and it contains all the continuous functions from $$D_0$$ to $$D_0$$. These pages can be put in order as well. At the bottom is $$\textsf{blank}_1$$. If the Clerk writes $$\textsf{stops}_0$$ into the row for $$\textsf{stops}_0$$, he gets $$\textsf{waits}_1$$, and if he writes it into the other row too, he gets $$\textsf{stops}_1$$. There are open sets in $$D_1$$ too (Figure 7), and they can ask again which functions from $$D_1$$ to $$D_1$$ are continuous.
+The collection of the three pages is called $$D_1$$. It contains all the continuous functions from $$D_0$$ to $$D_0$$, and this can be written as $$D_1=(D_0\to D_0)$$. These pages can be put in order as well. At the bottom is $$\textsf{blank}_1$$. If the Clerk writes $$\textsf{stops}_0$$ into the row for $$\textsf{stops}_0$$, he gets $$\textsf{waits}_1$$, and if he writes it into the other row too, he gets $$\textsf{stops}_1$$. There are open sets in $$D_1$$ too (Figure 7), and they can ask again which functions from $$D_1$$ to $$D_1$$ are continuous.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/scott/7.png" alt="Figure 7: The pages 0 and the pages 1, from the bottom to the top. The green sets are open" loading="lazy">
@@ -125,7 +125,11 @@ Now Cleo can ask her long question in a few words. She wants to know what the mi
 
 The Skeptic does not like these names. On page 0 the mirror is called $$\textsf{blank}_0$$, and on page 1 it is called $$\textsf{waits}_1$$, and he would like to know which of the two it is. For Cleo, it is the same program on both pages, and she has only asked it more questions on the second one. The name $$\textsf{blank}_0$$ only says that they did not know more about the program after the first round.
 
-Cleo says that they can go on like this. In every round, they ask what the program does if it receives an input with one of the possible pages from the round before. All the possible pages 2 form the collection $$D_2$$, and they are the continuous functions from $$D_1$$ to $$D_1$$. All the possible pages 3 form the collection $$D_3$$, and so on. No page has to wait until another file is finished, because it only needs the possible pages from the round before.
+Cleo says that they can go on like this. In every round, they ask what the program does if it receives an input with one of the possible pages from the round before. All the possible pages 2 form the collection $$D_2$$, all the possible pages 3 form the collection $$D_3$$, and so on:
+
+$$D_2=(D_1\to D_1),\quad D_3=(D_2\to D_2),\;\ldots$$
+
+No page has to wait until another file is finished, because it only needs the possible pages from the round before.
 
 ## Can a file be looked up in itself?
 
@@ -149,7 +153,15 @@ Meanwhile, Ada has put two files next to each other, page by page. She wants to 
 
 This also works if the second file is a copy of the first one. So a file can be looked up in itself, although none of its pages can.
 
-This means that every file in $$D$$ describes a function from $$D$$ to $$D$$, and this function is continuous. The other direction is still missing, because every continuous function has to have a file too. Cleo would write this file page by page. Page 1 says what the function does if only page 0 of the input is known, page 2 says what it does if page 1 of the input is known, and so on.
+This means that every file in $$D$$ describes a function from $$D$$ to $$D$$, and this function is continuous. Ada has found a way from the files to the functions, and its type is
+
+$$D\to(D\to D).$$
+
+The way back is still missing, because every continuous function has to have a file too. It must have the type
+
+$$(D\to D)\to D.$$
+
+Cleo would write this file page by page. Page 1 says what the function does if only page 0 of the input is known, page 2 says what it does if page 1 of the input is known, and so on.
 
 The Skeptic objects that two different functions could have the same file. He writes down a function that says "stops" for only one program, the one that gives back its input unchanged, and that is blank for all the others. But no page is enough to recognize this program, because there are always other programs with the same page. The Clerk would have to leave every page of this function blank, and its file would look like the file of a function that never stops.
 
@@ -162,7 +174,7 @@ The Skeptic also objects that Cleo's file begins with page 1, while every file i
   <figcaption>Figure 11: The pages of a function are the pages of a file. Only page 0 has to be looked up on page 1</figcaption>
 </figure>
 
-Ada looks for the sheet of paper from the beginning.
+Now there is a way in both directions, and Ada looks for the sheet of paper from the beginning.
 
 $$D \;=\; (D\to D)$$
 

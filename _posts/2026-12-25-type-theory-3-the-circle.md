@@ -97,9 +97,9 @@ To show clearly what is wrong, Cleo draws it in another way, with the results of
 
 So the Clerk writes the instructions into his book:
 
-> To build a machine that starts from the circle, give an element $$a$$, and a path $$l$$ from $$a$$ back to $$a$$.
+> To build a machine of type $$\bigcirc\to A$$, give an element $$a:A$$ and a path $$l:a=a$$.
 
-Following this rule, Cleo builds another machine. It receives positions on the circle and sends out positions on the circle, but in the opposite direction. For $$\mathsf{base}$$ it sends out $$\mathsf{base}$$, and for $$\mathsf{loop}(i)$$ it sends out $$\mathsf{loop}(\bar i)$$. While the received position travels one way around the circle, the position sent out travels the other way, and both return to the start at the same time (Figure 6). This time the Clerk does not send it back.
+Following this rule, Cleo builds another machine, whose type is $$\bigcirc\to\bigcirc$$. It receives positions on the circle and sends out positions on the circle, but in the opposite direction. For $$\mathsf{base}$$ it sends out $$\mathsf{base}$$, and for $$\mathsf{loop}(i)$$ it sends out $$\mathsf{loop}(\bar i)$$. While the received position travels one way around the circle, the position sent out travels the other way, and both return to the start at the same time (Figure 6). This time the Clerk does not send it back.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-3/6.png" alt="Figure 6: A machine that goes the opposite way" loading="lazy">
@@ -108,7 +108,9 @@ Following this rule, Cleo builds another machine. It receives positions on the c
 
 ## A first attempt
 
-They have the circle, and they know how to use it. The Skeptic reminds them that they have not yet begun on the actual claim. How do they prove that $$\mathsf{loop}$$ is not equal to $$\mathsf{refl}$$?
+They have the circle, and they know how to use it. The Skeptic reminds them that they have not yet begun on the actual claim. How do they prove that $$\mathsf{loop}$$ is not equal to $$\mathsf{refl}$$? The Clerk will want to have a machine that turns a proof of the opposite into an element of the empty type:
+
+$$(\mathsf{loop}=\mathsf{refl})\to\bot.$$
 
 Does that even need a proof, asks Cleo? They are written differently, and the Clerk can see that for himself. The Skeptic replies that $$a+b$$ and $$b+a$$ are written differently too, and yet they are equal. The Clerk agrees. When two things are written differently, it means only that he cannot confirm by himself that they are equal. It does not mean that they are not equal.
 
@@ -142,7 +144,11 @@ Ben does not agree. It shows only that the square and the natural numbers are to
 
 But where can such a place be found? Cleo says that the Skeptic mentioned it himself. It is the path from $$\square$$ back to $$\square$$ that they saw last time. It is an equality between types. Put a square into the transporter and move it once along this path, and red becomes blue and blue becomes red. Let us call this path $$s$$.
 
-So what the machine sends out should not be a color but a **type**. Cleo builds a machine that starts from the circle, called $$\mathsf{Color}$$, and specifies two things (Figure 9):
+So what the machine sends out should not be a color but a **type**. Types are themselves elements of a larger type, which is written $$\mathsf{Type}$$, and so a machine can send them out like anything else. Cleo builds a machine that starts from the circle and calls it $$\mathsf{Color}$$:
+
+$$\mathsf{Color}:\bigcirc\to\mathsf{Type}.$$
+
+For this, she specifies two things (Figure 9):
 
 - For $$\mathsf{base}$$, send out the type $$\square$$.
 - For $$\mathsf{loop}(i)$$, send out $$s(i)$$.
@@ -193,7 +199,7 @@ Cleo now has the thing that they were looking for. Given any path $$p$$ from $$\
   <figcaption>Figure 12: The same action, with different results</figcaption>
 </figure>
 
-The same thing was done to both paths. If $$\mathsf{loop}$$ were equal to $$\mathsf{refl}$$, red would be equal to blue, and that is impossible. So $$\mathsf{loop}$$ is not equal to $$\mathsf{refl}$$, and the claim is true.
+The same thing was done to both paths. If $$\mathsf{loop}$$ were equal to $$\mathsf{refl}$$, red would be equal to blue, and from this we can make an element of $$\bot$$. This is the machine of type $$(\mathsf{loop}=\mathsf{refl})\to\bot$$ that the Clerk wanted to have. So $$\mathsf{loop}$$ is not equal to $$\mathsf{refl}$$, and the claim is true.
 
 The Skeptic is silent for a while, and then admits that this time they really have produced a different path. The first discussion left a question open: is every proof of $$x=x$$ equal to $$\mathsf{refl}$$? Now that has an answer as well. In the square and the natural numbers it is true, and in $$\bigcirc$$ it is not.
 
@@ -212,7 +218,7 @@ Then please find an action that can tell them apart, says the Skeptic.
 
 That is not difficult either, says Cleo. For each turn, add one to a number. Then however many turns are made, it never comes back to what it was. She is about to build the machine with natural numbers when the Skeptic asks about going around backward. Starting from $$0$$ and going around once in the other direction, what should the number be? Cleo then remembers that a path between types has to come from a pair of functions that convert there and back. The opposite of adding one is subtracting one, but one cannot be subtracted from the natural number $$0$$. So she includes the negative numbers too, and uses the **integers** $$\mathbb Z$$, that is, $$\cdots,-2,-1,0,1,2,\cdots$$. Adding one and subtracting one are a pair of functions that convert there and back. They give a path from $$\mathbb Z$$ back to $$\mathbb Z$$, and moving along it once adds one.
 
-Following the example of $$\mathsf{Color}$$, Cleo builds another machine, called $$\mathsf{Num}$$. For $$\mathsf{base}$$ it sends out $$\mathbb Z$$, and along $$\mathsf{loop}$$ it follows this add-one path.
+Following the example of $$\mathsf{Color}$$, Cleo builds another machine, $$\mathsf{Num}:\bigcirc\to\mathsf{Type}$$. For $$\mathsf{base}$$ it sends out $$\mathbb Z$$, and along $$\mathsf{loop}$$ it follows this add-one path.
 
 The Skeptic knows by now what to ask. What is above $$\mathsf{loop}(i)$$? Cleo is prepared as well. The answer is again a glue type (Figure 14). The backing is the integers, and integers are attached at both ends, but in different ways. At the $$0$$ end they are attached by adding one. $$0$$ is attached to the $$1$$ on the backing, $$1$$ is attached to the $$2$$, and every number is shifted by one place. At the $$1$$ end, every number is attached to itself. So if we start from the integer $$0$$ at the $$0$$ end, we first drop onto the $$1$$ on the backing, slide along the backing to the other end, and hand over $$1$$, which is exactly one more.
 
@@ -228,7 +234,11 @@ After one full turn we are back at $$\mathsf{base}$$. Starting from $$0$$, one t
   <figcaption>Figure 15: Each turn goes up one floor</figcaption>
 </figure>
 
-With this staircase we can define the **number of turns** of a path. Start from $$0$$, move along $$\mathsf{Num}(p(i))$$, and the integer at the end is the number of turns of $$p$$, written $$\mathsf{Count}(p)$$. The Clerk computes some examples (Figure 16). Each turn forward adds one, and each turn backward subtracts one.
+With this staircase we can define the **number of turns** of a path. Start from $$0$$, move along $$\mathsf{Num}(p(i))$$, and the integer at the end is the number of turns of $$p$$, written $$\mathsf{Count}(p)$$. So $$\mathsf{Count}$$ is a machine that turns paths into integers:
+
+$$\mathsf{Count}:(\mathsf{base}=\mathsf{base})\to\mathbb Z.$$
+
+The Clerk computes some examples (Figure 16). Each turn forward adds one, and each turn backward subtracts one.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-3/16.png" alt="Figure 16: Numbers of turns computed by the Clerk" loading="lazy">
@@ -243,7 +253,11 @@ The Skeptic is not finished. He opens his notebook and reads out what Ben said a
 
 He gives two paths on the spot. One is $$p$$: three turns forward, and then one turn backward. The other is $$q$$: one turn forward, one turn back, and then two turns forward. Both have $$2$$ as their number of turns, but they go about it quite differently.
 
-Ben says that both can be compared with the simplest path of this kind, which just makes two turns. In general, for every integer $$n$$ there is a **standard path**, written $$\mathsf{Walk}(n)$$. $$\mathsf{Walk}(0)$$ is $$\mathsf{refl}$$, which stands still. $$\mathsf{Walk}(n)$$ makes $$n$$ turns forward, or backward if $$n$$ is negative. In both $$p$$ and $$q$$, a turn forward and a turn backward cancel, and what is left is $$\mathsf{Walk}(2)$$. So $$p$$ is equal to $$q$$ (Figure 17).
+Ben says that both can be compared with the simplest path of this kind, which just makes two turns. In general, for every integer $$n$$ there is a **standard path**, written $$\mathsf{Walk}(n)$$. $$\mathsf{Walk}(0)$$ is $$\mathsf{refl}$$, which stands still. $$\mathsf{Walk}(n)$$ makes $$n$$ turns forward, or backward if $$n$$ is negative. This is a machine in the opposite direction, which turns integers into paths:
+
+$$\mathsf{Walk}:\mathbb Z\to(\mathsf{base}=\mathsf{base}).$$
+
+In both $$p$$ and $$q$$, a turn forward and a turn backward cancel, and what is left is $$\mathsf{Walk}(2)$$. So $$p$$ is equal to $$q$$ (Figure 17).
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-3/17.png" alt="Figure 17: Both are equal to the same standard path, so they are equal to each other" loading="lazy">
@@ -264,7 +278,9 @@ To prove something about arbitrary paths, Ben's favorite tool is path induction,
 error: Num y !=< ℤ
 ```
 
-The Clerk explains that once the endpoint has been changed to $$y$$, what $$\mathsf{Count}(p)$$ produces is no longer an integer but an element of $$\mathsf{Num}(y)$$, and $$\mathsf{Walk}$$ accepts only integers.
+The Clerk explains that once the endpoint has been changed to $$y$$, what $$\mathsf{Count}(p)$$ produces is no longer an integer but an element of $$\mathsf{Num}(y)$$, and $$\mathsf{Walk}$$ accepts only integers. He writes the two types below each other, and what comes out of the first machine does not fit into the second one any more:
+
+$$\begin{aligned}\mathsf{Count}&:(\mathsf{base}=y)\to\mathsf{Num}(y)\\\mathsf{Walk}&:\mathbb Z\to(\mathsf{base}=\mathsf{base})\end{aligned}$$
 
 After some discussion, the friends divide the remaining work into three steps. First, Cleo will work out what $$\mathsf{Count}$$ actually produces when the endpoint is $$y$$. Then Ada will rewrite the rules of $$\mathsf{Walk}$$, so that it accepts such things. Finally, Ben will use path induction.
 
@@ -285,7 +301,11 @@ Cleo has already thought about the second step as well. We need to get from a po
 
 The Skeptic thinks that it is a beautiful picture, but the Clerk has not written anything down. There is no such word as "projection" in his book, he says, and he asks them to state it according to the rules.
 
-Ada takes over. The new version of $$\mathsf{Walk}$$ has to be specified for every position $$y$$ on the circle. It receives an element of $$\mathsf{Num}(y)$$ and sends out a path from $$\mathsf{base}$$ to $$y$$. This is a machine that starts from the circle, so two things have to be specified.
+Ada takes over. The new version of $$\mathsf{Walk}$$ has to be specified for every position $$y$$ on the circle. It receives an element of $$\mathsf{Num}(y)$$ and sends out a path from $$\mathsf{base}$$ to $$y$$, and so its type is
+
+$$\mathsf{Walk}:(y:\bigcirc)\to\mathsf{Num}(y)\to(\mathsf{base}=y).$$
+
+(When it is clear which $$y$$ is meant, we leave it out and write $$\mathsf{Walk}(n)$$ as before.) This is a machine that starts from the circle, so two things have to be specified.
 
 The first is what to do when $$y$$ is $$\mathsf{base}$$. In this case what is received is an ordinary integer $$n$$, and the original standard path $$\mathsf{Walk}(n)$$ is sent out.
 
