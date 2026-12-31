@@ -99,7 +99,7 @@ So the Clerk writes the instructions into his book:
 
 > To build a machine of type $$\bigcirc\to A$$, give an element $$a:A$$ and a path $$l:a=a$$.
 
-Following this rule, Cleo builds another machine, whose type is $$\bigcirc\to\bigcirc$$. It receives positions on the circle and sends out positions on the circle, but in the opposite direction. For $$\mathsf{base}$$ it sends out $$\mathsf{base}$$, and for $$\mathsf{loop}(i)$$ it sends out $$\mathsf{loop}(\bar i)$$. While the received position travels one way around the circle, the position sent out travels the other way, and both return to the start at the same time (Figure 6). This time the Clerk does not send it back.
+Following this rule, Cleo builds another machine, whose type is $$\bigcirc\to\bigcirc$$. It receives a position on the circle and sends out another one, which moves in the opposite direction. For $$\mathsf{base}$$ it sends out $$\mathsf{base}$$, and for $$\mathsf{loop}(i)$$ it sends out $$\mathsf{loop}(\bar i)$$. While the received position travels one way around the circle, the position sent out travels the other way, and both return to the start at the same time (Figure 6). This time the Clerk does not send it back.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-3/6.png" alt="Figure 6: A machine that goes the opposite way" loading="lazy">
@@ -114,7 +114,7 @@ $$(\mathsf{loop}=\mathsf{refl})\to\bot.$$
 
 "Does that even need a proof?" asks Cleo. They are written differently, and the Clerk can see that for himself. The Skeptic replies that $$a+b$$ and $$b+a$$ are written differently too, and yet they are equal. The Clerk agrees. When two things are written differently, this only means that he cannot confirm by himself that they are equal, and not that they are different.
 
-To show that two things are equal, it is enough to produce a path that connects them. To show that they are not equal, there is no such ready-made method. Ben thinks for a while, and proposes an indirect one.
+To show that two things are equal, it is enough to produce a path that connects them. To show that they are not equal, there is no such ready-made method. Ben thinks for a while and proposes an indirect one.
 
 Suppose that $$x$$ and $$y$$ are equal, so there is a path $$p$$ from $$x$$ to $$y$$. Take any machine $$h$$, and put into it every position along the path, so that it sends out $$h(p(i))$$. When the slider is at $$0$$ this is $$h(x)$$, and when it is at $$1$$ this is $$h(y)$$, so it is a path from $$h(x)$$ to $$h(y)$$ (Figure 7, top). In other words, **if two equal things are put into the same machine, the results must also be equal**. Conversely, if there is a machine that gives unequal results for $$x$$ and $$y$$, then $$x$$ and $$y$$ cannot be equal.
 
@@ -129,7 +129,7 @@ The Skeptic says that he would very much like to see what this something is.
 
 Ben plans to use the kind of machine that they have just built, one that starts from the circle. If the positions along a path are put into it one after another, the results form a path too. Put in $$\mathsf{loop}$$, and what comes out is the specified $$l$$. Put in $$\mathsf{refl}$$, which always stays at $$\mathsf{base}$$, and what comes out always stays at $$a$$. As long as $$l$$ does not stay at $$a$$, the two can be told apart.
 
-First he builds a machine that sends out squares. For $$\mathsf{base}$$ it sends out red, so next he needs a path from red back to red. The Skeptic immediately says that, as they saw last time, a color cannot change partway as the slider is pushed. To go from red back to red, the only way is to stay at red. Ben tries, and it is just as the Skeptic says. $$\mathsf{loop}$$ and $$\mathsf{refl}$$ give exactly the same result. He changes to natural numbers, but the only path from $$2$$ back to $$2$$ is again to stay at $$2$$ (Figure 8).
+First he builds a machine that sends out squares. For $$\mathsf{base}$$ it sends out red, so next he needs a path from red back to red. The Skeptic immediately says that, as they saw last time, a color cannot change partway as the slider is pushed. To go from red back to red, the only way is to stay at red. Ben tries, and it is just as the Skeptic says: $$\mathsf{loop}$$ and $$\mathsf{refl}$$ give exactly the same result. He changes to natural numbers, but the only path from $$2$$ back to $$2$$ is again to stay at $$2$$ (Figure 8).
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-3/8.png" alt="Figure 8: Sent into squares or natural numbers, loop is flattened to a point" loading="lazy">
@@ -180,7 +180,7 @@ So the type in the middle is neither $$\square$$ nor $$\triangle$$. It is "a bac
 
 The Skeptic stares at the first of these for a long time. Should it count as red, he asks, or as blue?
 
-Ada says that there is no definite answer to this question. Seen from the $$0$$ end, it is a red square that has slid over. Seen from the $$1$$ end, it is a blue square that has slid over. When the red square drops onto the backing, it is a red triangle all the way across, and does not suddenly change color anywhere. It is only that at the other end, what is attached above it is the blue square instead.
+Ada says that there is no definite answer to this question. Seen from the $$0$$ end, it is a red square that has slid over. Seen from the $$1$$ end, it is a blue square that has slid over. When the red square drops onto the backing, it is a red triangle all the way across, and does not suddenly change color anywhere. The only difference is that at the other end, it is the blue square that is attached above it.
 
 Cleo draws the two elements above every position, and then joins the two ends of the circle together. Going around the circle once, red meets blue and blue meets red. So what lies above the circle is not two separate loops, but a single line that goes around twice before it meets its own beginning (Figure 11).
 
@@ -201,13 +201,13 @@ Cleo now has the thing that they were looking for. Given any path $$p$$ from $$\
 
 The same thing was done to both paths. If $$\mathsf{loop}$$ were equal to $$\mathsf{refl}$$, red would be equal to blue, and from this we can make an element of $$\bot$$. This is the machine of type $$(\mathsf{loop}=\mathsf{refl})\to\bot$$ that the Clerk wanted to have. So $$\mathsf{loop}$$ is not equal to $$\mathsf{refl}$$, and the claim is true.
 
-The Skeptic is silent for a while, and then admits that this time they really have produced a different path. The first discussion left a question open: is every proof of $$x=x$$ equal to $$\mathsf{refl}$$? Now that has an answer as well. In the square and the natural numbers it is true, and in $$\bigcirc$$ it is not.
+The Skeptic is silent for a while and then admits that this time, they really have produced a different path. The first discussion left a question open: is every proof of $$x=x$$ equal to $$\mathsf{refl}$$? Now that has an answer as well. In the square and the natural numbers it is true, and in $$\bigcirc$$ it is not.
 
 ## What about two turns?
 
 The friends are about to pack up when the Skeptic speaks again. He accepts that one turn is different from standing still. But what about two turns? Join $$\mathsf{loop}$$ to itself. In the first turn the red square becomes blue, and in the second it becomes red again, which is exactly the result of not moving at all. By the friends' own method, then, are two turns not equal to standing still?
 
-Ben points out that the Skeptic has the argument the wrong way around. Different results show that two paths are different. But the same result does not show that two paths are the same, because it may only be that this particular action cannot tell them apart. The square has only two colors, so of course it can only tell whether the number of turns is odd or even (Figure 13).
+Ben points out that the Skeptic has the argument the wrong way around. Different results show that two paths are different, but the same result does not show that they are the same, because it may only be that this particular action cannot tell them apart. The square has only two colors, so of course it can only tell whether the number of turns is odd or even (Figure 13).
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-3/13.png" alt="Figure 13: Colors can only tell odd from even" loading="lazy">
@@ -216,7 +216,7 @@ Ben points out that the Skeptic has the argument the wrong way around. Different
 
 Then please find an action that can tell them apart, says the Skeptic.
 
-That is not difficult either, says Cleo. For each turn, add one to a number. Then however many turns are made, it never comes back to what it was. She is about to build the machine with natural numbers when the Skeptic asks about going around backward. Starting from $$0$$ and going around once in the other direction, what should the number be? Cleo then remembers that a path between types has to come from a pair of functions that convert there and back. The opposite of adding one is subtracting one, but one cannot be subtracted from the natural number $$0$$. So she includes the negative numbers too, and uses the **integers** $$\mathbb Z$$, that is, $$\cdots,-2,-1,0,1,2,\cdots$$. Adding one and subtracting one are a pair of functions that convert there and back. They give a path from $$\mathbb Z$$ back to $$\mathbb Z$$, and moving along it once adds one.
+That is not difficult either, says Cleo. If they add one to a number for each turn, then however many turns are made, it never comes back to what it was. She is about to build the machine with natural numbers when the Skeptic asks about going around backward. Starting from $$0$$ and going around once in the other direction, what should the number be? Cleo then remembers that a path between types has to come from a pair of functions that convert there and back. The opposite of adding one is subtracting one, but one cannot be subtracted from the natural number $$0$$. So she includes the negative numbers too, and uses the **integers** $$\mathbb Z$$, that is, $$\cdots,-2,-1,0,1,2,\cdots$$. Adding one and subtracting one are a pair of functions that convert there and back. They give a path from $$\mathbb Z$$ back to $$\mathbb Z$$, and moving along it once adds one.
 
 Following the example of $$\mathsf{Color}$$, Cleo builds another machine, $$\mathsf{Num}:\bigcirc\to\mathsf{Type}$$. For $$\mathsf{base}$$ it sends out $$\mathbb Z$$, and along $$\mathsf{loop}$$ it follows this add-one path.
 
@@ -365,7 +365,7 @@ $$a+b=b+a.$$
   <figcaption>Figure 22: First a turns, then b turns</figcaption>
 </figure>
 
-For a moment nobody says anything, and then everyone laughs. This is the equality from the very beginning of the first discussion, the one that the Clerk could not see. At that time Ben proved it for the natural numbers by induction, and the same method works for the integers. None of them had imagined that it was also a statement about paths on a circle.
+For a moment, nobody says anything, and then everyone laughs. This is the equality from the very beginning of the first discussion, the one that the Clerk could not see. At that time Ben proved it for the natural numbers by induction, and the same method works for the integers. None of them had imagined that it was also a statement about paths on a circle.
 
 The Skeptic closes his notebook. He has no more questions.
 
@@ -375,7 +375,7 @@ From beginning to end, the Clerk knew only two rules: an element, and a path fro
 
 So a type can be seen not only as a collection of elements but also as a shape. The elements are points of the shape, the proofs of equalities are paths between points, and an equality between two paths is a surface stretched between them. In this view, although the type $$\square$$ is called the square, its shape is not the square of geometry. It has only the two elements red and blue, with no path between them, so its shape is just two separate points. The natural numbers are likewise a collection of separate points. The shape of $$\bigcirc$$ is a little richer, because there is a path that leads from its point around to itself. Type theory seen in this way is called **homotopy type theory**.
 
-Looking back, all three discussions were about the same thing. The first left a gap. The rules did not say whether every proof of $$x=x$$ is equal to $$\mathsf{refl}$$. The second turned proofs of equalities into real paths, along which the transporter can compute. The third put a path into the definition of a type, and showed by computation that going around once really is not the same as standing still.
+Looking back, all three discussions were about the same thing. The first left a gap, because the rules did not say whether every proof of $$x=x$$ is equal to $$\mathsf{refl}$$. The second turned proofs of equalities into real paths, along which the transporter can compute. The third put a path into the definition of a type, and showed by computation that going around once really is not the same as standing still.
 
 The Clerk collects their sheets and puts them into a file. He cannot close it yet, he says, because there is a form for every shape, and the form asks whether the circle is in one piece. Ben laughs, because anybody can see that. But the Clerk still needs a proof, so they agree to meet at his office in a few days.
 

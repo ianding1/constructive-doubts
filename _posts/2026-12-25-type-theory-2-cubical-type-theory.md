@@ -12,7 +12,7 @@ short_title: "Cubical Type Theory"
 ---
 *This is the sequel to [Part 1, on proofs of equality and the univalence axiom]({% post_url 2026-12-25-type-theory-1-equality-and-univalence %}).*
 
-At the end of the last discussion, Cleo's transporter had stopped, and it refused to move.
+At the end of the last discussion, Cleo's transporter had stopped and refused to move.
 
 Here is a short review. In type theory, "$$x$$ is equal to $$y$$" is a type $$x=y$$, and its elements are the proofs of the equality. With such a proof we can run a transporter, which replaces $$x$$ by $$y$$ inside a type. There is only one case inside the transporter: if the proof put in is $$\mathsf{refl}$$, which says that everything is equal to itself, then send everything out unchanged.
 
@@ -71,9 +71,9 @@ The Skeptic asks what the result is when the slider is somewhere in the middle. 
 
 Then he brings out the proofs that he listed before, and asks Ben to rewrite them one by one with sliders.
 
-First comes $$\mathsf{refl}$$. Ben says that this machine ignores the slider. Wherever $$i$$ is, the result is always $$x$$.
+First comes $$\mathsf{refl}$$. This machine simply ignores the slider, says Ben, and wherever $$i$$ is, the result is always $$x$$.
 
-Next is reversing. Ben says that we only need to push the slider the other way. He writes $$\bar i$$ for the position of $$i$$ as seen from the other end, so $$\bar 0$$ is $$1$$ and $$\bar 1$$ is $$0$$. Then the reverse of $$p$$ is $$p(\bar i)$$. The path is the same path, but it is traveled from $$y$$ back to $$x$$ (Figure 3).
+Next is reversing. For this, says Ben, they only need to push the slider the other way. He writes $$\bar i$$ for the position of $$i$$ as seen from the other end, so $$\bar 0$$ is $$1$$ and $$\bar 1$$ is $$0$$. Then the reverse of $$p$$ is $$p(\bar i)$$. It is the same path, but it is traveled from $$y$$ back to $$x$$ (Figure 3).
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-2/3.png" alt="Figure 3: How different proofs move when the slider is pushed" loading="lazy">
@@ -98,7 +98,7 @@ This machine was Ben's proof. He looks at it for a while, and says that it can b
 
 $$H:(a:\mathbb N)\to(b:\mathbb N)\to(a+b=b+a).$$
 
-Given $$a$$ and $$b$$, it produces a proof. But now a proof is itself a machine with a slider, and only when it is also given the slider position $$i$$ does it produce the final result $$H(a,b,i)$$. So $$H$$ needs two things in all. One is the input $$a$$ and $$b$$, the other is the slider position $$i$$, and either of them may be given first (Figure 4).
+Given $$a$$ and $$b$$, it produces a proof. But now a proof is itself a machine with a slider, and only when it is also given the slider position $$i$$ does it produce the final result $$H(a,b,i)$$. So $$H$$ needs two things in all, the input $$a$$ and $$b$$ and the slider position $$i$$, and either of them may be given first (Figure 4).
 
 If the input is given first, what remains is the slider. As the slider is pushed, the result goes from $$a+b$$ to $$b+a$$. This is what they already had last time.
 
@@ -145,7 +145,7 @@ With these rules, Cleo soon has the machine built. She announces that from begin
 
 The Skeptic disagrees. In his view the difficulty has only been moved to another place. The proof has been put into the type. If there are countless forms of proof, are there not just as many forms of $$A(i)$$?
 
-This time it is the Clerk who answers. He says that the situation is different. A proof is now a machine, and $$p(i)$$ is an expression that can be computed. Whether $$p$$ comes from reversing or from induction, he will first go on computing $$A(i)$$ until its outermost structure appears, and he can see clearly whether it is a row, a pair or a machine. Only then does he choose the rule that applies. There is no limit to the ways of making proofs, but there are only a few structures that can appear in the end.
+This time, it is the Clerk who answers. The situation is different, he says. A proof is now a machine, and $$p(i)$$ is an expression that can be computed. Whether $$p$$ comes from reversing or from induction, he will first go on computing $$A(i)$$ until its outermost structure appears, and he can see clearly whether it is a row, a pair or a machine. Only then does he choose the rule that applies. There is no limit to the ways of making proofs, but there are only a few structures that can appear in the end.
 
 So the Skeptic counts these structures carefully, and finds that two are missing. The first is **equality**. $$x=y$$ is also a type, and its two ends may vary with the slider. The second is $$\mathsf{ua}(e)$$ itself. By the new rule it should also be a type with a slider, which is a square at $$0$$ and a triangle at $$1$$, but no one has said what it is in between.
 
@@ -162,11 +162,11 @@ Ben draws what he has (Figure 7, left). The bottom edge is $$p$$, going from $$x
   <figcaption>Figure 7: Moving an equality means filling in the fourth edge</figcaption>
 </figure>
 
-The Skeptic looks at the picture and opens his notebook. The joining that Ben still owes him, he says, looks just like this. Keep the left end fixed at $$x$$, let the right end move along $$q$$ from $$y$$ to $$z$$, and let the bottom edge be $$x=y$$. Then the missing top edge is $$x=z$$ (Figure 7, middle). The left edge does not move, and both its ends are $$x$$. If it is shrunk to a point, the bottom edge swings around $$x$$ like a fan (Figure 7, right). The two problems are really the same problem.
+The Skeptic looks at the picture and opens his notebook. The joining that Ben still owes him, he says, looks just like this. Keep the left end fixed at $$x$$, let the right end move along $$q$$ from $$y$$ to $$z$$, and let the bottom edge be $$x=y$$. Then the missing top edge is $$x=z$$ (Figure 7, middle). The left edge does not move, and both its ends are $$x$$. If it is shrunk to a point, the bottom edge swings around $$x$$ like a fan (Figure 7, right). So the two problems are really one and the same.
 
 Ben thanks him, but the Skeptic says that it is too early for thanks. Why should we believe that the fourth edge always exists?
 
-Ben thinks about it, and goes back to what equality means. He admits that defining a proof as a machine with a slider says only what its two ends are. It does not guarantee that $$x=y$$ and $$y=z$$ give $$x=z$$. But a relation that cannot do this does not deserve to be called equality. Before, path induction guaranteed it. Now that proofs are defined in a new way, the guarantee has to be written into the rules again. So this is not an extra demand. It is part of what the word "equal" means. He calls this rule **filling**:
+Ben thinks about it and goes back to what equality means. He admits that defining a proof as a machine with a slider says only what its two ends are. It does not guarantee that $$x=y$$ and $$y=z$$ give $$x=z$$. But a relation that cannot do this does not deserve to be called equality. Before, path induction guaranteed it. Now that proofs are defined in a new way, the guarantee has to be written into the rules again. So this is not an extra demand, but part of what the word "equal" means. He calls this rule **filling**:
 
 > Whenever three edges are connected end to end, there is a fourth edge.
 
@@ -185,7 +185,7 @@ The system of rules that the friends are building later came to be called **cubi
 
 The Skeptic accepts this reason, but he has not forgotten the lesson of last time. The rule for $$\mathsf{ua}$$ was also a new rule that only said that a certain proof exists, and as a result the machine stopped. Now another such rule has been added. Does the Clerk know how to compute the fourth edge?
 
-The Clerk says honestly that he does not. The book says only that there is one. It does not say how to find it.
+The Clerk says honestly that he does not. The book says only that there is one, and not how to find it.
 
 In that case, says Ada, they will write it themselves. The method is the same as before: look at the structure of the type, and reduce a complicated filling to simpler ones, until the answer can be seen directly. Then they should begin with the simplest, says the Skeptic, and take them one at a time. He draws three edges and puts a question mark where the fourth is missing. When the friends have filled it in, it will be drawn as a solid red line.
 
@@ -357,7 +357,7 @@ Looking back, what got the machine running again was not some special part made 
 
 Seen in this way, the transporter works because we have specified, for every kind of type, how things are moved along it. The transporter itself is **generic**. It does not know how a row or a machine should be moved. The types supply these methods themselves, like plug-ins, and each box in Figure 10 is one of these plug-ins.
 
-When it moves something, the machine looks only at the outermost layer of the type, finds the corresponding plug-in, and does what it says. The plug-in divides the task into a few simpler moves and hands them back to the transporter, which looks at their outermost layer in turn, and so on, one layer at a time. Suppose that what has to be moved is a row of machines. The outermost layer is "a row", and its plug-in says to move each member separately. Take out one of them, and the outermost layer is now "a machine", so another plug-in is used, which goes in backward and comes out forward. Earlier we said that the transporter stops when it meets a completely unknown type. The reason is the same. It cannot see what the outermost layer is, so it does not know which plug-in to use.
+When it moves something, the machine looks only at the outermost layer of the type, finds the corresponding plug-in, and does what it says. The plug-in divides the task into a few simpler moves and hands them back to the transporter, which looks at their outermost layer in turn, and so on, one layer at a time. Suppose that what has to be moved is a row of machines. The outermost layer is "a row", and its plug-in says to move each member separately. Take out one of them, and the outermost layer is now "a machine", so another plug-in is used, which goes in backward and comes out forward. This also explains why the transporter stops when it meets a completely unknown type. It cannot see what the outermost layer is, so it does not know which plug-in to use.
 
 So transport is not so much a feature of the machine as a **property of types**. Like the question of what the elements are, it is something that should be explained when a type is defined.
 

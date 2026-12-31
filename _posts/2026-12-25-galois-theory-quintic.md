@@ -11,7 +11,7 @@ A quadratic equation has a formula for its roots. So do cubic and quartic equati
 
 > For any equation with rational coefficients, the roots can be written down starting from the rational numbers, using only addition, subtraction, multiplication, division and roots.
 
-A root written in this way is called a **solution in radicals**. Degrees three and four have already been done, the friends say, so degree five must only be more troublesome, and sooner or later someone will find a method. The fourth person at the table, whom everyone calls the Skeptic, thinks that something will go wrong at degree five.
+A root written in this way is called a **solution in radicals**. Degrees three and four have already been done, the friends say, so degree five can only be more work, and sooner or later someone will find a method. The fourth person at the table, whom everyone calls the Skeptic, thinks that something will go wrong at degree five.
 
 But how could they settle such a question? If the friends try many methods and fail, that does not show that success is impossible, and the Skeptic cannot check every formula that anyone might write. So he proposes that they leave aside the question of how to write a root and ask something else instead. Suppose the roots of an equation are hidden. Can the friends work out which root is where?
 
@@ -44,7 +44,7 @@ $${\textcolor{red}{\blacksquare}}^2=2\ ?$$
 
 True, says the Clerk. Cleo announces at once that the red block is $$\sqrt2$$.
 
-The Skeptic now swaps the numbers behind the red and blue blocks, and asks the Clerk to check the same question again. The Clerk checks, and says that it is still true. If the number behind the red block had been $$-\sqrt2$$, Cleo would have received exactly the same answer. So how can she be sure that it is $$\sqrt2$$?
+The Skeptic now swaps the numbers behind the red and blue blocks, and asks the Clerk to check the same question again. The Clerk checks and says that it is still true. If the number behind the red block had been $$-\sqrt2$$, Cleo would have received exactly the same answer. So how can she be sure that it is $$\sqrt2$$?
 
 Cleo asks a few more questions: whether red plus blue is $$0$$, and whether red times blue is $$-2$$. Both are true, but after the Skeptic's swap, both are still true (Figure 2).
 
@@ -103,7 +103,7 @@ Figure 4 shows all 6 worlds. The equation is true in 3 of them and false in the 
   <figcaption>Figure 4: One equation divides the six worlds into two halves</figcaption>
 </figure>
 
-The Skeptic still has other permutations, however. He rotates the numbers in the three blocks, passing the number in red to blue, the one in blue to green, and the one in green to red. The Clerk checks, and says that the answer has not changed. In the remaining worlds, $${\textcolor{blue}{\blacksquare}}^2={\textcolor{green}{\blacksquare}}+2$$ and $${\textcolor{green}{\blacksquare}}^2={\textcolor{red}{\blacksquare}}+2$$ are true as well, so the three blocks are in exactly the same position. With rational numbers alone, the friends cannot get any further.
+The Skeptic still has other permutations, however. He rotates the numbers in the three blocks, passing the number in red to blue, the one in blue to green, and the one in green to red. The Clerk checks and says that the answer has not changed. In the remaining worlds, $${\textcolor{blue}{\blacksquare}}^2={\textcolor{green}{\blacksquare}}+2$$ and $${\textcolor{green}{\blacksquare}}^2={\textcolor{red}{\blacksquare}}+2$$ are true as well, so the three blocks are in exactly the same position. With rational numbers alone, the friends cannot get any further.
 
 ## The Skeptic's permutations
 
@@ -131,7 +131,7 @@ A collection of permutations that satisfies these rules is called a **group**. T
 
 This also tells us how many worlds are left. Starting from any one of the remaining worlds, each permutation in the group leads to a remaining world, different permutations lead to different worlds, and every remaining world can be reached. So the number of worlds is equal to the number of permutations in the group. In the first game, the red-blue swap and the green-orange swap are independent, and each may be done or not done. This group is written $$C_2\times C_2$$ and has 4 permutations. In the second game, the group comes from rotating the numbers in the three blocks. It is written $$C_3$$ and has 3 permutations.
 
-It is now clear what the two sides are working on. The friends want to make the group smaller, until only "do nothing" is left. The Skeptic wants to keep the permutations in it.
+It is now clear what the two sides are working on. The friends want to make the group smaller, until only "do nothing" is left, and the Skeptic wants to keep as many permutations in it as he can.
 
 ## The larger the bag, the smaller the group
 
@@ -244,7 +244,7 @@ The Skeptic asks them to demonstrate this on $$x^3-3x+1=0$$ once more, but this 
 
 There are 6 worlds at first, and the Skeptic has both rotations and swaps.
 
-**Round one: remove the swaps.** Cleo writes down an expression at random, $${\textcolor{red}{\blacksquare}}^2{\textcolor{blue}{\blacksquare}}$$. Ben says that it will do, and continues from there. The rotations are left for the next round, so he applies them to this expression and adds the results to get $$z_1$$. Then he swaps red and blue in $$z_1$$ to get $$z_2$$:
+**Round one: remove the swaps.** Cleo writes down an expression at random, $${\textcolor{red}{\blacksquare}}^2{\textcolor{blue}{\blacksquare}}$$. Ben says that it will do and continues from there. The rotations are left for the next round, so he applies them to this expression and adds the results to get $$z_1$$. Then he swaps red and blue in $$z_1$$ to get $$z_2$$:
 
 $$z_1={\textcolor{red}{\blacksquare}}^2{\textcolor{blue}{\blacksquare}}+{\textcolor{blue}{\blacksquare}}^2{\textcolor{green}{\blacksquare}}+{\textcolor{green}{\blacksquare}}^2{\textcolor{red}{\blacksquare}},\qquad z_2={\textcolor{blue}{\blacksquare}}^2{\textcolor{red}{\blacksquare}}+{\textcolor{red}{\blacksquare}}^2{\textcolor{green}{\blacksquare}}+{\textcolor{green}{\blacksquare}}^2{\textcolor{blue}{\blacksquare}}.$$
 
@@ -283,7 +283,7 @@ $$24\to12\to4\to2\to1$$
 
 (Figure 9, top). So there is a formula for the quartic too.
 
-Cleo thinks the discussion is over. The way to build a dial is fixed. For a quintic they would start from 120 worlds and carry on in the same way. It might take a few more rounds, but in the end, 1 world would be left.
+Cleo thinks the discussion is over. The way to build a dial is fixed, so for a quintic, they would start from 120 worlds and carry on in the same way. It might take a few more rounds, but in the end, 1 world would be left.
 
 The Skeptic asks a single question. What will they do if, in some round, the group has no cyclic layer that can be removed?
 
@@ -374,7 +374,7 @@ To find them, he uses a method that is common in mathematics. When a question ab
 
 What carries a permutation back is **Dedekind's theorem**: if the five roots of the equation are still all different after taking remainders, then for each undetectable permutation found in the arithmetic of remainders, the group of the original equation contains a permutation with the same pattern of cycles. For example, if the five roots rotate in turn in the arithmetic of remainders, then the original group also contains a permutation that rotates the five roots in turn.
 
-So the Skeptic's plan is to choose some primes, find a permutation in the arithmetic of remainders for each, carry them back to the original equation, and see whether they generate all 120. There is no special rule for choosing the primes. He can try them in turn until the permutations found are enough. After a few trials, the Skeptic has settled on 2 and 5, which are enough for this equation and make the calculation simplest.
+So the Skeptic's plan is to choose some primes, find a permutation in the arithmetic of remainders for each, carry them back to the original equation, and see whether they generate all 120. There is no special rule for choosing the primes, so he can simply try them in turn until the permutations found are enough. After a few trials, the Skeptic has settled on 2 and 5, which are enough for this equation and make the calculation simplest.
 
 Cleo finds this strange. A quintic has five roots, but there are only two remainders after dividing by 2, namely $$0$$ and $$1$$. How can five different roots fit?
 
@@ -431,13 +431,13 @@ $$x^5+15x+12=0.$$
 
 Cleo takes one look and says that it is just like $$x^5-x-1=0$$. It has only a fifth-power term, a linear term and a constant, so surely it cannot be solved either.
 
-Ada thinks they should look at its group, not at its appearance. This time they decide to work together. The Skeptic will find permutations that are in the group, and the friends will find permutations that are not.
+Ada thinks they should look at its group, not at its appearance. This time, they decide to work together: the Skeptic will find permutations that are in the group, and the friends will find permutations that are not.
 
 The Skeptic uses the arithmetic of remainders again. With remainders after dividing by 19, the polynomial cannot be factored, so the group contains a permutation that rotates the five roots in turn. With remainders after dividing by 7, it factors as
 
 $$(x-1)(x^4+x^3+x^2+x+2),$$
 
-where the second factor cannot be factored further, so the group also contains a permutation that fixes one root and rotates the other four. These two permutations have to be done 5 times and 4 times to return to the start. It follows that the number of permutations in the group is a multiple of both 5 and 4, so it is at least 20.
+where the second factor cannot be factored further, so the group also contains a permutation that fixes one root and rotates the other four. The first of these permutations has to be done 5 times to return to the start, and the second one 4 times. It follows that the number of permutations in the group is a multiple of both 5 and 4, so it is at least 20.
 
 Ben has to find a question that exposes as many permutations as possible. After a long calculation he asks:
 
@@ -487,7 +487,7 @@ Ada organizes the whole process into a general method, which can be used to deci
 
 In principle, all three steps can be carried out mechanically. Anybody who follows the fixed instructions will always get a result, and no inspiration is needed. So Galois theory does more than explain why there is no formula for the general quintic. For each particular equation, it also says whether there is a solution in radicals, and if there is, how to write it down.
 
-The original claim turned out to be false, but the friends still got what they wanted. They had only hoped to show that every equation can be solved. Now they know which ones can be solved, which cannot, and why.
+The original claim turned out to be false, but the friends ended up with more than they had asked for. They had only hoped to show that every equation can be solved. Now they know which ones can be solved, which cannot, and why.
 
 ## Notes
 

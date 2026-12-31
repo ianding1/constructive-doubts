@@ -14,7 +14,7 @@ Three friends, Ada, Ben and Cleo, are sitting at a table with two rows of square
 
 > It is possible to build a machine that joins Row 1 and Row 2 into a single row of $$a+b$$ blocks.
 
-They intend to prove it in the most direct way, by actually building the machine. The fourth person at the table is known to everyone as the Skeptic. He listens to claims and looks for what is wrong with them, and if he can show that a machine is not built correctly, then it proves nothing. The friends agree that each of them will build a machine, and that every machine has to survive his questions.
+They intend to prove it in the most direct way, by actually building the machine. The fourth person at the table, known to everyone as the Skeptic, listens to claims and looks for what is wrong with them. If he can show that a machine is not built correctly, it proves nothing. The friends agree that each of them will build a machine, and that every machine has to survive his questions.
 
 Ada goes first. Her machine puts Row 1 in front and attaches Row 2 behind it. The Skeptic finds nothing wrong.
 
@@ -103,7 +103,7 @@ If we first put in $$a=3$$ and then $$b=2$$, the type that remains is
 
 $$\mathsf{Row}(3)\to\mathsf{Row}(2)\to\mathsf{Row}(3+2).$$
 
-Each time a value is settled, the types after it become more specific. The Clerk checks in the same way, from left to right. Whenever he receives a value, he substitutes it into the rest and then goes on to check the next thing.
+Each time a value is settled, the types after it become more specific. The Clerk checks in the same way, from left to right. Whenever he receives a value, he substitutes it into the rest and then checks the next thing.
 
 ## The Clerk's reason
 
@@ -114,7 +114,7 @@ error: b != a of type ℕ
 Row (b + a)  matches the expected type  Row (a + b)
 ```
 
-What Ben's machine makes has type $$\mathsf{Row}(b+a)$$, and the claim requires $$\mathsf{Row}(a+b)$$. The Skeptic says that these are different types, so the Clerk has to check them by the rules. First he looks at the names on both sides. Both are $$\mathsf{Row}$$, so he can continue. Then he computes the numbers in the parentheses and sees whether the results are the same. Common programming languages have no values in types, so this second part never arises there, and it is exactly where Ben's problem lies.
+What Ben's machine makes has type $$\mathsf{Row}(b+a)$$, and the claim requires $$\mathsf{Row}(a+b)$$. The Skeptic says that these are different types, so the Clerk has to check them by the rules. First, he looks at the names on both sides, and since both are $$\mathsf{Row}$$, he can continue. Then he computes the numbers in the parentheses and sees whether the results are the same. Common programming languages have no values in types, so this second part never arises there, and it is exactly where Ben's problem lies.
 
 The Clerk computes very mechanically. To him, a natural number is like a string of beads. $$0$$ has no beads at all, and adding a bead at the front gives the next number. If we write $${\textcolor{orange}{\bullet}} n$$ for the number after $$n$$, then
 
@@ -142,7 +142,7 @@ If the Clerk cannot see it, one of the friends has to prove it. According to pro
 
 $$x=y.$$
 
-Both sides of the equals sign are values, so this is again a dependent type, and different values give different types. $$2=2$$ is one type and $$2=3$$ is another. The first should have an element, and the second should not. An element of an equality type is a proof of the equality.
+Both sides of the equals sign are values, so this is again a dependent type, and different values give different types. For example, $$2=2$$ is a type that should have an element, and $$2=3$$ is a type that should not. An element of an equality type is a proof of the equality.
 
 How do we get a proof of an equality? The rules offer only one way, which says that everything is equal to itself. For every $$x$$ there is a ready-made proof
 
@@ -213,7 +213,7 @@ With these tools, Ben can begin. What he needs is a machine that sends out a pro
 
 $$(a:\mathbb N)\to(b:\mathbb N)\to(b+a=a+b).$$
 
-The difficulty is that $$b$$ is an unopened bag. Ben cannot open it, but he knows that there are only two possibilities for what is inside. Either it is $$0$$, or there is a bead at the front. So he has only two things to do. First, he prepares a proof for the case where $$b$$ is $$0$$. Second, he builds a machine that takes in a proof about $$b$$ and sends out a proof about $${\textcolor{orange}{\bullet}} b$$. Starting from $$0$$ and using this machine again and again, with one more bead each time, he can reach any number at all (Figure 10). This is the **mathematical induction** that we learn at school.
+The difficulty is that $$b$$ is an unopened bag. Ben cannot open it, but he knows that there are only two possibilities for what is inside: either it is $$0$$, or there is a bead at the front. So he has two things to do. First, he prepares a proof for the case where $$b$$ is $$0$$. Second, he builds a machine that takes in a proof about $$b$$ and sends out a proof about $${\textcolor{orange}{\bullet}} b$$. Starting from $$0$$ and using this machine again and again, with one more bead each time, he can reach any number at all (Figure 10). This is the **mathematical induction** that we learn at school.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-1/10.png" alt="Figure 10: Induction" loading="lazy">
@@ -235,7 +235,7 @@ Ben and the Skeptic were both right. $$a+b$$ and $$b+a$$ really are equal, but t
 
 ## Cleo's triangles
 
-Now it is Cleo's turn. She hands in a very well made joining machine. Unfortunately she did not read the claim carefully either, and her machine joins triangles (Figure 12, top).
+Now it is Cleo's turn. She hands in a very well made joining machine. Unfortunately, she did not read the claim carefully either, and her machine joins triangles (Figure 12, top).
 
 The Skeptic points out that the claim is about squares, so this machine does not even have the right shape. To be more precise, let us write $$\mathsf{Row}_\square(n)$$ for the type of a row of squares and $$\mathsf{Row}_\triangle(n)$$ for the type of a row of triangles. The earlier $$\mathsf{Row}(n)$$ means the first of these. The Clerk checks as usual, finds $$\square$$ on one side and $$\triangle$$ on the other, sees that the names are different, and has to agree with the Skeptic.
 
@@ -285,7 +285,7 @@ Following the new rule, Cleo uses her conversion functions $$e$$ to make $$\math
 
 He builds another pair of conversion functions, $$e'$$. It turns a red square into a blue triangle and a blue square into a red triangle. On the way back it does the same, turning red into blue and blue into red. Converting there and back again gives what we started with, so it satisfies the new rule completely, and it also gives a proof $$\mathsf{ua}(e'):\square=\triangle$$.
 
-Then he asks everyone to imagine moving a row of squares twice, working out the result by the new rule. On the way there, use Cleo's $$\mathsf{ua}(e)$$, and red squares become red triangles. On the way back, use his own $$\mathsf{ua}(e')$$ in reverse, and red triangles become blue squares (Figure 14). The result of each step can be proved by the rules, and the Clerk has no objection. But a row of squares has gone out and come back, it is still a row of squares, and all of its colors have changed.
+Then he asks everyone to imagine moving a row of squares twice, working out the result by the new rule. On the way there, use Cleo's $$\mathsf{ua}(e)$$, and red squares become red triangles. On the way back, use his own $$\mathsf{ua}(e')$$ in reverse, and red triangles become blue squares (Figure 14). The result of each step can be proved by the rules, and the Clerk has no objection. But what comes back is still a row of squares, and yet all of its colors have changed.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-1/14.png" alt="Figure 14: There and back, and the colors have changed" loading="lazy">
@@ -296,7 +296,7 @@ This is a little embarrassing. After some discussion, Ada answers that it does n
 
 The Skeptic disagrees. Types can be used to write programs, he says, and not only statements. From the point of view of a program, one machine receives a red block and sends out a red one, while another receives a red block and sends out a blue one. These are clearly two different programs, and they do different things. How can the difference not matter?
 
-There is something to be said for both views. But Ben, listening to this, suddenly becomes worried, because he has thought of a more serious problem.
+There is something to be said for both views, but Ben, who has been listening, suddenly becomes worried, because he has thought of a more serious problem.
 
 If the Skeptic's two moves are joined end to end, the result is a proof of $$\square=\square$$. But everything is equal to itself, so $$\square=\square$$ already has a ready-made proof, $$\mathsf{refl}$$, and moving things along it changes nothing. Now there is another proof, which turns red into blue. **How can the same equality have two different proofs? Isn't $$\mathsf{refl}$$ the only way to make a proof of an equality?**
 
@@ -332,7 +332,7 @@ That completes the proof. We checked only $$\mathsf{refl}$$, but the conclusion 
 
 Seeing this, Ben is even more convinced of his idea. If it is enough to check $$\mathsf{refl}$$, then surely "every proof of $$x=x$$ is $$\mathsf{refl}$$" must be easy to prove. He writes it down as the type $$(p:x=x)\to(p=\mathsf{refl})$$, and he follows the same three steps.
 
-In step one he leaves a blank, and gets $$\underline{\quad}=\mathsf{refl}$$. In step three he puts in $$\mathsf{refl}$$, and gets $$\mathsf{refl}=\mathsf{refl}$$, which the Clerk will naturally accept. Ben thinks that he has finished, but the Skeptic points out that he has skipped step two.
+In step one, he leaves a blank and gets $$\underline{\quad}=\mathsf{refl}$$. In step three, he puts in $$\mathsf{refl}$$ and gets $$\mathsf{refl}=\mathsf{refl}$$, which the Clerk will naturally accept. Ben thinks that he has finished, but the Skeptic points out that he has skipped step two.
 
 The rule requires the result of filling the blanks to be meaningful whatever the endpoint is. Ben has in mind an equality that goes from $$x$$ back to $$x$$, but in order to use path induction, the endpoint must be an arbitrary $$y$$. Then what goes into the blank is a proof of $$x=y$$, while the $$\mathsf{refl}$$ on the right of the equals sign is still a proof of $$x=x$$ (Figure 15). The Clerk checks these two types in his usual way. The names are the same and the starting points are the same. When he comes to the endpoints, one is $$x$$ and the other is the variable $$y$$. They are written differently, so he stops:
 
@@ -346,7 +346,7 @@ when checking that the expression refl has type x ≡ y
   <figcaption>Figure 15: Filling in the blanks twice</figcaption>
 </figure>
 
-We have seen this before. At the beginning, when Ben's joining machine was not accepted, the Clerk reported `b != a`. Now he reports `x != y`. The reason is exactly the same. Two types had to be compared, and the comparison stopped at a variable.
+We have seen this before. At the beginning, when Ben's joining machine was not accepted, the Clerk reported `b != a`. Now he reports `x != y`. The reason is exactly the same: two types had to be compared, and the comparison stopped at a variable.
 
 Ben remembers how he solved it then. $$\mathsf{Row}(b+a)$$ and $$\mathsf{Row}(a+b)$$ did not match, and a transporter could move the blocks across. Now $$x=x$$ and $$x=y$$ do not match, and he happens to have a proof $$p$$ of $$x=y$$. Why not use it to run the transporter, and move $$\mathsf{refl}$$ from $$x=x$$ to $$x=y$$?
 
@@ -377,7 +377,7 @@ So "it is enough to check $$\mathsf{refl}$$" does not mean "there is only $$\mat
 
 So Ben's version cannot be derived from the original rule. On the other hand, the original rules do not say that it is wrong either. Whether $$\mathsf{refl}$$ is the only proof of $$x=x$$ is something that the rules can neither prove nor disprove. They leave a gap here.
 
-Classical geometry once had a gap like this. Through a point outside a given line, how many lines can be drawn parallel to it? The other axioms cannot answer the question, so a separate rule has to be made. If the rule says that there is exactly one, the result is the geometry that we learn at school. If it says that there is more than one, the result is a different geometry. Neither contains a contradiction. They just reach different conclusions. For example, the angles of a triangle always add up to $$180^\circ$$ in the first, and always to less than $$180^\circ$$ in the second.
+Classical geometry once had a gap like this. Through a point outside a given line, how many lines can be drawn parallel to it? The other axioms cannot answer the question, so a separate rule has to be made. If the rule says that there is exactly one, the result is the geometry that we learn at school. If it says that there is more than one, the result is a different geometry. Neither contains a contradiction, but they reach different conclusions. For example, the angles of a triangle always add up to $$180^\circ$$ in the first, and always to less than $$180^\circ$$ in the second.
 
 Type theory is similar. The gap can be filled in two different ways, and each has its consequences.
 
@@ -385,7 +385,7 @@ Type theory is similar. The gap can be filled in two different ways, and each ha
 
 **The second choice is to adopt Cleo's rule.** Then equivalent types are equal types, and theorems and proofs can be moved automatically. The consequence is that we have to accept different proofs of the same equality, and must keep track of which one we are using, because moving things along different proofs may give different results, as we saw with the colors of the blocks.
 
-Neither choice leads to a contradiction by itself, but they cannot both be made, or else red really would be equal to blue. The disaster that Ben feared came from an assumption of his own. He had supposed that the first choice was part of the rules from the beginning.
+Neither choice leads to a contradiction by itself, but they cannot both be made, or else red really would be equal to blue. The disaster that Ben feared came from an assumption of his own, namely that the first choice was part of the rules from the beginning.
 
 His proof about $$a+b$$ is not affected by either choice. For natural numbers, the original rules are enough to show that there is only one proof of each equality.
 
@@ -393,7 +393,7 @@ His proof about $$a+b$$ is not affected by either choice. For natural numbers, t
 
 Now that the danger has passed, Cleo is pleased. She takes two red squares and a blue square and puts them into the joining machine that she moved across, so that everyone can see it work. She presses the switch, and nothing happens.
 
-The Skeptic asks her to look inside the transporter. There is only one case written there: if $$\mathsf{refl}$$ is put in, send everything out unchanged. That used to be enough, because when there are no variables, a proof of an equality always computes to $$\mathsf{refl}$$ in the end. But what has been put in now is $$\mathsf{ua}(e)$$. It is not $$\mathsf{refl}$$, and the rules do not say how to compute when it appears. The transporter has no choice but to stop (Figure 17).
+The Skeptic asks her to look inside the transporter. There is only one case written there: if $$\mathsf{refl}$$ is put in, send everything out unchanged. That used to be enough, because when there are no variables, a proof of an equality always computes to $$\mathsf{refl}$$ in the end. But what has been put in now is $$\mathsf{ua}(e)$$. It is not $$\mathsf{refl}$$, and the rules do not say how to compute when it appears, so the transporter has no choice but to stop (Figure 17).
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-1/17.png" alt="Figure 17: The transporter that stopped" loading="lazy">
