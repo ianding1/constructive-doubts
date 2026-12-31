@@ -12,15 +12,15 @@ short_title: "Higher Inductive Types and the Circle"
 ---
 *This is the sequel to [Part 1, on proofs of equality and the univalence axiom]({% post_url 2026-12-25-type-theory-1-equality-and-univalence %}) and [Part 2, on cubical type theory]({% post_url 2026-12-25-type-theory-2-cubical-type-theory %}).*
 
-As everyone was leaving last time, the Skeptic called the friends back with a question. Could they define a new type that has only one element, and a path that starts from this element and comes back to it? And is going around this path once the same as standing still?
+As everyone was leaving last time, the Skeptic called the friends back with a question. He asked whether they could define a new type that has only one element, and a path that starts from this element and comes back to it, and whether going around this path once is the same as standing still.
 
 The paths in this question are proofs of equalities. Last time it was agreed that a proof of $$x=y$$ is a machine with a slider. When the slider is at $$0$$ the result is $$x$$, when it is at $$1$$ the result is $$y$$, and pushing the slider leads from $$x$$ to $$y$$. The simplest path of all is called $$\mathsf{refl}$$. Wherever the slider is, it stays in the same place.
 
-A few days later they meet again, and this time the friends make the following claim:
+A few days later, they meet again, and this time, the friends make the following claim:
 
 > It is possible to define a type that contains a path starting from some element and returning to it, such that this path is not equal to standing still.
 
-The Skeptic does not think that this can be done. If a path starts from $$x$$ and comes back to $$x$$, then walking it is the same as not walking at all. He admits that last time they saw a path from $$\square$$ back to $$\square$$ along which red and blue changed places, and that this really was different from standing still. But the two ends of that path were types. Types have elements inside them, so there was something to change places. If the two ends are just one solitary element with nothing inside it, what could possibly be different after going around?
+The Skeptic does not think that this can be done. If a path starts from $$x$$ and comes back to $$x$$, then walking it is the same as not walking at all. He admits that last time they saw a path from $$\square$$ back to $$\square$$ along which red and blue changed places, and that this really was different from standing still. But the two ends of that path were types. Types have elements inside them, so there was something to change places. If the two ends are just one solitary element with nothing inside it, he does not see what could possibly be different after going around.
 
 <!--more-->
 
@@ -34,14 +34,14 @@ The type that she wants to define now is written $$\bigcirc$$, and it too has ju
 >
 > Second, $$\mathsf{loop}$$ is a proof of $$\mathsf{base}=\mathsf{base}$$.
 
-The first rule is like the earlier ones. What it puts in is an element. The second rule is new. What it puts in is a path, which starts from $$\mathsf{base}$$ and comes back to $$\mathsf{base}$$ (Figure 1).
+The first rule is like the earlier ones, because what it puts in is an element. The second rule is new, because what it puts in is a path, which starts from $$\mathsf{base}$$ and comes back to $$\mathsf{base}$$ (Figure 1).
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-3/1.png" alt="Figure 1: A definition can contain elements, and it can also contain paths" loading="lazy">
   <figcaption>Figure 1: A definition can contain elements, and it can also contain paths</figcaption>
 </figure>
 
-The Skeptic looks at the picture and laughs. This is supposed to be a circle? It has no center and no radius, and nothing even says that it is round. Ada admits that drawing it as a circle only helps us to think. The Clerk's book contains those two rules and nothing else. Her point is precisely that with only these two rules, we can learn a good deal about the circle.
+The Skeptic looks at the picture and laughs. This can hardly be a circle, he says. It has no center and no radius, and nothing even says that it is round. Ada admits that drawing it as a circle only helps us to think. The Clerk's book contains those two rules and nothing else, but her point is precisely that with only these two rules, we can learn a good deal about the circle.
 
 The Skeptic turns to the Clerk and asks whether he can make sense of such a definition. The Clerk opens his book and says that it is not difficult. $$\mathsf{loop}$$ is a proof of an equality, so it is a machine with a slider, and both $$\mathsf{loop}(0)$$ and $$\mathsf{loop}(1)$$ are $$\mathsf{base}$$. When the slider is in the middle, $$\mathsf{loop}(i)$$ is also an element of $$\bigcirc$$. It contains the unknown variable $$i$$, so it cannot be computed any further, and he simply writes it down as it is (Figure 2).
 
@@ -50,7 +50,7 @@ The Skeptic turns to the Clerk and asks whether he can make sense of such a defi
   <figcaption>Figure 2: Pushing the slider of loop</figcaption>
 </figure>
 
-The Skeptic is still uneasy, because he remembers what happened the first time. Cleo added a new rule to type theory, and as a result the machine stopped. Will the same thing happen again? Ada answers that this time nothing has been added to the existing types. The square and the natural numbers are just as they were, and she has only defined a new type. Whether the machine stops depends on whether they can also explain clearly how the new type is used.
+The Skeptic is still uneasy, because he remembers what happened the first time. Cleo added a new rule to type theory, and as a result, the machine stopped. He is afraid that the same thing will happen again. Ada answers that this time, nothing has been added to the existing types. The square and the natural numbers are just as they were, and she has only defined a new type. Whether the machine stops depends on whether they can also explain clearly how the new type is used.
 
 ## Machines that start from the circle
 
@@ -108,11 +108,11 @@ Following this rule, Cleo builds another machine, whose type is $$\bigcirc\to\bi
 
 ## A first attempt
 
-They have the circle, and they know how to use it. The Skeptic reminds them that they have not yet begun on the actual claim. How do they prove that $$\mathsf{loop}$$ is not equal to $$\mathsf{refl}$$? The Clerk will want to have a machine that turns a proof of the opposite into an element of the empty type:
+They have the circle, and they know how to use it. The Skeptic reminds them that they have not yet begun on the actual claim, that $$\mathsf{loop}$$ is not equal to $$\mathsf{refl}$$. The Clerk will want to have a machine that turns a proof of the opposite into an element of the empty type:
 
 $$(\mathsf{loop}=\mathsf{refl})\to\bot.$$
 
-Does that even need a proof, asks Cleo? They are written differently, and the Clerk can see that for himself. The Skeptic replies that $$a+b$$ and $$b+a$$ are written differently too, and yet they are equal. The Clerk agrees. When two things are written differently, it means only that he cannot confirm by himself that they are equal. It does not mean that they are not equal.
+Cleo asks whether that even needs a proof. They are written differently, and the Clerk can see that for himself. The Skeptic replies that $$a+b$$ and $$b+a$$ are written differently too, and yet they are equal. The Clerk agrees. When two things are written differently, this only means that he cannot confirm by himself that they are equal, and not that they are different.
 
 To show that two things are equal, it is enough to produce a path that connects them. To show that they are not equal, there is no such ready-made method. Ben thinks for a while, and proposes an indirect one.
 
@@ -136,13 +136,13 @@ First he builds a machine that sends out squares. For $$\mathsf{base}$$ it sends
   <figcaption>Figure 8: Sent into squares or natural numbers, loop is flattened to a point</figcaption>
 </figure>
 
-The Skeptic is pleased. Does this not prove that going around once is the same as standing still?
+The Skeptic is pleased. For him, this proves that going around once is the same as standing still.
 
-Ben does not agree. It shows only that the square and the natural numbers are too simple. There is nowhere in them to go around. To see how $$\mathsf{loop}$$ is different, it has to be sent to a place where there already is a loop to go around.
+Ben does not agree. It shows only that the square and the natural numbers are too simple, because there is nowhere in them to go around. To see how $$\mathsf{loop}$$ is different, it has to be sent to a place where there already is a loop to go around.
 
 ## Coloring the circle
 
-But where can such a place be found? Cleo says that the Skeptic mentioned it himself. It is the path from $$\square$$ back to $$\square$$ that they saw last time. It is an equality between types. Put a square into the transporter and move it once along this path, and red becomes blue and blue becomes red. Let us call this path $$s$$.
+Ben does not know where to find such a place, but Cleo says that the Skeptic mentioned it himself. It is the path from $$\square$$ back to $$\square$$ that they saw last time. It is an equality between types. Put a square into the transporter and move it once along this path, and red becomes blue and blue becomes red. Let us call this path $$s$$.
 
 So what the machine sends out should not be a color but a **type**. Types are themselves elements of a larger type, which is written $$\mathsf{Type}$$, and so a machine can send them out like anything else. Cleo builds a machine that starts from the circle and calls it $$\mathsf{Color}$$:
 
@@ -160,7 +160,7 @@ For this, she specifies two things (Figure 9):
 
 In the earlier picture, the posts above all the positions were the same. Now the post itself can vary with the position. What stands above each position is the type that belongs there.
 
-The Skeptic does not let this pass. Above $$\mathsf{base}$$ is the square $$\square$$. What type is above the other positions on the circle?
+The Skeptic does not let this pass. Above $$\mathsf{base}$$ is the square $$\square$$, but nobody has said what type is above the other positions on the circle.
 
 Cleo has no answer ready, so Ada takes the question. There is no position on the circle such as "one third of the way around", she says. Apart from $$\mathsf{base}$$, the only thing that can be written is $$\mathsf{loop}(i)$$. So what the Skeptic is really asking is what kind of type $$s(i)$$ is. This was answered last time. In the middle of the slider there is a glue type, and its rule is as follows:
 
@@ -201,11 +201,11 @@ Cleo now has the thing that they were looking for. Given any path $$p$$ from $$\
 
 The same thing was done to both paths. If $$\mathsf{loop}$$ were equal to $$\mathsf{refl}$$, red would be equal to blue, and from this we can make an element of $$\bot$$. This is the machine of type $$(\mathsf{loop}=\mathsf{refl})\to\bot$$ that the Clerk wanted to have. So $$\mathsf{loop}$$ is not equal to $$\mathsf{refl}$$, and the claim is true.
 
-The Skeptic is silent for a while, and then admits that this time they really have produced a different path. The first discussion left a question open: is every proof of $$x=x$$ equal to $$\mathsf{refl}$$? Now that has an answer as well. In the square and the natural numbers it is true, and in $$\bigcirc$$ it is not.
+The Skeptic is silent for a while, and then admits that this time they really have produced a different path. The first discussion left open whether every proof of $$x=x$$ is equal to $$\mathsf{refl}$$, and now this has an answer as well. In the square and the natural numbers, it is true, and in $$\bigcirc$$, it is not.
 
 ## What about two turns?
 
-The friends are about to pack up when the Skeptic speaks again. He accepts that one turn is different from standing still. But what about two turns? Join $$\mathsf{loop}$$ to itself. In the first turn the red square becomes blue, and in the second it becomes red again, which is exactly the result of not moving at all. By the friends' own method, then, are two turns not equal to standing still?
+The friends are about to pack up when the Skeptic speaks again. He accepts that one turn is different from standing still, and now he joins $$\mathsf{loop}$$ to itself. In the first turn, the red square becomes blue, and in the second, it becomes red again, which is exactly the result of not moving at all. So by the friends' own method, he says, two turns are equal to standing still.
 
 Ben points out that the Skeptic has the argument the wrong way around. Different results show that two paths are different. But the same result does not show that two paths are the same, because it may only be that this particular action cannot tell them apart. The square has only two colors, so of course it can only tell whether the number of turns is odd or even (Figure 13).
 
@@ -220,7 +220,7 @@ That is not difficult either, says Cleo. For each turn, add one to a number. The
 
 Following the example of $$\mathsf{Color}$$, Cleo builds another machine, $$\mathsf{Num}:\bigcirc\to\mathsf{Type}$$. For $$\mathsf{base}$$ it sends out $$\mathbb Z$$, and along $$\mathsf{loop}$$ it follows this add-one path.
 
-The Skeptic knows by now what to ask. What is above $$\mathsf{loop}(i)$$? Cleo is prepared as well. The answer is again a glue type (Figure 14). The backing is the integers, and integers are attached at both ends, but in different ways. At the $$0$$ end they are attached by adding one. $$0$$ is attached to the $$1$$ on the backing, $$1$$ is attached to the $$2$$, and every number is shifted by one place. At the $$1$$ end, every number is attached to itself. So if we start from the integer $$0$$ at the $$0$$ end, we first drop onto the $$1$$ on the backing, slide along the backing to the other end, and hand over $$1$$, which is exactly one more.
+The Skeptic knows by now what to ask, which is what stands above $$\mathsf{loop}(i)$$. Cleo is prepared as well, and the answer is again a glue type (Figure 14). The backing is the integers, and integers are attached at both ends, but in different ways. At the $$0$$ end they are attached by adding one. $$0$$ is attached to the $$1$$ on the backing, $$1$$ is attached to the $$2$$, and every number is shifted by one place. At the $$1$$ end, every number is attached to itself. So if we start from the integer $$0$$ at the $$0$$ end, we first drop onto the $$1$$ on the backing, slide along the backing to the other end, and hand over $$1$$, which is exactly one more.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-3/14.png" alt="Figure 14: Integers attached to integers, shifted by one" loading="lazy">
@@ -249,7 +249,7 @@ Two turns give $$2$$ and standing still gives $$0$$. Since $$2$$ is not equal to
 
 ## If the turns are equal, are the paths equal?
 
-The Skeptic is not finished. He opens his notebook and reads out what Ben said a moment ago: the same result does not show that two paths are the same. That was true of colors. Why should it not be true of the number of turns? Could there be two different paths that happen to have the same number of turns?
+The Skeptic is not finished. He opens his notebook and reads out what Ben said a moment ago: the same result does not show that two paths are the same. That was true of colors, and he sees no reason why it should not be true of the number of turns. There could be two different paths that happen to have the same number of turns.
 
 He gives two paths on the spot. One is $$p$$: three turns forward, and then one turn backward. The other is $$q$$: one turn forward, one turn back, and then two turns forward. Both have $$2$$ as their number of turns, but they go about it quite differently.
 
@@ -264,7 +264,7 @@ In both $$p$$ and $$q$$, a turn forward and a turn backward cancel, and what is 
   <figcaption>Figure 17: Both are equal to the same standard path, so they are equal to each other</figcaption>
 </figure>
 
-The Skeptic shakes his head. His examples were simply too easy, he says. A path does not have to be made by joining a number of $$\mathsf{loop}$$s. It may have been made in some other way. Can every path be cancelled down like this?
+The Skeptic shakes his head. His examples were simply too easy, he says. A path does not have to be made by joining a number of $$\mathsf{loop}$$s. It may have been made in some other way, and then nobody knows whether it can be cancelled down like this.
 
 Ben understands that what he has to prove is that **every path is equal to the standard path with the same number of turns**:
 
@@ -309,7 +309,7 @@ $$\mathsf{Walk}:(y:\bigcirc)\to\mathsf{Num}(y)\to(\mathsf{base}=y).$$
 
 The first is what to do when $$y$$ is $$\mathsf{base}$$. In this case what is received is an ordinary integer $$n$$, and the original standard path $$\mathsf{Walk}(n)$$ is sent out.
 
-The second is what to do when $$y$$ is $$\mathsf{loop}(i)$$. The Skeptic interrupts. In this case what is received lies between two floors, and we cannot even say which floor it is on. How can the machine know what to send out?
+The second is what to do when $$y$$ is $$\mathsf{loop}(i)$$. The Skeptic interrupts. In this case, what is received lies between two floors, and we cannot even say which floor it is on, so he does not see how the machine can know what to send out.
 
 Ada answers that we can say it clearly. What is received is an element of $$\mathsf{Num}(\mathsf{loop}(i))$$, and Cleo has just explained that this is a glue type. Its backing is the integers, attached by adding one at the $$0$$ end, and to itself at the $$1$$ end. Suppose that the element received has the number $$2$$ on the backing. Then it hands over $$1$$ at the $$0$$ end and $$2$$ at the $$1$$ end, and in between it is always "$$2$$ on the backing". This is exactly the part of the staircase from floor $$1$$ to floor $$2$$ (Figure 19, first two rows). So we only have to look at the number on the backing to know which part of the staircase it is: **an element with $$m$$ on the backing is the part from floor $$m-1$$ to floor $$m$$**.
 
@@ -330,7 +330,7 @@ $$\mathsf{Walk}(\mathsf{Count}(p))=p,$$
 
 but this time the endpoint $$y$$ of $$p$$ can be any position on the circle, so at last path induction can be used. He only has to check the case where $$p$$ is $$\mathsf{refl}$$. $$\mathsf{refl}$$ stays where it is, so on the staircase we stay on floor $$0$$, and $$\mathsf{Count}(\mathsf{refl})$$ is $$0$$. The path that corresponds to floor $$0$$ is $$\mathsf{Walk}(0)$$, which is $$\mathsf{refl}$$. The Clerk checks it and does not send it back.
 
-To the Skeptic this seems too easy. They are talking about an arbitrary path, however complicated it may be. Ben has checked only one path, which does not even move. How can he say that everything has been proved?
+To the Skeptic this seems too easy. They are talking about an arbitrary path, however complicated it may be. Ben has checked only one path, which does not even move, and now he says that everything has been proved.
 
 Ben asks him to watch the band shrink (Figure 20). Suppose that $$p$$ stops on floor $$2$$ of the staircase. Let its endpoint go back the way it came. The point on the staircase goes down with it, past floor $$1$$, and finally returns to floor $$0$$. However complicated $$p$$ is, the band and the point on the staircase always shrink together, and they arrive at the same place in the end. As they saw last time, path induction moves a conclusion along this very process. The equality is true for $$\mathsf{refl}$$. Let the endpoint go out again along the same route, and the conclusion is carried along with it all the way to $$p$$.
 
@@ -354,7 +354,7 @@ The elements of the type on the left are all the paths from $$\mathsf{base}$$ ba
   <figcaption>Figure 21: Converting between paths and integers</figcaption>
 </figure>
 
-The Skeptic thinks for a long time, and asks one last question. Make $$a$$ turns and then $$b$$ turns. Or make $$b$$ turns and then $$a$$ turns. Are these the same path? The two are done in exactly the opposite order, and he does not believe that they could be the same.
+The Skeptic thinks for a long time and asks one last question. One path makes $$a$$ turns and then $$b$$ turns, and another one makes $$b$$ turns and then $$a$$ turns. He asks whether these are the same path. The two are done in exactly the opposite order, and he does not believe that they could be the same.
 
 Ben says that now it is enough to compare the number of turns. The first path starts from $$0$$, adds $$a$$, and then adds $$b$$, so its number of turns is $$a+b$$. The second adds $$b$$ first and then $$a$$, so its number of turns is $$b+a$$ (Figure 22). If the turns are the same, the paths are the same. So all that they need to know is
 
@@ -377,9 +377,9 @@ So a type can be seen not only as a collection of elements but also as a shape. 
 
 Looking back, all three discussions were about the same thing. The first left a gap. The rules did not say whether every proof of $$x=x$$ is equal to $$\mathsf{refl}$$. The second turned proofs of equalities into real paths, along which the transporter can compute. The third put a path into the definition of a type, and showed by computation that going around once really is not the same as standing still.
 
-The Clerk collects their sheets and puts them into a file. He cannot close it yet, he says, because there is a form for every shape, and the form asks whether the circle is in one piece. Ben laughs, because anybody can see that. The Clerk still needs a proof, and so they agree to meet at his office in a few days.
+The Clerk collects their sheets and puts them into a file. He cannot close it yet, he says, because there is a form for every shape, and the form asks whether the circle is in one piece. Ben laughs, because anybody can see that. But the Clerk still needs a proof, so they agree to meet at his office in a few days.
 
-Before they part, the Skeptic leaves them with a question, as he always does. A definition of a type can contain points, and it can contain paths. Could it contain a surface? Imagine a type with a single point and a surface whose whole edge is gathered into that point, like a piece of cloth wrapped up into a ball. There are ways of going around on a sphere too. Can they also be counted clearly with integers, as they can on the circle?
+Before they part, the Skeptic leaves them with a question, as he always does. A definition of a type can contain points, and it can contain paths, so perhaps it could also contain a surface. Imagine a type with a single point and a surface whose whole edge is gathered into that point, like a piece of cloth wrapped up into a ball. There are ways of going around on a sphere too, and he would like to know whether they can also be counted with integers, as they can on the circle.
 
 This time the Clerk does not reach for his book. Among questions of this kind, he says, there are many whose answers nobody knows even today.
 

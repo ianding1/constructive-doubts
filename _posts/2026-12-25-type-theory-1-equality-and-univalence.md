@@ -25,11 +25,11 @@ Ben is next. He has misread the claim and mixed up the order, so his machine put
   <figcaption>Figure 1: Two of the machines</figcaption>
 </figure>
 
-Ben does not accept this. Both machines use the same blocks, with none added and none lost. Surely $$a+b$$ and $$b+a$$ are the same number? They cannot agree, so they turn to the Clerk. The Clerk keeps a book of rules, and he goes strictly by the book. Whatever the rules say, he checks, and he never uses his own judgment. He looks through his rules and answers that, by his way of checking, he cannot see that these two numbers are the same. The Skeptic's objection stands, unless Ben can prove that they are equal.
+Ben does not accept this. Both machines use the same blocks, with none added and none lost, so surely $$a+b$$ and $$b+a$$ are the same number. Since the two of them cannot agree, they turn to the Clerk, who keeps a book of rules and goes strictly by the book. He checks whatever the rules say, and he never uses his own judgment. He looks through his rules and answers that, by his way of checking, he cannot see that these two numbers are the same. The Skeptic's objection stands, unless Ben can prove that they are equal.
 
-The Clerk in this story is really a kind of computer program called a **proof assistant**. Well-known examples are Lean, Rocq (formerly called Coq) and Agda. Mathematicians use them to check proofs and make sure that there are no gaps. Their strength is exactly that they never use their own judgment. If something is not in the rules, they will not accept it, however reasonable it sounds. The rules they follow are called **type theory**. The classic version was created by the Swedish logician Per Martin-Löf in the 1970s, and is called MLTT for short.
+The Clerk in this story is really a kind of computer program called a **proof assistant**. Well-known examples are Lean, Rocq (formerly called Coq) and Agda. Mathematicians use them to check proofs and make sure that there are no gaps. The strength of these programs is exactly that they never use their own judgment. If something is not in the rules, they will not accept it, however reasonable it sounds. The rules they follow are called **type theory**. The classic version, called MLTT for short, was created by the Swedish logician Per Martin-Löf in the 1970s.
 
-In this article we follow the friends and work out these rules step by step. Ben has to find a proof that connects $$a+b$$ and $$b+a$$. Cleo, who comes after him, will make an even stranger mistake, and to repair it she will propose a new rule. The rule is very useful, but it leads to a puzzling question, and for a while it seems to put the whole theory in danger.
+In this article, we follow the friends and work out these rules step by step. Ben has to find a proof that connects $$a+b$$ and $$b+a$$. Cleo, who comes after him, will make an even stranger mistake, and to repair it she will propose a new rule. The rule is very useful, but it leads to a puzzling question, and for a while, it seems to put the whole theory in danger.
 
 <!--more-->
 
@@ -59,7 +59,7 @@ Simple types can be combined into more complex ones. There are four basic ways t
 
 The words in the bottom row of the figure come from logic. Types can describe blocks and machines, but they can also express mathematical statements, and then a proof of the statement is an element of the type. To prove "$$A$$ and $$B$$", we must give a proof of $$A$$ and a proof of $$B$$, so this statement is the type $$A\times B$$. To prove "if $$A$$ then $$B$$", we must build a machine that turns a proof of $$A$$ into a proof of $$B$$, so this statement is the type $$A\to B$$. This correspondence is called **propositions as types**.
 
-The friends' claim works in the same way. The claim is a statement. To prove it they must build the machine, and the Clerk only has to check the type of the machine to know whether the proof is correct. He does not need to understand what they were thinking.
+The friends' claim works in the same way. It is a statement, and to prove it, they must build the machine. The Clerk only has to check the type of the machine to know whether the proof is correct, and he does not need to understand what they were thinking.
 
 The Skeptic's objection shows only that one particular machine is wrong, and another machine might still be right. To prove that $$A$$ cannot possibly be true, we need a different kind of machine, of type $$A\to\bot$$. If there really were a proof of $$A$$, putting it into this machine would give an element of the empty type. The empty type has no elements, so $$A$$ cannot have a proof.
 
@@ -67,7 +67,7 @@ The Skeptic's objection shows only that one particular machine is wrong, and ano
 
 Let us return to the claim. It asks for a row of blocks, and moreover for a row of exactly $$a+b$$ blocks. The number is part of the requirement.
 
-Common programming languages such as Java and Python cannot say this. There, the type of a row of blocks is more or less "a row of blocks", and it is the same type whether the row has two blocks or two hundred (Figure 3, left). The number of blocks is a **value**. Usually it is known only when the program runs, while the types are written before that, so a type cannot mention it. If such a language acted as the Clerk, a machine that lost a few blocks would be accepted as well.
+Common programming languages such as Java and Python cannot say this. There, the type of a row of blocks is more or less "a row of blocks", and it is the same type whether the row has two blocks or two hundred (Figure 3, left). The number of blocks is a **value**, which is usually known only when the program runs. The types are written before that, so they cannot mention it. If such a language acted as the Clerk, a machine that lost a few blocks would be accepted as well.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-1/3.png" alt="Figure 3: Can a number be part of a type?" loading="lazy">
@@ -80,7 +80,7 @@ Type theory removes this boundary, and values may appear directly in types. We w
 
 A type that varies with a value, like $$\mathsf{Row}(n)$$, is called a **dependent type**. The part that takes some getting used to is that the second half of a type may be determined by the value filled in for the first half.
 
-In fact this happens often in daily life. When we fill in a date, we fill in the month first and then the day. What we may write for the day depends on the month. If the month is $$2$$, the day must be from $$1$$ to $$28$$ (ignoring leap years). If the month is $$4$$, it may be from $$1$$ to $$30$$. Until the month has been filled in, the type of the "day" field is not settled. It is waiting for the earlier value (Figure 4, top).
+In fact, this happens all the time in daily life. When we fill in a date, we fill in the month first and then the day. What we may write for the day depends on the month. If the month is $$2$$, the day must be from $$1$$ to $$28$$ (ignoring leap years). If the month is $$4$$, it may be from $$1$$ to $$30$$. Until the month has been filled in, the type of the "day" field is not settled. It is waiting for the earlier value (Figure 4, top).
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-1/4.png" alt="Figure 4: Waiting for an earlier value" loading="lazy">
@@ -120,7 +120,7 @@ The Clerk computes very mechanically. To him, a natural number is like a string 
 
 $$1={\textcolor{orange}{\bullet}} 0,\qquad 2={\textcolor{orange}{\bullet}}{\textcolor{orange}{\bullet}} 0,\qquad 3={\textcolor{orange}{\bullet}}{\textcolor{orange}{\bullet}}{\textcolor{orange}{\bullet}} 0.$$
 
-To add two numbers, he looks only at the first one. He takes its beads to the outside one at a time, and when they are all out, what is left is the second number. To compute $$2+3$$, he takes out two beads, $$3$$ is left, and together that makes five beads (Figure 5, left). But if the first number is a variable $$b$$, the situation is different. A variable is like a bag that has not been opened. It may contain no beads or a great many. The Clerk cannot see, and his computation stops at the very first step (Figure 5, right).
+To add two numbers, he looks only at the first one. He takes its beads to the outside one at a time, and when they are all out, what is left is the second number. To compute $$2+3$$, he takes out two beads, $$3$$ is left, and together that makes five beads (Figure 5, left). But if the first number is a variable $$b$$, the situation is different. A variable is like a bag that has not been opened. It may contain no beads or a great many, but the Clerk cannot see inside, and his computation stops at the very first step (Figure 5, right).
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-1/5.png" alt="Figure 5: How the Clerk computes" loading="lazy">
@@ -134,7 +134,7 @@ So if Row 1 has $$3$$ blocks and Row 2 has $$2$$, both $$2+3$$ and $$3+2$$ compu
   <figcaption>Figure 6: Three steps in checking a type</figcaption>
 </figure>
 
-Ada's machine was not accepted out of kindness. It places the blocks one at a time, starting from the first block of Row 1, and each block it places corresponds to taking one bead out of $$a$$. This matches the steps by which the Clerk computes $$a+b$$, so he can follow it all the way through.
+Ada's machine, on the other hand, was not accepted out of kindness. It places the blocks one at a time, starting from the first block of Row 1, and each block it places corresponds to taking one bead out of $$a$$. This matches the steps by which the Clerk computes $$a+b$$, so he can follow it all the way through.
 
 ## Equality is also a type
 
@@ -144,7 +144,7 @@ $$x=y.$$
 
 Both sides of the equals sign are values, so this is again a dependent type, and different values give different types. $$2=2$$ is one type and $$2=3$$ is another. The first should have an element, and the second should not. An element of an equality type is a proof of the equality.
 
-How do we get a proof of an equality? The rules offer only one way, which says that everything is equal to itself. For every $$x$$ there is a ready-made proof
+The rules offer only one way to get a proof of an equality, which says that everything is equal to itself. For every $$x$$ there is a ready-made proof
 
 $$\mathsf{refl}:x=x.$$
 
@@ -156,7 +156,7 @@ So there are two different kinds of equality here. One is what the Clerk can see
 
 ## Every equality comes with a transporter
 
-Before looking for a proof, Ben asks a question. Suppose he does find a proof of $$b+a=a+b$$. What good will it do? The row of blocks in his hands still has type $$\mathsf{Row}(b+a)$$.
+Before looking for a proof, Ben asks what good it will do. Even if he does find a proof of $$b+a=a+b$$, the row of blocks in his hands still has type $$\mathsf{Row}(b+a)$$.
 
 Ada reminds him of another rule in the book: **every proof of an equality can be used to run a transporter.** To use it, first prepare a type with a blank in it, such as $$\mathsf{Row}(\underline{\quad})$$. We write such a type as $$P(\underline{\quad})$$. Then put in a proof of $$x=y$$. The transporter turns an element of $$P(x)$$ into an element of $$P(y)$$, and so its type is
 
@@ -169,7 +169,7 @@ In other words, it replaces the $$x$$ in the blank by $$y$$ (Figure 7).
   <figcaption>Figure 7: The transporter</figcaption>
 </figure>
 
-Why can this machine be trusted? Let us look inside it. A machine that handles natural numbers has to consider two cases, because natural numbers are made in two ways. A proof of an equality is made in only one way, by $$\mathsf{refl}$$, so there is only one case to consider. When $$\mathsf{refl}$$ is put in, $$x$$ and $$y$$ are the same thing, so $$P(x)$$ and $$P(y)$$ are the same type. The machine has nothing to change, and simply sends out whatever came in. The rules guarantee that once the case of $$\mathsf{refl}$$ has been taken care of, the machine accepts any proof of $$x=y$$, even when we cannot see at once that $$x$$ and $$y$$ are the same.
+To see why this machine can be trusted, let us look inside it. A machine that handles natural numbers has to consider two cases, because natural numbers are made in two ways. A proof of an equality is made in only one way, by $$\mathsf{refl}$$, so there is only one case to consider. When $$\mathsf{refl}$$ is put in, $$x$$ and $$y$$ are the same thing, so $$P(x)$$ and $$P(y)$$ are the same type. The machine has nothing to change, and simply sends out whatever came in. The rules guarantee that once the case of $$\mathsf{refl}$$ has been taken care of, the machine accepts any proof of $$x=y$$, even when we cannot see at once that $$x$$ and $$y$$ are the same.
 
 So the transporter can be thought of as a replacing machine. Wherever we leave the blank, $$x$$ is replaced by $$y$$. Ben should leave the blank in $$\mathsf{Row}(\underline{\quad})$$. Once he has a proof of $$b+a=a+b$$, his blocks can be moved from $$\mathsf{Row}(b+a)$$ to $$\mathsf{Row}(a+b)$$.
 
@@ -177,9 +177,9 @@ The only thing missing is the proof that starts the transporter.
 
 ## Every slot, or just one
 
-The $$a$$ and $$b$$ in the claim can be any numbers. So Ben does not need a proof of one particular equality. He needs a proof for every $$a$$ and every $$b$$. How do we write "for every" as a type?
+The $$a$$ and $$b$$ in the claim can be any numbers. So Ben does not need a proof of one particular equality, but a proof for every $$a$$ and every $$b$$. This means that we need a way to write "for every" as a type.
 
-In fact we have already seen it. Dates and machines are two ways of using a dependent type, and they correspond to "there exists" and "for every" in logic. Think of $$\mathsf{Row}(0),\mathsf{Row}(1),\mathsf{Row}(2)$$ as three numbered slots, and draw all the elements of each. There are $$1$$, $$2$$ and $$4$$ of them (Figure 8).
+In fact, we have already seen one. Dates and machines are two ways of using a dependent type, and they correspond to "there exists" and "for every" in logic. Think of $$\mathsf{Row}(0),\mathsf{Row}(1),\mathsf{Row}(2)$$ as three numbered slots, and draw all the elements of each. There are $$1$$, $$2$$ and $$4$$ of them (Figure 8).
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-1/8.png" alt="Figure 8: Two ways of combining" loading="lazy">
@@ -190,7 +190,7 @@ In fact we have already seen it. Dates and machines are two ways of using a depe
 
 **In the second way, we choose any one slot and hand over an element of it.** This has the same form as a date. First we hand over the number $$n$$, and then an element of $$\mathsf{Row}(n)$$, for example $$(2,\ \textcolor{red}{\blacksquare}\textcolor{blue}{\blacksquare})$$. The three slots offer $$1+2+4=7$$ choices in all, so this is called a **dependent sum**, and written $$\sum_n\mathsf{Row}(n)$$.
 
-If the slots hold a statement $$P(n)$$ about $$n$$ instead of blocks, the first way requires a proof in every slot, which says "for every $$n$$, $$P(n)$$ is true". The second way requires us to point to some $$n$$ and give the proof in that slot, which says "there exists an $$n$$ such that $$P(n)$$ is true". With these, types are enough to express ordinary mathematical statements.
+If the slots hold a statement $$P(n)$$ about $$n$$ instead of blocks, the first way requires a proof in every slot, which says "for every $$n$$, $$P(n)$$ is true". The second way requires us to point to some $$n$$ and give the proof in that slot, which says "there exists an $$n$$ such that $$P(n)$$ is true". With these two, types are enough to express ordinary mathematical statements.
 
 ## Reversing and joining
 
@@ -220,7 +220,7 @@ The difficulty is that $$b$$ is an unopened bag. Ben cannot open it, but he know
   <figcaption>Figure 10: Induction</figcaption>
 </figure>
 
-The first thing is fairly easy. The real difficulty is in the second. Suppose we already have $$b+a=a+b$$. In a proof by induction this is called the **induction hypothesis**. Now there is one more bead in front of the bag $$b$$, and we have to prove $${\textcolor{orange}{\bullet}} b+a=a+{\textcolor{orange}{\bullet}} b$$. The bead on the left is right at the front, so the Clerk takes it to the outside himself, which gives $${\textcolor{orange}{\bullet}}(b+a)$$. Next, run the transporter with the induction hypothesis to replace the $$b+a$$ in the parentheses by $$a+b$$, which gives $${\textcolor{orange}{\bullet}}(a+b)$$. Finally, the bead has to be put back in front of $$b$$ (Figure 11).
+The first thing is fairly easy, and the real difficulty lies in the second. Suppose we already have $$b+a=a+b$$. In a proof by induction this is called the **induction hypothesis**. Now there is one more bead in front of the bag $$b$$, and we have to prove $${\textcolor{orange}{\bullet}} b+a=a+{\textcolor{orange}{\bullet}} b$$. The bead on the left is right at the front, so the Clerk takes it to the outside himself, which gives $${\textcolor{orange}{\bullet}}(b+a)$$. Next, run the transporter with the induction hypothesis to replace the $$b+a$$ in the parentheses by $$a+b$$, which gives $${\textcolor{orange}{\bullet}}(a+b)$$. Finally, the bead has to be put back in front of $$b$$ (Figure 11).
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-1/11.png" alt="Figure 11: One more bead each time" loading="lazy">
@@ -229,7 +229,7 @@ The first thing is fairly easy. The real difficulty is in the second. Suppose we
 
 The Clerk cannot do this last step himself. The bag $$a$$ is in the way, and he does not know how to move a bead past a bag that has not been opened. So this step needs a small result of its own, called Lemma 2 in the figure. It can also be proved by induction, this time on $$a$$, and again it uses only reversing, joining and transporting. The complete proof is in the appendix, and nothing later depends on its details.
 
-Ben hands in the whole proof. The Skeptic questions every step, the Clerk checks every step, and no gap is found. There is now a proof of $$b+a=a+b$$ for every $$a$$ and $$b$$. Ben uses it to run the transporter, and moves his row of blocks from $$\mathsf{Row}(b+a)$$ to $$\mathsf{Row}(a+b)$$. This time his machine is accepted.
+Ben hands in the whole proof. The Skeptic questions every step, the Clerk checks every step, and neither of them finds a gap. There is now a proof of $$b+a=a+b$$ for every $$a$$ and $$b$$. Ben uses it to run the transporter, and moves his row of blocks from $$\mathsf{Row}(b+a)$$ to $$\mathsf{Row}(a+b)$$. This time his machine is accepted.
 
 Ben and the Skeptic were both right. $$a+b$$ and $$b+a$$ really are equal, but the equality needs a proof, and the proof has to be used to move the blocks. In everyday work we replace $$b+a$$ by $$a+b$$ without a thought, and all of these steps are skipped. The Clerk recognizes only the rules, so they have to be written out.
 
@@ -239,14 +239,14 @@ Now it is Cleo's turn. She hands in a very well made joining machine. Unfortunat
 
 The Skeptic points out that the claim is about squares, so this machine does not even have the right shape. To be more precise, let us write $$\mathsf{Row}_\square(n)$$ for the type of a row of squares and $$\mathsf{Row}_\triangle(n)$$ for the type of a row of triangles. The earlier $$\mathsf{Row}(n)$$ means the first of these. The Clerk checks as usual, finds $$\square$$ on one side and $$\triangle$$ on the other, sees that the names are different, and has to agree with the Skeptic.
 
-Cleo is not troubled by this. Squares and triangles each come in red and blue, she says, and apart from the name there is no difference between them. Why should they not count as the same? To make her point, she builds two small machines on the spot. One has the type $$\square\to\triangle$$ and turns a square into a triangle of the same color, and the other has the type $$\triangle\to\square$$ and turns a triangle back into a square. Whatever is put in, converting it there and back gives what we started with (Figure 12, bottom). In mathematics, such a pair of **conversion functions** is called an **equivalence**, and is written $$\square\simeq\triangle$$. We will call Cleo's pair $$e$$. "You see," says Cleo, "these two types can be converted into each other at any time. Why bother to tell them apart?"
+Cleo is not troubled by this. Squares and triangles each come in red and blue, she says, and apart from the name, there is no difference between them, so they should count as the same. To make her point, she builds two small machines on the spot. One has the type $$\square\to\triangle$$ and turns a square into a triangle of the same color, and the other has the type $$\triangle\to\square$$ and turns a triangle back into a square. Whatever is put in, converting it there and back gives what we started with (Figure 12, bottom). In mathematics, such a pair of **conversion functions** is called an **equivalence**, and is written $$\square\simeq\triangle$$. We will call Cleo's pair $$e$$. "You see," says Cleo, "these two types can be converted into each other at any time. Why bother to tell them apart?"
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-1/12.png" alt="Figure 12: Cleo's joining machine and her conversion functions" loading="lazy">
   <figcaption>Figure 12: Cleo's joining machine and her conversion functions</figcaption>
 </figure>
 
-The Clerk searches through all his rules, and finds none that says that types which can be converted into each other are equal types.
+The Clerk searches through all his rules, but none of them says that types which can be converted into each other are equal.
 
 Cleo does have a safe alternative. She can use the conversion functions to rebuild her machine: first turn every incoming square into a triangle, then join them, and then turn every triangle back into a square. This follows the rules completely, but it is tedious, and every new machine would have to be rebuilt in the same way. Cleo remembers the transporter that Ben used. Types can themselves be regarded as elements, so $$\triangle=\square$$ is an equality type too. If only she had a proof of it, she could leave blanks in the places that give the shape,
 
@@ -261,7 +261,7 @@ Moving things along an equivalence is **manual**, and moving them along an equal
   <figcaption>Figure 13: Moving automatically and moving by hand</figcaption>
 </figure>
 
-So Cleo makes a proposal. Since the transporter is so useful, why not add a new rule: **whenever there is a pair of conversion functions $$e$$ between two types, it can be used to make a proof that the two types are equal, written $$\mathsf{ua}(e)$$.** For squares and triangles, $$\mathsf{ua}$$ is a machine of type $$(\square\simeq\triangle)\to(\square=\triangle)$$, and if Cleo puts in her own pair, she gets
+So Cleo makes a proposal. Since the transporter is so useful, they could add a new rule: **whenever there is a pair of conversion functions $$e$$ between two types, it can be used to make a proof that the two types are equal, written $$\mathsf{ua}(e)$$.** For squares and triangles, $$\mathsf{ua}$$ is a machine of type $$(\square\simeq\triangle)\to(\square=\triangle)$$, and if Cleo puts in her own pair, she gets
 
 $$\mathsf{ua}(e):\square=\triangle.$$
 
@@ -277,7 +277,7 @@ The most common example is the natural numbers. The standard library of the proo
 
 For this reason, many people would like formal mathematics to have a rule like Cleo's. With it, a pair of conversion functions gives a proof that two types are equal, and the transporter can then carry theorems and proofs across together. Mathematicians could use whichever definition is convenient, as they do on paper.
 
-The Clerk goes strictly by the book. He can neither add a rule for them nor say whether a rule is a good one. But if both sides are willing to try it, he can check things by the new rule. To the friends' surprise, the Skeptic agrees at once.
+The Clerk goes strictly by the book. He can neither add a rule for them nor say whether a rule is a good one. But if both sides are willing to try it, he can check things by the new rule, and to the friends' surprise, the Skeptic agrees at once.
 
 ## Blocks that change color
 
@@ -294,13 +294,13 @@ Then he asks everyone to imagine moving a row of squares twice, working out the 
 
 This is a little embarrassing. After some discussion, Ada answers that it does not really matter. We use types to prove statements. For a statement, all we care about is whether it is true, that is, whether there is evidence for it. Which piece of evidence we have is not important. The Skeptic's proof may be odd, but what it proves is only that "square is equal to square", and that was true all along.
 
-The Skeptic disagrees. Types can be used to write programs, he says, and not only statements. From the point of view of a program, one machine receives a red block and sends out a red one, while another receives a red block and sends out a blue one. These are clearly two different programs, and they do different things. How can the difference not matter?
+The Skeptic disagrees. Types can be used to write programs, he says, and not only statements. From the point of view of a program, one machine receives a red block and sends out a red one, while another receives a red block and sends out a blue one. These are clearly two different programs, and they do different things, so the difference does matter.
 
 There is something to be said for both views. But Ben, listening to this, suddenly becomes worried, because he has thought of a more serious problem.
 
 If the Skeptic's two moves are joined end to end, the result is a proof of $$\square=\square$$. But everything is equal to itself, so $$\square=\square$$ already has a ready-made proof, $$\mathsf{refl}$$, and moving things along it changes nothing. Now there is another proof, which turns red into blue. **How can the same equality have two different proofs? Isn't $$\mathsf{refl}$$ the only way to make a proof of an equality?**
 
-Suppose the rules could prove that $$\mathsf{refl}$$ is the only proof of $$x=x$$. Then these two proofs would have to be the same, the results of moving things along them would have to be the same, and red would be equal to blue. From red being equal to blue, we can make an element of $$\bot$$, and once there is an element of $$\bot$$, every statement can be proved and the whole theory collapses. Has Cleo's rule already caused a disaster?
+Suppose the rules could prove that $$\mathsf{refl}$$ is the only proof of $$x=x$$. Then these two proofs would have to be the same, the results of moving things along them would have to be the same, and red would be equal to blue. From red being equal to blue, we can make an element of $$\bot$$, and once there is an element of $$\bot$$, every statement can be proved and the whole theory collapses. It seems that Cleo's rule has already caused a disaster.
 
 ## Path induction
 
@@ -348,17 +348,17 @@ when checking that the expression refl has type x ≡ y
 
 We have seen this before. At the beginning, when Ben's joining machine was not accepted, the Clerk reported `b != a`. Now he reports `x != y`. The reason is exactly the same. Two types had to be compared, and the comparison stopped at a variable.
 
-Ben remembers how he solved it then. $$\mathsf{Row}(b+a)$$ and $$\mathsf{Row}(a+b)$$ did not match, and a transporter could move the blocks across. Now $$x=x$$ and $$x=y$$ do not match, and he happens to have a proof $$p$$ of $$x=y$$. Why not use it to run the transporter, and move $$\mathsf{refl}$$ from $$x=x$$ to $$x=y$$?
+Ben remembers how he solved it then. $$\mathsf{Row}(b+a)$$ and $$\mathsf{Row}(a+b)$$ did not match, and a transporter could move the blocks across. Now $$x=x$$ and $$x=y$$ do not match, and he happens to have a proof $$p$$ of $$x=y$$. So he uses it to run the transporter, and moves $$\mathsf{refl}$$ from $$x=x$$ to $$x=y$$.
 
-This is indeed accepted, and the two sides now have the same type. But what has $$\mathsf{refl}$$ become after being moved? This is really the joining from before, which connects $$x=x$$ with $$x=y$$. First stay at $$x$$, then go along $$p$$ to $$y$$, and the whole thing is just $$p$$ itself. So what Ben has worked so hard to prove is only $$p=p$$.
+This is indeed accepted, and the two sides now have the same type. But we have to look at what $$\mathsf{refl}$$ has become after being moved. This is really the joining from before, which connects $$x=x$$ with $$x=y$$. First stay at $$x$$, then go along $$p$$ to $$y$$, and the whole thing is just $$p$$ itself. So what Ben has worked so hard to prove is only $$p=p$$.
 
 If $$\mathsf{refl}$$ stays where it is, the types on the two sides do not match. If it is moved across, it becomes $$p$$. Either way, path induction never gives Ben the conclusion that he wants.
 
-Ben is not satisfied. All of his trouble comes from a single condition, that the endpoint must be an arbitrary $$y$$. But he cares only about equalities from $$x$$ back to $$x$$. If the rule allowed the endpoint to be fixed at $$x$$, then after putting in $$\mathsf{refl}$$, the statement $$\mathsf{refl}=\mathsf{refl}$$ is clearly true, and the proof would have been finished long ago. Why, he asks, can the rule not be changed in this way?
+Ben is not satisfied. All of his trouble comes from a single condition, that the endpoint must be an arbitrary $$y$$. But he cares only about equalities from $$x$$ back to $$x$$. If the rule allowed the endpoint to be fixed at $$x$$, then after putting in $$\mathsf{refl}$$, the statement $$\mathsf{refl}=\mathsf{refl}$$ is clearly true, and the proof would have been finished long ago. He asks why the rule cannot be changed in this way.
 
 ## Which end can move
 
-The Skeptic suggests that Ben first think about why the original rule needs to check only $$\mathsf{refl}$$. Ben thinks for a long time without getting anywhere. In the end he finds a rubber band and starts playing with it on the table.
+The Skeptic suggests that Ben first think about why the original rule needs to check only $$\mathsf{refl}$$. Ben thinks for a long time without getting anywhere. In the end, he finds a rubber band and starts playing with it on the table.
 
 He imagines a proof of $$x=y$$ as this band, with one end at $$x$$ and the other at $$y$$. Then $$\mathsf{refl}$$ is a band whose two ends coincide, shrunk to a point. Path induction fixes $$x$$, which is like pinning one end of the band. The endpoint is an arbitrary $$y$$, which is like leaving the other end unpinned and free to move. Wherever the band stretches to, if the free end slides back along the band, it always shrinks to the pin and becomes $$\mathsf{refl}$$ (Figure 16, middle). Every band can be shrunk in this way, and that is why checking $$\mathsf{refl}$$ is enough. Ben realizes that the condition he thought was unnecessary is exactly the reason why the rule works.
 
@@ -377,7 +377,7 @@ So "it is enough to check $$\mathsf{refl}$$" does not mean "there is only $$\mat
 
 So Ben's version cannot be derived from the original rule. On the other hand, the original rules do not say that it is wrong either. Whether $$\mathsf{refl}$$ is the only proof of $$x=x$$ is something that the rules can neither prove nor disprove. They leave a gap here.
 
-Classical geometry once had a gap like this. Through a point outside a given line, how many lines can be drawn parallel to it? The other axioms cannot answer the question, so a separate rule has to be made. If the rule says that there is exactly one, the result is the geometry that we learn at school. If it says that there is more than one, the result is a different geometry. Neither contains a contradiction. They just reach different conclusions. For example, the angles of a triangle always add up to $$180^\circ$$ in the first, and always to less than $$180^\circ$$ in the second.
+Classical geometry once had a gap like this. The other axioms do not say how many lines can be drawn through a point outside a given line that are parallel to it, so a separate rule has to be made. If the rule says that there is exactly one, the result is the geometry that we learn at school. If it says that there is more than one, the result is a different geometry. Neither contains a contradiction. They just reach different conclusions. For example, the angles of a triangle always add up to $$180^\circ$$ in the first, and always to less than $$180^\circ$$ in the second.
 
 Type theory is similar. The gap can be filled in two different ways, and each has its consequences.
 
@@ -402,11 +402,11 @@ The Skeptic asks her to look inside the transporter. There is only one case writ
 
 Cleo objects that the rule clearly states that moving with $$\mathsf{ua}(e)$$ gives a result equal to converting with $$e$$. That is true, but the rule speaks of propositional equality, not judgmental equality. We can use it to **prove** that a red square, after being moved, is equal to a red triangle, but the Clerk cannot **compute** this result himself. For someone who cares only whether statements are true, this makes no difference, since a proof is still a proof. For someone who writes programs, a program that passes all the checks but cannot produce a result has a serious defect.
 
-Could we add another case to the transporter, so that when it meets $$\mathsf{ua}(e)$$, it converts with $$e$$? If the entire type is just a blank, and what is being moved is a single block, this does work. But the blank may be surrounded by any structure at all. It may be in a row of blocks, in a machine, or in another equality, and in each of these, $$e$$ has to be used in a different place. Besides, $$\mathsf{ua}(e)$$ can be reversed, and it can be joined to other proofs, and all of these cases would have to be handled too.
+We could try to add another case to the transporter, so that when it meets $$\mathsf{ua}(e)$$, it converts with $$e$$. If the entire type is just a blank, and what is being moved is a single block, this does work. But the blank may be surrounded by any structure at all. It may be in a row of blocks, in a machine, or in another equality, and in each of these, $$e$$ has to be used in a different place. Besides, $$\mathsf{ua}(e)$$ can be reversed, and it can be joined to other proofs, and all of these cases would have to be handled too.
 
-It seems that patching the old transporter is not enough. Perhaps the whole machine has to be redesigned. Perhaps we even have to think again about what a proof of an equality ought to be.
+It seems that patching the old transporter is not enough. Perhaps the whole machine has to be redesigned, and perhaps we even have to think again about what a proof of an equality ought to be.
 
-The discussion began with whether $$a+b$$ is equal to $$b+a$$, and it has ended in front of this machine. Cleo's rule lets us treat equivalent things as equal, as mathematicians do, and it does not lead to a contradiction. Only one thing is missing, which is a way to make $$\mathsf{ua}(e)$$ compute. Later, people really did find a way, and the machine started running again. That is the next story.
+The discussion began with whether $$a+b$$ is equal to $$b+a$$, and it has ended in front of this machine. Cleo's rule lets us treat equivalent things as equal, as mathematicians do, and it does not lead to a contradiction. The only thing missing is a way to make $$\mathsf{ua}(e)$$ compute. Later, people really did find a way, and the machine started running again. That is the next story.
 
 ## Appendix: the proof that addition is commutative
 
