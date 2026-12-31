@@ -2,7 +2,7 @@
 layout: post
 title: "Scott Topology and the Meaning of Programs"
 subtitle: "How do you write down what a program does?"
-description: "The Scott topology, explained by what can be observed about a program, and how programs that receive themselves can still be understood as functions."
+description: "How a topology describes what can be observed about a program, and how programs that receive themselves can still be understood as functions."
 date: 2026-12-29 09:00:00 -0800
 tags: [mathematics]
 featured: true

@@ -2,7 +2,7 @@
 layout: post
 title: "Polymorphism, Part 2: The Yoneda Lemma"
 subtitle: "Can a secret be kept if every question about it is answered?"
-description: "The Yoneda lemma, explained by a box that answers every question about a secret list, and why its polymorphic type makes the box nothing but the list itself."
+description: "Why a box that answers every question about a secret list is nothing but the list itself, and how this follows from its polymorphic type."
 date: 2026-12-31 13:00:00 -0800
 tags: [mathematics]
 featured: true
