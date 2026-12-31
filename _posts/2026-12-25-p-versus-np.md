@@ -28,7 +28,7 @@ The Skeptic, who is sitting with them, does not believe this. He opens his noteb
 
 ## Trying everything
 
-Ben says that there is certainly a method that always works. We can try every coloring, one after another, and let the Clerk check each of them. If there is a correct one, we will come to it.
+Ben says that there is certainly a method that always works. The friends can try every coloring, one after another, and let the Clerk check each of them. If there is a correct one, they will come to it.
 
 The Skeptic asks how many colorings there are. The first block has three possible colors. For each of these, the second block also has three, which makes nine. Every additional block multiplies the number by three, so for $$n$$ blocks there are $$3^n$$ colorings. For the nine blocks on the table this is $$19683$$, which would take a few days by hand.
 
@@ -85,7 +85,7 @@ The Skeptic turns back to the page with the claim and reads it out again: every 
 
 The Clerk answers first. He does not solve problems, he says, and he does not look for colorings. If somebody gives him one, he checks it, and then he either accepts it or does not. For this he needs only polynomial time.
 
-Then the finding is left to us, says Ben. The friends have to give the Clerk something that shows that the answer is yes. It is called a **certificate**, and for the board it is a coloring. The Clerk does not ask how they found it. They may use any method, take as long as they need, or simply guess (Figure 5).
+"Then the finding is left to us," says Ben. The friends have to give the Clerk something that shows that the answer is yes. It is called a **certificate**, and for the board it is a coloring. The Clerk does not ask how they found it. They may use any method, take as long as they need, or simply guess (Figure 5).
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/p-versus-np/5.png" alt="Figure 5: The friends find a certificate, and the Clerk checks it" loading="lazy">
@@ -100,28 +100,17 @@ Cleo supposes that NP stands for "not polynomial". It does not, says Ada. It com
 
 $$\mathsf{P}=\mathsf{NP}.$$
 
-The Skeptic asks what the friends should give the Clerk when a board cannot be colored. There is nothing they can give him, says Ada. He accepts only a certificate for a yes, and here there is none. If they want to convince him of the **no**, they have to ask the opposite question, whether it is impossible to color the board. This is a different problem, and it needs a different kind of certificate. It is not enough to tell him that they have searched for a long time without success, because a coloring may still exist that they have not found. They need a reason which shows that no coloring at all can be correct.
-
-With two colors there is always such a reason, says Ada, because the forced steps lead to two connected blocks of the same color. For three colors, the Skeptic draws a board, and Ben finds a reason too. The board contains four blocks that are all connected to each other, and they would need four different colors (Figure 6, left). The Skeptic draws a second board, in which five blocks form a ring and a sixth is connected to all of them. The block in the middle uses one color, so only two are left for the ring, and two are not enough for a ring of five blocks (Figure 6, right). This is a different reason from the first.
-
-<figure>
-  <img src="{{ site.baseurl }}/images/posts/p-versus-np/6.png" alt="Figure 6: Two boards that cannot be colored, for different reasons" loading="lazy">
-  <figcaption>Figure 6: Two boards that cannot be colored, for different reasons</figcaption>
-</figure>
-
-Then he draws a third board, which is much larger, and asks for a short reason again. This time nobody finds one. The reason may be spread over the whole board, and it is not known whether there is always a short one. So a "yes" and a "no" are not alike, says Ada. One correct coloring is enough for a "yes", while a "no" is a statement about all colorings.
-
-Cleo asks whether at least a "yes" can always be checked quickly. The Skeptic says that it cannot. Suppose that we are given a program and want to know whether it will ever stop. It has been known since the work of Alan Turing in 1936 that no method can answer this question for every program, not even a slow one. But everything in NP can be solved by the slow method of trying all certificates, so this question is not in NP. Then our claim does not speak about it, says Ada.
+The Skeptic asks what the friends should give the Clerk when a board cannot be colored. There is nothing they can give him, says Ada. One correct coloring is enough for a "yes", but a "no" is a statement about all colorings, and it is not known whether there is always a short reason for it. For the claim this does not matter, because NP requires a certificate only when the answer is yes.
 
 ## Changing one problem into another
 
 Cleo has become tired of boards, and she takes up something practical. A school wants to hold five exams, and there are three sessions, in the morning, at noon and in the afternoon. Some students take two of the exams, and these two must not be held in the same session. Is there a timetable?
 
-It is easy to check whether a timetable works, so this problem is in NP. Cleo begins to build a machine for it. Halfway through, she stops and laughs. She draws one block for each exam. When some student takes two exams, she connects the two blocks with a line. The three sessions are the three colors (Figure 7). Two connected blocks must have different colors, and this says exactly that two exams with a common student must be in different sessions. The board can be colored if and only if there is a timetable.
+It is easy to check whether a timetable works, so this problem is in NP. Cleo begins to build a machine for it. Halfway through, she stops and laughs. She draws one block for each exam. When some student takes two exams, she connects the two blocks with a line. The three sessions are the three colors (Figure 6). Two connected blocks must have different colors, and this says exactly that two exams with a common student must be in different sessions. The board can be colored if and only if there is a timetable.
 
 <figure>
-  <img src="{{ site.baseurl }}/images/posts/p-versus-np/7.png" alt="Figure 7: A timetable for exams becomes a board" loading="lazy">
-  <figcaption>Figure 7: A timetable for exams becomes a board</figcaption>
+  <img src="{{ site.baseurl }}/images/posts/p-versus-np/6.png" alt="Figure 6: A timetable for exams becomes a board" loading="lazy">
+  <figcaption>Figure 6: A timetable for exams becomes a board</figcaption>
 </figure>
 
 So she does not need a new machine. If somebody ever finds a fast machine for boards, she can use it for timetables. She only has to put a small converter in front of it, which reads the list of students and draws the board.
@@ -136,9 +125,9 @@ Cleo would be willing to start. Ada looks for something that all these problems 
 
 Ben has been watching the Clerk, who writes something on a sheet of paper at every step. He says that the Clerk himself is what these problems have in common. So perhaps they should not try to draw the problems. They should draw the Clerk.
 
-The others ask him what he means. He begins with a very small board, which has three blocks, A, B and C, two lines, and only two colors (Figure 8, left). He asks the Clerk to check a coloring of it, and to write down every step.
+The others ask him what he means. He begins with a very small board, which has three blocks, A, B and C, two lines, and only two colors (Figure 7, left). He asks the Clerk to check a coloring of it, and to write down every step.
 
-The Clerk writes a numbered list of marks, and each mark is the answer to a question, either "yes" or "no" (Figure 8, right). The first three answers he reads from the board. After this he looks only at marks that are already on the sheet, and gets the next one by one of three rules:
+The Clerk writes a numbered list of marks, and each mark is the answer to a question, either "yes" or "no" (Figure 7, right). The first three answers he reads from the board. After this he looks only at marks that are already on the sheet, and gets the next one by one of three rules:
 
 - **not**: write "yes" if the mark is "no", and "no" if it is "yes";
 - **and**: write "yes" if both marks are "yes", and otherwise "no";
@@ -151,32 +140,32 @@ The Clerk explains that he needed two facts. The first is that at least one of t
 He did the same for B and C, and the result is mark 11. At the end he used the rule **and** once more, on marks 7 and 11. This gave him mark 12, which says whether the whole coloring is correct.
 
 <figure>
-  <img src="{{ site.baseurl }}/images/posts/p-versus-np/8.png" alt="Figure 8: The Clerk checks a small coloring and writes down every step" loading="lazy">
-  <figcaption>Figure 8: The Clerk checks a small coloring and writes down every step</figcaption>
+  <img src="{{ site.baseurl }}/images/posts/p-versus-np/7.png" alt="Figure 7: The Clerk checks a small coloring and writes down every step" loading="lazy">
+  <figcaption>Figure 7: The Clerk checks a small coloring and writes down every step</figcaption>
 </figure>
 
 For three colors, or for a different problem, the sheet becomes longer, but every step is of the same kind. Ada adds that the chips in our computers work in exactly this way, so whatever a computer can check, the Clerk can check with these rules too.
 
-Now Ben says that the sheet can also be read backwards. The Clerk begins with a coloring at the top, and at the bottom he finds out whether mark 12 is "yes". But we can also begin at the bottom. We demand that mark 12 is "yes", and then we ask which answers at the top would lead to it.
+Now Ben says that the sheet can also be read backwards. The Clerk begins with a coloring at the top, and at the bottom he finds out whether mark 12 is "yes". But it is also possible to begin at the bottom. They can demand that mark 12 is "yes", and then ask which answers at the top would lead to it.
 
 The Skeptic tries this on an empty sheet. He writes "yes" for mark 12. This mark comes from marks 7 and 11 by the rule **and**, so both of them must be "yes" as well. For the same reason, marks 4 and 6 must be "yes", because mark 7 comes from them. But when he arrives at marks 1 and 2, he knows only that one of them is "yes" and the other is "no". The sheet does not tell him which one, so he has to choose. If he manages to fill in the whole sheet in this way, then the first three marks give him a coloring that the Clerk accepts.
 
 Cleo asks how such a puzzle can be solved. Ben does not know a quick way either. But he can turn it into a coloring problem, he says, and then a fast machine for boards would solve this puzzle too. Every mark on the sheet becomes a block on a new board, blue for "yes" and red for "no", and the rules become lines, which allow only the colors that the Clerk would have written.
 
-He begins with three blocks that are all connected to each other. Nobody has to paint them, because the lines alone make sure that they have three different colors. Ben calls them blue, red and yellow, and this is his **palette** (Figure 9, top left). The palette can be used to give a color to another block. Suppose that Ben already knows that some mark must be "yes", so its block must be blue. He connects this block to the red one and the yellow one of the palette, and then blue is the only color that is left for it (Figure 9, top right). If he does not know the answer yet, he connects the block only to the yellow one. Then it can still be blue or red, but it cannot be yellow. The Skeptic asks what a yellow block would mean. It has no meaning on the sheet, says Ben, and this is why the block of a mark must never be yellow. He needs the third color only to make the rules work.
+He begins with three blocks that are all connected to each other. Nobody has to paint them, because the lines alone make sure that they have three different colors. Ben calls them blue, red and yellow, and this is his **palette** (Figure 8, top left). The palette can be used to give a color to another block. Suppose that Ben already knows that some mark must be "yes", so its block must be blue. He connects this block to the red one and the yellow one of the palette, and then blue is the only color that is left for it (Figure 8, top right). If he does not know the answer yet, he connects the block only to the yellow one. Then it can still be blue or red, but it cannot be yellow. The Skeptic asks what a yellow block would mean. It has no meaning on the sheet, says Ben, and this is why the block of a mark must never be yellow. He needs the third color only to make the rules work.
 
-For the rules, Cleo uses the symbols of electric circuits (Figure 9, bottom). The marks that a rule uses are on the left of the symbol, and the mark that it produces is on the right. The gray shape shows the blocks and lines inside. For the rule **not**, it is enough to connect the two marks with a line, because then they must have different colors. The rules **and** and **or** need four additional blocks each, and the appendix explains how they work. Although the drawing looks like a circuit, no current flows through it. The lines only make sure that the mark on the right has the color that the rule demands.
+For the rules, Cleo uses the symbols of electric circuits (Figure 8, bottom). The marks that a rule uses are on the left of the symbol, and the mark that it produces is on the right. The gray shape shows the blocks and lines inside. For the rule **not**, it is enough to connect the two marks with a line, because then they must have different colors. The rules **and** and **or** need four additional blocks each, and the appendix explains how they work. Although the drawing looks like a circuit, no current flows through it. The lines only make sure that the mark on the right has the color that the rule demands.
 
 <figure>
-  <img src="{{ site.baseurl }}/images/posts/p-versus-np/9.png" alt="Figure 9: The palette, how a block takes a color from it, and the three rules as components" loading="lazy">
-  <figcaption>Figure 9: The palette, how a block takes a color from it, and the three rules as components</figcaption>
+  <img src="{{ site.baseurl }}/images/posts/p-versus-np/8.png" alt="Figure 8: The palette, how a block takes a color from it, and the three rules as components" loading="lazy">
+  <figcaption>Figure 8: The palette, how a block takes a color from it, and the three rules as components</figcaption>
 </figure>
 
-With these components Ben draws the whole sheet as a circuit (Figure 10). Block 12 must be "yes", so he connects it to the palette in such a way that it can only be blue. For blocks 1 to 3 he does not demand any color, because these are the answers that they are looking for. The Clerk would go through this drawing from the left to the right. Somebody who is looking for a coloring begins at block 12 and goes to the left, and this is the same task as filling in the sheet backwards. So the board can be colored if and only if there is a coloring of A, B and C that the Clerk accepts.
+With these components Ben draws the whole sheet as a circuit (Figure 9). Block 12 must be "yes", so he connects it to the palette in such a way that it can only be blue. For blocks 1 to 3 he does not demand any color, because these are the answers that they are looking for. The Clerk would go through this drawing from the left to the right. Somebody who is looking for a coloring begins at block 12 and goes to the left, and this is the same task as filling in the sheet backwards. So the board can be colored if and only if there is a coloring of A, B and C that the Clerk accepts.
 
 <figure>
-  <img src="{{ site.baseurl }}/images/posts/p-versus-np/10.png" alt="Figure 10: The Clerk's sheet as a circuit. The Clerk and the friends use it in opposite directions" loading="lazy">
-  <figcaption>Figure 10: The Clerk's sheet as a circuit. The Clerk and the friends use it in opposite directions</figcaption>
+  <img src="{{ site.baseurl }}/images/posts/p-versus-np/9.png" alt="Figure 9: The Clerk's sheet as a circuit. The Clerk and the friends use it in opposite directions" loading="lazy">
+  <figcaption>Figure 9: The Clerk's sheet as a circuit. The Clerk and the friends use it in opposite directions</figcaption>
 </figure>
 
 The same can be done for every other problem in NP, says Ben, because there the Clerk has a sheet too. At the top of the sheet are the question and the certificate. The question is known from the beginning, so its blocks get their colors from the palette. The certificate is what the friends are looking for, so its blocks can still be blue or red. At the bottom of the sheet is the decision of the Clerk, and its block must be blue. Then the board can be colored if and only if there is a certificate that the Clerk accepts, and this means that the answer to the question is yes.
@@ -195,13 +184,13 @@ The Skeptic asks whether there is something special about boards. Cleo says that
 
 The Skeptic notices that the direction matters. Her first drawing changed exams into boards, and it showed that exams are not harder than boards. Only the second one, which changes boards into exams, shows that exams are at least as hard.
 
-Ben remarks that this was much less work than his own proof. That is because I could use yours, says Cleo. Many others have done the same since then. Thousands of problems have been found to be NP-complete, and they come from many different fields. Sudoku is one of them, if we allow grids of any size. Another is the question whether there is a round trip through a list of cities that is not longer than a given length. Outwardly they have nothing in common, but a fast method for any one of them would solve all the others.
+Ben remarks that this was much less work than his own proof. "That is because I could use yours," says Cleo. Many others have done the same since then. Thousands of problems have been found to be NP-complete, and they come from many different fields. Sudoku is one of them, if we allow grids of any size. Another is the question whether there is a round trip through a list of cities that is not longer than a given length. Outwardly they have nothing in common, but a fast method for any one of them would solve all the others.
 
-Ada draws the two pictures that are now possible (Figure 11). If the claim is false, the NP-complete problems lie inside NP and completely outside P. If a single one of them lies in P, then everything in NP does, and the two classes are the same.
+Ada draws the two pictures that are now possible (Figure 10). If the claim is false, the NP-complete problems lie inside NP and completely outside P. If a single one of them lies in P, then everything in NP does, and the two classes are the same.
 
 <figure>
-  <img src="{{ site.baseurl }}/images/posts/p-versus-np/11.png" alt="Figure 11: Two possible pictures of P and NP" loading="lazy">
-  <figcaption>Figure 11: Two possible pictures of P and NP</figcaption>
+  <img src="{{ site.baseurl }}/images/posts/p-versus-np/10.png" alt="Figure 10: Two possible pictures of P and NP" loading="lazy">
+  <figcaption>Figure 10: Two possible pictures of P and NP</figcaption>
 </figure>
 
 ## If the claim were true
@@ -216,18 +205,16 @@ Then it was the same as with the board at the beginning, says Ada. The proof was
 
 But the machine can help only with problems in NP, so she first has to turn the search for a proof into such a problem. She writes down the following question: "Does this statement have a proof with at most one thousand pages?" If the answer is yes, the proof itself is a certificate, and the Clerk can check it in polynomial time. So this question is in NP, if we count the thousand pages as a part of its size.
 
-By Ben's construction, the question can be changed into a board (Figure 12). Some of the blocks stand for the statement, and they get their colors from the palette, because the statement is known. Other blocks stand for the thousand pages, and their colors are not known yet. If the machine finds a coloring of the whole board, then the colors of these blocks can be read as the text of a proof.
+By Ben's construction, the question can be changed into a board (Figure 11). Some of the blocks stand for the statement, and they get their colors from the palette, because the statement is known. Other blocks stand for the thousand pages, and their colors are not known yet. If the machine finds a coloring of the whole board, then the colors of these blocks can be read as the text of a proof.
 
 <figure>
-  <img src="{{ site.baseurl }}/images/posts/p-versus-np/12.png" alt="Figure 12: Looking for a proof becomes coloring a board" loading="lazy">
-  <figcaption>Figure 12: Looking for a proof becomes coloring a board</figcaption>
+  <img src="{{ site.baseurl }}/images/posts/p-versus-np/11.png" alt="Figure 11: Looking for a proof becomes coloring a board" loading="lazy">
+  <figcaption>Figure 11: Looking for a proof becomes coloring a board</figcaption>
 </figure>
 
 The Skeptic asks why it should be one thousand pages. The shortest proof may be longer, and nobody can know this in advance. Ada agrees that nobody can tell her the right number. But if the machine says no, she can ask again with two thousand pages, then with four thousand, and so on. If there is a proof, she will come to it at some point, and as long as the proof is not extremely long, this will not take much time.
 
 And if there is no proof, asks the Skeptic, however many pages she allows? Then the statement may be false, says Ada, so she should also ask the machine about the opposite statement. If one of the two has a proof, she will find it as long as she keeps trying.
-
-The Skeptic reminds her that there are also statements which can be neither proved nor disproved from the usual axioms. Ada agrees that the machine cannot help with these. It would say no to both questions every time, however long she keeps trying. But if a statement can be proved or disproved at all, she will find out at some point, and if the proof is not too long, she will find out quickly.
 
 It becomes quiet at the table. If the claim is true, a machine could find in a short time the proofs on which people now spend years, and it would not even need to understand what the statements are about.
 
@@ -237,7 +224,7 @@ The Skeptic is the first to speak. He says that this is one more reason not to b
 
 Until now the friends had to prove everything they said, and the Skeptic looked for mistakes. But if he believes that the claim is false, says Ben, then this is a claim too, and he has to prove it.
 
-The Skeptic agrees that this is fair. Thanks to Ben, he also knows what he has to do. He does not need to think about all the problems in NP. It is enough to show that there is no fast method for coloring boards with three colors.
+The Skeptic agrees that this is fair. Thanks to Ben, he only has to show that there is no fast method for coloring boards with three colors.
 
 He begins with the number of colorings. There are $$3^n$$ of them, and no machine can go through them all, so there is no fast method. Ada puts the board with two colors on the table. This one also has far too many colorings, and they found a fast method for it, because they did not have to go through them. The Skeptic turns back a few pages in his notebook and finds that he wrote this down himself.
 
@@ -253,8 +240,6 @@ The Skeptic opens his notebook at the page with the claim, where it says that a 
 
 ## Closing
 
-Looking back, the discussion began with one puzzle, and it turned out to contain all the others. Because checking consists of small steps, and each step can be drawn with a few blocks, a board with three colors can express every problem whose answers can be checked quickly. So the question whether finding is harder than checking has become a question about a single puzzle. This question has a precise form, and still nobody has been able to answer it.
-
 Most researchers side with the Skeptic and believe that $$\mathsf{P}\neq\mathsf{NP}$$. In practice this means that when a problem turns out to be NP-complete, people stop looking for a fast method that always gives the exact answer. They look for methods that work well on the cases they really meet, or that give a solution which is nearly the best.
 
 As they are putting the blocks away, Ben says that it is a pity. If the Skeptic is right, there will always be puzzles whose answers are easy to check, but that nobody can solve in time. Cleo is not so sure that it is a pity. She has just put her diary into a box with a lock on it. It should be easy to see whether a key fits, she says, and she would be quite happy if nobody could find the key.
@@ -265,15 +250,15 @@ The Skeptic looks at the box with interest. That is another story.
 
 The article explained the component **not**. Here are **or** and **and**. As before, blue stands for "yes" and red for "no". The marks $$x$$, $$y$$ and $$w$$ are connected to the yellow block of the palette, so each of them is blue or red.
 
-**The component "or".** It has four additional blocks, which form two pairs (Figure 9, bottom right). The blocks of each pair are connected to each other.
+**The component "or".** It has four additional blocks, which form two pairs (Figure 8, bottom right). The blocks of each pair are connected to each other.
 
-In the first pair, one block is connected to $$x$$ and $$w$$, and the other to $$y$$ and $$w$$. Suppose that $$x$$ and $$y$$ have the same color, and $$w$$ has the other one. Then each block of the pair is connected to a blue one and a red one, so both of them must be yellow. But they are connected to each other, so this is not possible (Figure 13, left). If $$x$$ and $$y$$ are the same, $$w$$ must therefore be the same as both of them.
+In the first pair, one block is connected to $$x$$ and $$w$$, and the other to $$y$$ and $$w$$. Suppose that $$x$$ and $$y$$ have the same color, and $$w$$ has the other one. Then each block of the pair is connected to a blue one and a red one, so both of them must be yellow. But they are connected to each other, so this is not possible (Figure 12, left). If $$x$$ and $$y$$ are the same, $$w$$ must therefore be the same as both of them.
 
-In the second pair, one block is connected to $$x$$ and $$y$$, and the other to $$w$$ and to the blue block of the palette. Suppose that $$x$$ and $$y$$ are different. Then the first block of the pair must be yellow, so the second is not yellow. It is not blue either, because of the palette, and so it is red. Then $$w$$ cannot be red, and it must be blue (Figure 13, right).
+In the second pair, one block is connected to $$x$$ and $$y$$, and the other to $$w$$ and to the blue block of the palette. Suppose that $$x$$ and $$y$$ are different. Then the first block of the pair must be yellow, so the second is not yellow. It is not blue either, because of the palette, and so it is red. Then $$w$$ cannot be red, and it must be blue (Figure 12, right).
 
 <figure>
-  <img src="{{ site.baseurl }}/images/posts/p-versus-np/13.png" alt="Figure 13: What the two pairs of blocks do in the component &quot;or&quot;" loading="lazy">
-  <figcaption>Figure 13: What the two pairs of blocks do in the component &quot;or&quot;</figcaption>
+  <img src="{{ site.baseurl }}/images/posts/p-versus-np/12.png" alt="Figure 12: What the two pairs of blocks do in the component &quot;or&quot;" loading="lazy">
+  <figcaption>Figure 12: What the two pairs of blocks do in the component &quot;or&quot;</figcaption>
 </figure>
 
 Together, this is the rule **or**. If $$x$$ and $$y$$ are both "yes" or both "no", then $$w$$ gives the same answer, and if they are different, $$w$$ is "yes". In each of these cases, the four additional blocks can really be colored, which can be checked directly.
@@ -285,21 +270,17 @@ So each component has only a fixed number of blocks, as Ben said.
 ## Notes
 
 - **From yes or no to a coloring.** In the article, Ada paints some blocks and asks whether the rest can still be colored. The machine, however, accepts only boards on which nothing has been painted, so she has to express the colors by lines. She adds a palette, that is, three new blocks that are all connected to each other, and calls them red, blue and yellow. To say that a block is red, she connects it to the blue one and the yellow one. The result is an ordinary board, and it can be colored exactly when the original board has a coloring in which this block is red, up to an exchange of the colors. For $$n$$ blocks, at most $$3n$$ questions are needed. Something similar works for every problem in NP: if P and NP are equal, then certificates can also be found quickly, and not only shown to exist.
-- **NP-hard.** A problem is called NP-hard if every problem in NP can be reduced to it, whether or not it is in NP itself. So a problem is NP-complete if it is NP-hard and also in NP. The question whether a program will stop is NP-hard, but it is not NP-complete.
 - **Checking a "no".** The problems whose "no" is easy to check form a class called coNP. Whether NP and coNP are the same is not known either. If they are different, then P and NP are different too.
-- **Outside NP.** The question about programs cannot be solved at all. There are also questions that can be solved, but for which it has been proved that they are not in NP. One of them is whether two regular expressions describe the same set of texts, if the expressions may use an abbreviation for writing something twice. Albert Meyer and Larry Stockmeyer showed this in 1972.
 - **The steps of the Clerk.** With three colors, the Clerk asks two questions about every block, whether it is blue and whether it is red. If both answers are "no", the block is yellow, and he must also make sure that they are not both "yes". The drawing in the article is made for questions of one fixed size, because the number of steps depends on the size. For each question, the converter first works out how large the drawing has to be, and then draws it. This also takes polynomial time.
 - **History.** That there are NP-complete problems was proved by Stephen Cook in 1971, and independently by Leonid Levin, who published it in 1973. They used other problems than the board. Richard Karp showed in 1972 that 21 well-known problems are NP-complete. For boards with three colors, the result is due to Larry Stockmeyer.
-- **Problems that are harder.** One example is the game of chess on boards of any size, with correspondingly many pieces. Aviezri Fraenkel and David Lichtenstein proved in 1981 that no polynomial method can find out for every position whether White can force a win. This does not decide the question of P and NP, because the problem is probably not in NP. To show that White can win, one good move is not enough. A certificate would need an answer to every possible reply of Black, and no short way of writing this down is known. For the usual board with 64 squares there are only finitely many positions, so the question of how the work grows does not arise.
-- **Finding proofs.** In 1956, Kurt Gödel wrote a letter to John von Neumann in which he asked how quickly a machine could decide whether a statement has a proof of a given length. He remarked that a fast method would have consequences of the greatest importance. This was fifteen years before the question of P and NP was stated in its present form. The number of pages cannot be left out of the question. There is no method that finds out for every statement whether it has a proof of any length, and therefore there is also no method that calculates from a statement how many pages would be enough.
-- **Undecidable statements.** A statement that can be neither proved nor disproved is called undecidable, and this depends on the axioms. A famous example is the continuum hypothesis, which is about the sizes of infinite sets. Gödel showed in 1931 that such statements exist for every consistent system of axioms that is strong enough for arithmetic, if there is a method for recognizing the axioms. For the continuum hypothesis and the usual axioms of set theory, Gödel showed in 1940 that it cannot be disproved, and Paul Cohen showed in 1963 that it cannot be proved, in both cases if the axioms are consistent. The word "undecidable" is also used for a decision problem that no method can solve for all inputs, such as the question whether a program will stop. This is a different meaning, although the two are related.
+- **Problems that are harder.** One example is the game of chess on boards of any size, with correspondingly many pieces. Aviezri Fraenkel and David Lichtenstein proved in 1981 that no polynomial method can find out for every position whether White can force a win. This does not decide the question of P and NP, because the problem is probably not in NP.
+- **Finding proofs.** In 1956, Kurt Gödel wrote a letter to John von Neumann in which he asked how quickly a machine could decide whether a statement has a proof of a given length. He remarked that a fast method would have consequences of the greatest importance. This was fifteen years before the question of P and NP was stated in its present form.
 - **Why some methods fail.** Theodore Baker, John Gill and Robert Solovay showed in 1975 that an important group of arguments, among them the ones used for chess, cannot decide the question. Other barriers of this kind have been found since.
 - **Hard in general, and hard in practice.** For an NP-complete problem, no fast method is known that works for all cases. Many boards that come up in practice can be colored quickly by programs that are written with care. For a lock, on the other hand, it is not enough that some cases are hard. Almost every key must be hard to find, and it is not known whether this follows from $$\mathsf{P}\neq\mathsf{NP}$$.
-- Since the year 2000, the Clay Mathematics Institute has offered a prize of one million dollars for a proof in either direction.
+- **The prize.** Since the year 2000, the Clay Mathematics Institute has offered a prize of one million dollars for a proof in either direction.
 
 ## References
 
-- Alan M. Turing, *On Computable Numbers, with an Application to the Entscheidungsproblem*, 1936
 - Stephen A. Cook, *The Complexity of Theorem-Proving Procedures*, 1971
 - Richard M. Karp, *Reducibility Among Combinatorial Problems*, 1972
 - Michael R. Garey, David S. Johnson, Larry Stockmeyer, *Some Simplified NP-Complete Graph Problems*, 1976

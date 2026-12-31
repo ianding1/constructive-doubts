@@ -23,7 +23,7 @@ The Skeptic is still standing at the door with his coat on. How do they know, he
 
 ## Is there always a proof?
 
-Cleo has to admit that she does not know. She has heard that there are sentences for which there is no proof, and no proof of the opposite either, but she has no idea how one can find out whether this is such a sentence. So they can only try.
+Cleo has to admit that she does not know. She has heard that there are sentences for which there is no proof, and no proof of the opposite either, but she has no idea how anybody can find out whether this is such a sentence. So they can only try.
 
 She types the three axioms into the computer. It already knows the rules of logic, which say how a new sentence can be obtained from the sentences that are already there. The axioms together with these rules are called a **formal system**, and a **proof** is a list of sentences in which every sentence is an axiom or is obtained from earlier ones by a rule. The computer writes down all these lists, ordered by their length. If there is a proof, its turn will come at some time (Figure 1).
 
@@ -74,7 +74,7 @@ Now Cleo expects that the computer is going to print the opposite. But the same 
   <figcaption>Figure 5: Whichever of the two had a proof, it would have to be true where it is false</figcaption>
 </figure>
 
-There is only one possibility left. Ben's sentence has no proof, and the opposite has no proof. Cleo switches off the computer. She did not know how one can find this out, and now they have done it with seven cards and a drawing.
+There is only one possibility left. Ben's sentence has no proof, and the opposite has no proof. Cleo switches off the computer. She did not know how to find this out, and now they have done it with seven cards and a drawing.
 
 A thing for which all the axioms are true is called a **model** of the axioms. The cards are a model of the three axioms, if a point is a picture and a line is a card, and the plane is another one. A sentence that has a proof is true for every model. So if a sentence is true for one model and false for another one, there is no proof of it and no proof of the opposite, and it is called **undecidable** in this formal system.
 
@@ -125,7 +125,7 @@ So they do not need any luck. If there is no proof of a sentence, there is alway
 
 ## Can the computer search for models too?
 
-Now Cleo knows what was wrong with her idea. It is possible that a sentence has no proof and the opposite has none either. But if it has no proof, there is a model for which it is false. So the computer has to search for a proof and for a model at the same time, and one of the two must exist.
+Now Cleo knows what was wrong with her idea. The computer has to search for a proof and for a model at the same time, and one of the two must exist.
 
 She switches it on again, and it goes through the models, first those with three points and then those with four. After less than a second it stops. Ben's sentence is false for a model with three points, and it is the one that Cleo has cut out. The opposite is false for a model with four points, in which every line has only two points. Ben looks at his notebooks. It has taken him three weeks, and four points would have been enough.
 
@@ -135,17 +135,17 @@ Ada tells her that nobody could have done it better. In 1936, Alonzo Church and 
 
 ## Closing
 
-On the next Friday Ben comes to the card evening again, and he has brought a new copy of the book. Before he did anything else, he read all the axioms for the cards. The fourth one says that through every point beside a line, there is a line that never meets the first one. It is false for the cards, and with its help the proof of the theorem is so short that Ben can say it by heart.
+On the next Friday Ben comes to the card evening again, and he has brought a new copy of the book. Before he did anything else, he checked all the axioms with the cards. The fourth one says that through every point beside a line, there is a line that never meets the first one. It is false for the cards, and with its help the proof of the theorem is so short that Ben can say it by heart.
 
 The Skeptic asks him how he knows that there is no page missing in this one. Ben laughs, and then he begins to count the pages.
 
 ## Notes
 
-- **The names of things.** It is told of David Hilbert that he once said that instead of points, lines and planes, one could also speak of tables, chairs and beer mugs. What matters is only that the axioms are true for them.
-- **The cards.** The set of seven cards is known as the Fano plane, after Gino Fano, who described it in 1892. The game Dobble, which is also sold as Spot It!, is made in the same way, but it has eight pictures on every card, and any two cards have exactly one picture in common. So one can also play with our seven cards by looking for the picture that two cards have in common.
-- **The search for both proofs.** Cleo's first idea is not always wrong. There are formal systems in which every sentence has a proof, or its opposite has one, and then the computer always stops. Alfred Tarski showed this for a system of axioms for the ordinary plane, if the sentences speak only about points and not about collections of them.
-- **The completeness theorem.** Gödel's own proof was different from the one in the article. In general, two names can stand for the same thing, and it is one of the questions whether they do. And whenever it is written down that there is something with a certain property, a new name is needed for it. Such a name can never cause a contradiction. It has not been used before, and so nothing else is written about it. If it led to a contradiction, then it would follow that there is no such thing, and this would contradict what is already on the paper. The logic for which the theorem holds, with sentences about single things and not about collections of them, is called first-order logic. The theorem does not contradict Gödel's incompleteness theorems, which are the subject of [another article]({% post_url 2026-12-25-godels-incompleteness-theorems %}). They say that for some axioms, there are always sentences that can be neither proved nor refuted, and so these sentences are true for some models and false for others.
-- **The search for models.** To check a model with finitely many points, the computer can simply try out everything, and this is why the search for small models works. For some axioms there are only infinite models. For example, this is the case if there is a first point, and after every point there comes another one, and no two points are followed by the same point, and the first point does not follow any other one.
+- **The names of things.** It is told of David Hilbert that he once said that instead of points, lines and planes, we could also speak of tables, chairs and beer mugs. What matters is only that the axioms are true for them.
+- **The cards.** The set of seven cards is known as the Fano plane, after Gino Fano, who described it in 1892. The game Dobble, which is also sold as Spot It!, is made in the same way, but it has eight pictures on every card, and any two cards have exactly one picture in common. Our seven cards can be played in this way too, by looking for the picture that two cards have in common.
+- **The search for both proofs.** Cleo's first idea is not always wrong. There are formal systems in which every sentence has a proof, or its opposite has one, and then the computer always stops. Alfred Tarski showed this for a system of axioms for the ordinary plane, with the same restriction as in the completeness theorem.
+- **The completeness theorem.** Gödel's own proof was different from the one in the article. In general, two names can stand for the same thing, and it is one of the questions whether they do. And whenever it is written down that there is something with a certain property, a new name is needed for it. Such a name can never cause a contradiction. It has not been used before, and so nothing else is written about it. If it led to a contradiction, then it would follow that there is no such thing, and this would contradict what is already on the paper. The logic for which the theorem holds is called first-order logic. The theorem does not contradict Gödel's incompleteness theorems, which are the subject of [another article]({% post_url 2026-12-25-godels-incompleteness-theorems %}). They say that for some axioms, there are always sentences that can be neither proved nor refuted, and so these sentences are true for some models and false for others.
+- **The search for models.** To check a model with finitely many points, the computer can simply try out everything, and this is why the search for small models works. For some axioms there are only infinite models. For example, suppose that there is a first point, which does not follow any other one, and that every point is followed by another one. If no two points are followed by the same point, the points never come to an end.
 
 ## References
 

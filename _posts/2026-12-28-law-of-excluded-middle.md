@@ -20,7 +20,7 @@ Ben thinks about it for a while, and then he says that a single call is enough, 
 
 > There is a room with this property: if this room is occupied, then the whole hotel is full.
 
-If they call this room and it is free, they have a room, and if a guest answers, they know that there is no other one either. Everybody looks at him, because nobody can imagine what kind of room this should be. How can one guest know anything about all the others? But Ben has a proof, and it is quite short (Figure 2). Either there is a free room in the hotel, or there is none. If there is a free room, then we choose this one. It is not occupied, and so nobody can ever say that it is occupied although the hotel is not full. If there is no free room, then the hotel is full anyway, and we can choose any room we like, for example room $$0$$.
+If they call this room and it is free, they have a room, and if a guest answers, they know that no other room is free either. Everybody looks at him, because nobody can imagine what kind of room this should be. How can one guest know anything about all the others? But Ben has a proof, and it is quite short (Figure 2). Either there is a free room in the hotel, or there is none. If there is a free room, then we choose this one. It is not occupied, and so nobody can ever say that it is occupied although the hotel is not full. If there is no free room, then the hotel is full anyway, and we can choose any room we like, for example room $$0$$.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/lem/2.png" alt="Figure 2: Ben's proof. In both cases there is a room with the property" loading="lazy">
@@ -46,7 +46,7 @@ Cleo wonders whether there is some other way that she has not thought of. But th
   <figcaption>Figure 3: The hotel of the Skeptic. A room is free if the program stops at this step</figcaption>
 </figure>
 
-Now Cleo is convinced that no program will ever give them the number. She even finds it strange that Ben can prove something like this at all, and she wants to know at which place in his proof he has done what a program cannot do. There are only two sentences to look at, and the second one is harmless, because if somebody told her whether there is a free room, and which one it is, then she could do the rest herself. So it must be the first one:
+Now Cleo is convinced that no program will ever give them the number. She even finds it strange that Ben can prove something like this at all, and she wants to know at which place in his proof he has done what a program cannot do. The proof has two steps. The first one says that there is a free room or that there is none, and the second one chooses a room in each of the two cases. The second step is harmless, because if somebody told her whether there is a free room, and which one it is, then she could do the rest herself. So it must be the first one:
 
 > Either there is a free room, or there is none.
 
@@ -113,13 +113,13 @@ Cleo reads the form and thanks him. She takes the copy of the pile out of her po
   <figcaption>Figure 8: The Clerk's record of the night</figcaption>
 </figure>
 
-On the way to the hotel, the Skeptic wants to know whether anybody is going to admit that the porter was wrong. Cleo admits it at once. But she asks him to try it again, because now there is a new answer. If he wants to refute that room $$17$$ is the right one, he needs to show that it is occupied, and they have just booked it. So the porter can be refuted only once, and after this she has given the right answer, and she will never have to change it again.
+On the way to the hotel, the Skeptic wants to know whether anybody is going to admit that the porter was wrong. Cleo admits it at once. But she asks him to try it again, because now there is a new answer. If he wants to refute that room $$17$$ is the right one, he needs to show that it is occupied, and the recorded voice has already told them twice that it is free. So the porter can be refuted only once, and after this she has given the right answer, and she will never have to change it again.
 
-And what if I had not found any free room, asks the Skeptic. Then we would still be in the waiting room, says Ben, and room $$0$$ would still be our answer. Perhaps there would be a free room somewhere, but as long as nobody knows about it, nobody can tell us that our answer is wrong, and nobody can sleep in this room either. The Skeptic remarks that this is not the same as being right.
+"And what if I had not found any free room?" asks the Skeptic. "Then we would still be in the waiting room," says Ben, "and room $$0$$ would still be our answer." Perhaps there would be a free room somewhere, but as long as nobody knows about it, nobody can tell them that their answer is wrong, and nobody can sleep in this room either. The Skeptic remarks that this is not the same as being right.
 
-Ada agrees with him, and she thinks that this explains something that she has been wondering about. At the beginning, Cleo tried to write a program that finds Ben's room, first by calling one room after another, and then with a limit. Both attempts failed, and the Skeptic showed them that there is no such program at all. And now a program has given them two numbers. But Cleo wanted a number that is certainly right, so that a single call tells them whether the hotel is full, and this is what Turing has excluded. The porter only gives an answer that nobody has refuted yet, and that may still be changed.
+Ada agrees with him. The Skeptic has shown them that no program can find Ben's room, she says, and now a program has given them two numbers. But Cleo wanted a number that is certainly right, so that a single call tells them whether the hotel is full, and this is what Turing has excluded. The porter only gives an answer that nobody has refuted yet, and that may still be changed.
 
-Ben is not quite happy about this. For him, the law of excluded middle says something about the hotel, namely that one of the two is the case, whether anybody calls or not. He still thinks so. But a program that does what the law promises does not have to know which of the two is the case. It only has to be able to deal with everybody who claims that it is the other one.
+Ben is not quite happy about this. For him, the law of excluded middle says something about the hotel, namely that one of the two is the case, whether anybody calls or not. He still thinks so. But a program that does what the law promises does not have to know which of the two is the case. It only needs another answer for anybody who can show that the first one was wrong.
 
 ## Why does the porter need a copy?
 
@@ -183,33 +183,12 @@ $$((A\to B)\to A)\to A$$
 
 This is **Peirce's law**, named after Charles Sanders Peirce. If it is added to intuitionistic logic, the result is classical logic.
 
-## Appendix: Ben's proof as a program
-
-Ben's claim says that there is a number $$n$$ such that, if room $$n$$ is occupied, then every room is occupied. His proof is the following program, which gives back such a number together with a proof that it has the property.
-
-```
-choose():
-    ask the porter: is there a free room?
-    if the answer is "yes, m":
-        the number is m
-        (if somebody says that room m is occupied,
-         this contradicts the answer)
-    if the answer is "no", with the form c:
-        the number is 0
-        (if somebody asks for a proof that room m is occupied,
-         call room m; if it is free, use c(m))
-```
-
-In the second case, the form $$c$$ is used as soon as somebody finds a free room $$m$$. Then the machine goes back to the question of the porter, and the answer is "yes, $$m$$". This time $$\mathsf{choose}$$ goes through the first case, and the number is $$m$$. After this, the porter's answer cannot be refuted any more, because room $$m$$ is really free. So the number changes at most once.
-
 ## Notes
 
 - **The drinker paradox.** Ben's claim is usually told about a bar. In every bar in which there is at least one person, there is a person with this property: if this person is drinking, then everybody is drinking. The logician Raymond Smullyan made it popular in 1978 under the name "drinking principle".
 - **No cause.** In Ben's claim, the guest in the chosen room does not have any influence on the other guests. The claim only says that it never happens that this room is occupied and some other room is free.
 - **Which results can be trusted.** Ben's claim speaks about infinitely many rooms, and so nobody can check by a calculation whether the number is right. It is different if a proof in classical logic shows that there is a number with a property that can be checked for every single number. Then the program that belongs to the proof always finds a number that really has this property.
 - **All programs must stop.** In a language in which programs may run forever, a program that never stops could be used as a proof of everything. So the discovery of Griffin is about languages with types, in which such programs cannot be written.
-- **What a copy costs.** In a computer, it is not necessary to copy the whole pile. If nobody is allowed to change a slip, it is enough to remember where the top of the pile was.
-- **What cannot be undone.** The copy only brings back what still has to be done. Everything that the program has already printed or sent stays as it is, like the record of the Clerk and the telephone calls of the Skeptic.
 - **More than logic.** Classical mathematics also uses the axiom of choice, for example, and call/cc alone does not give a program for it. In type theories in which a statement may speak about the result of a proof, such as Lean, call/cc cannot simply be added either, because the result might be changed later. There, the law of excluded middle is accepted without a program.
 
 ## References
