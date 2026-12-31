@@ -1,2 +1,5 @@
 type-theory:
   title: Homotopy Type Theory
+
+polymorphism:
+  title: Polymorphism
