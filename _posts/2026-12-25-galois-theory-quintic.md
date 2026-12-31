@@ -13,7 +13,7 @@ A quadratic equation has a formula for its roots. So do cubic and quartic equati
 
 A root written in this way is called a **solution in radicals**. Degrees three and four have already been done, the friends say, so degree five must only be more troublesome, and sooner or later someone will find a method. The fourth person at the table, whom everyone calls the Skeptic, thinks that something will go wrong at degree five.
 
-It is not easy to settle such a question. If the friends try many methods and fail, that does not show that success is impossible, and the Skeptic cannot check every formula that anyone might write. So he proposes that they leave aside the question of how to write a root and ask something else instead. Suppose the roots of an equation are hidden. Can the friends work out which root is where?
+But how could they settle such a question? If the friends try many methods and fail, that does not show that success is impossible, and the Skeptic cannot check every formula that anyone might write. So he proposes that they leave aside the question of how to write a root and ask something else instead. Suppose the roots of an equation are hidden. Can the friends work out which root is where?
 
 The question looks simple, but the answer decides whether the claim is true. The theory it leads to is **Galois theory**.
 
@@ -44,7 +44,7 @@ $${\textcolor{red}{\blacksquare}}^2=2\ ?$$
 
 True, says the Clerk. Cleo announces at once that the red block is $$\sqrt2$$.
 
-The Skeptic now swaps the numbers behind the red and blue blocks, and asks the Clerk to check the same question again. The Clerk checks, and says that it is still true. If the number behind the red block had been $$-\sqrt2$$, Cleo would have received exactly the same answer, so she cannot be sure that it is $$\sqrt2$$.
+The Skeptic now swaps the numbers behind the red and blue blocks, and asks the Clerk to check the same question again. The Clerk checks, and says that it is still true. If the number behind the red block had been $$-\sqrt2$$, Cleo would have received exactly the same answer. So how can she be sure that it is $$\sqrt2$$?
 
 Cleo asks a few more questions: whether red plus blue is $$0$$, and whether red times blue is $$-2$$. Both are true, but after the Skeptic's swap, both are still true (Figure 2).
 
@@ -149,7 +149,7 @@ With only the rational numbers, the Skeptic can rearrange the three numbers as h
 
 $${\textcolor{blue}{\blacksquare}}=\omega\,{\textcolor{red}{\blacksquare}}\ ?$$
 
-This asks whether turning counterclockwise by $$120^\circ$$ takes red to blue. The answer tells them whether the three colors are arranged counterclockwise or clockwise. The Skeptic can no longer swap two of them. All he has left is to rotate the whole triangle, which gives 3 worlds. The friends then add $$\sqrt[3]{2}$$ and ask which block is equal to it. The rotations are gone too, and 1 world is left.
+That is, does turning counterclockwise by $$120^\circ$$ take red to blue? The answer tells them whether the three colors are arranged counterclockwise or clockwise. The Skeptic can no longer swap two of them. All he has left is to rotate the whole triangle, which gives 3 worlds. The friends then add $$\sqrt[3]{2}$$ and ask which block is equal to it. The rotations are gone too, and 1 world is left.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/galois-theory-quintic/6.png" alt="Figure 6: As the field grows, the number of possible worlds falls" loading="lazy">
@@ -212,7 +212,7 @@ The same reasoning works for any other prime in place of 5. Ada draws a conclusi
 
 ## Building a dial
 
-The Skeptic says that the roots of $$x^5=2$$ are already arranged on a dial, so the friends have only used what was given to them. A general equation has no such pattern, and he asks what they will do then.
+The Skeptic says that the roots of $$x^5=2$$ are already arranged on a dial, so the friends have only used what was given to them. A general equation has no such pattern. What will they do then?
 
 Ben thinks that if there is no dial, they can build one. His idea is to use the blocks to make an expression $$t$$ whose $$p$$-th power is equal to some number $$a$$ in the bag. Then in every world, the value of $$t$$ is one of the $$p$$-th roots of $$a$$. There are $$p$$ of these, and they are the marks on the dial, while $$t$$ is the hand. Once the friends add $$\sqrt[p]{a}$$ to the bag, they can ask which mark the hand points to.
 
@@ -232,7 +232,7 @@ $$t=z_1+\zeta z_2+\zeta^2z_3+\cdots+\zeta^{p-1}z_p.$$
 
 Each time the Skeptic does this round's permutation, $$z_1$$ becomes $$z_2$$, $$z_2$$ becomes $$z_3$$, and every term moves along by one place. So $$t$$ gains or loses exactly one factor of $$\zeta$$, which means that the hand turns by one step.
 
-The Skeptic finds something suspicious here. He does not see why the $$p$$-th power of $$t$$ should be in the bag.
+The Skeptic finds something suspicious here. Why should the $$p$$-th power of $$t$$ be in the bag?
 
 Ben answers that whenever the hand turns one step, $$t$$ is multiplied or divided by $$\zeta$$, and since $$\zeta^p=1$$, the value of $$t^p$$ does not change. None of the Skeptic's permutations can change $$t^p$$, so it is the same number in every remaining world. It can be calculated without knowing which world they are in, and so it is already in the bag. This is the number called $$a$$ above.
 
@@ -285,7 +285,7 @@ $$24\to12\to4\to2\to1$$
 
 Cleo thinks the discussion is over. The way to build a dial is fixed. For a quintic they would start from 120 worlds and carry on in the same way. It might take a few more rounds, but in the end, 1 world would be left.
 
-The Skeptic has a single question. He asks what they will do if, in some round, the group has no cyclic layer that can be removed.
+The Skeptic asks a single question. What will they do if, in some round, the group has no cyclic layer that can be removed?
 
 Nobody answers at once. There is a method for building a dial and a method for taking a root, but no one has ever promised that every round has such a layer. Ada thinks it over, and decides that this is the point that matters. An equation has a solution in radicals exactly when cyclic layers can be removed from its group again and again until a single permutation is left. Such a group is called a **solvable group**. So whether an equation can be solved is decided, before any calculation begins, by the permutations that the Skeptic holds.
 
@@ -338,7 +338,7 @@ Ada wants to know whether this is only a special case. The Skeptic says that it 
 
 The friends are not ready to give up.
 
-Cleo thinks of the roots of unity. In the game with $$x^5=2$$, before any hand was used, adding the root of unity $$\zeta$$ was enough to rule out some of the worlds, so perhaps roots of unity could help here as well.
+Cleo thinks of the roots of unity. In the game with $$x^5=2$$, before any hand was used, adding the root of unity $$\zeta$$ was enough to rule out some of the worlds. Could roots of unity help here as well?
 
 The Skeptic answers that what roots of unity can distinguish is worlds with different spacings. The same expression is equal to $$\zeta$$ in one world, a spacing of 1 step, and to $$\zeta^2$$ in another, a spacing of 2 steps. If a permutation changes the spacing, it multiplies it by some factor, and like the number of steps of the hand, this factor is the same whichever world we start from. Suppose A multiplies the spacing by $$k$$ and B multiplies it by $$l$$. After the four moves the spacing has been multiplied by
 
@@ -350,7 +350,7 @@ Cleo tries again. If one is not enough, they can use many, because among dozens 
 
 The Skeptic replies that after each one is added, none of the 60 worlds has been ruled out, and the 3-cycles are still undetectable, so the situation is exactly the same as before. For the next root of unity or radical, the same argument can be repeated word for word. However many are added, there will never be fewer than 60 worlds.
 
-Ada asks about something else. The quartic has 3-cycles too, and she wants to know why the same four moves did not stop them there.
+Ada asks about something else. The quartic has 3-cycles too. Why did the same four moves not stop them there?
 
 The Skeptic admits that this method does not work for the quartic. For the four moves to make a 3-cycle, A and B must have exactly one block in common, and this needs at least
 
@@ -376,7 +376,7 @@ What carries a permutation back is **Dedekind's theorem**: if the five roots of 
 
 So the Skeptic's plan is to choose some primes, find a permutation in the arithmetic of remainders for each, carry them back to the original equation, and see whether they generate all 120. There is no special rule for choosing the primes. He can try them in turn until the permutations found are enough. After a few trials, the Skeptic has settled on 2 and 5, which are enough for this equation and make the calculation simplest.
 
-Cleo finds this strange. A quintic has five roots, but there are only two remainders after dividing by 2, namely $$0$$ and $$1$$, so she does not see how five different roots can fit.
+Cleo finds this strange. A quintic has five roots, but there are only two remainders after dividing by 2, namely $$0$$ and $$1$$. How can five different roots fit?
 
 The Skeptic says that the roots do not have to be in the bag. In the first game, the bag held only rational numbers, and no rational number has a square equal to $$2$$, but the equation still had the root $$\sqrt2$$. It is a new number, introduced from outside the rationals. We declare that its square is $$2$$, and then let it join the rational numbers in arithmetic.
 
@@ -423,7 +423,7 @@ Cleo would still like to know whether this means that the equation has no roots 
 
 ## A quintic that can be solved
 
-The claim has failed, but Ada feels that one question is still open. Some quintics have no solution in radicals, and others do, such as $$x^5=2$$, and she would like to know how to tell which kind an arbitrary equation is.
+The claim has failed, but Ada feels that one question is still open. Some quintics have no solution in radicals, and others do, such as $$x^5=2$$. Given an arbitrary equation, how can we know which kind it is?
 
 The Skeptic writes down another one:
 

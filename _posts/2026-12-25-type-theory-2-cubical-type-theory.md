@@ -46,7 +46,7 @@ Cleo is ready to add more, but Ada stops her. She has been comparing the patches
   <figcaption>Figure 1: Moving according to the structure of the type</figcaption>
 </figure>
 
-The friends feel that they are close, but the Skeptic points to the other input of the transporter. The structures of types may be finite in number, but the proofs of equalities are another matter, and he lists quite a few. A proof may be $$\mathsf{ua}(e)$$, or its reverse, or the result of joining two proofs, or something made by induction. However far the type is taken apart, in the end only a single blank is left, and then the machine still has to deal with the proof. If every form of proof needs a patch of its own, there will never be an end to them.
+The friends feel that they are close, but the Skeptic points to the other input of the transporter. The structures of types are finite in number, but what about proofs of equalities? He lists quite a few. A proof may be $$\mathsf{ua}(e)$$, or its reverse, or the result of joining two proofs, or something made by induction. However far the type is taken apart, in the end only a single blank is left, and then the machine still has to deal with the proof. If every form of proof needs a patch of its own, there will never be an end to them.
 
 This time Ada has no answer either.
 
@@ -84,11 +84,11 @@ The Skeptic asks whether reversing twice gives back the original proof. He remem
 
 The Skeptic brings out a step from last time's induction, which goes from $$a=b$$ to $${\textcolor{orange}{\bullet}} a={\textcolor{orange}{\bullet}} b$$. Ben says that this means adding a bead in front of $$p(i)$$. And it works for more than beads. Whatever machine $$h$$ we put $$p(i)$$ into, the result $$h(p(i))$$ is a path from $$h(x)$$ to $$h(y)$$. This gives a tool of type $$(x=y)\to(h(x)=h(y))$$ for every machine $$h$$.
 
-The last one is joining, which has to make a proof of $$x=z$$ from proofs of $$x=y$$ and $$y=z$$. Without much thought, Ben says that we use the first half of the slider for the first path and the second half for the second. This is what the Skeptic has been waiting for. He opens his notebook and reads out what the Clerk said a moment ago: there is no "half" on the slider. Ben is taken aback. He admits that he cannot think of another way for now, and that it will have to wait, and the Skeptic makes another note.
+The last one is joining. Given proofs of $$x=y$$ and $$y=z$$, how do we get a proof of $$x=z$$? Without much thought, Ben says that we use the first half of the slider for the first path and the second half for the second. This is what the Skeptic has been waiting for. He opens his notebook and reads out what the Clerk said a moment ago: there is no "half" on the slider. Ben is taken aback. He admits that he cannot think of another way for now, and that it will have to wait, and the Skeptic makes another note.
 
 ## Are two machines equal?
 
-Seeing that Ben is stuck, the Skeptic turns to another question, one that he already wanted to ask last time. By induction, it was proved that $$a+b=b+a$$ whatever $$a$$ and $$b$$ are. Now there is a machine that computes $$a+b$$ from $$a$$ and $$b$$, and another one that computes $$b+a$$, and he asks whether these **two machines themselves** are equal.
+Seeing that Ben is stuck, the Skeptic turns to another question, one that he already wanted to ask last time. By induction it was proved that $$a+b=b+a$$ whatever $$a$$ and $$b$$ are. Then consider the machine that computes $$a+b$$ from $$a$$ and $$b$$, and the machine that computes $$b+a$$. Are these **two machines themselves** equal?
 
 Of course they are, says Cleo. Whatever goes in, the results are equal. She hands in $$\mathsf{refl}$$ as the proof, and the Clerk sends it back immediately, because the two machines are written differently.
 
@@ -115,7 +115,7 @@ $$\big((x:A)\to(f(x)=g(x))\big)\to(f=g).$$
 
 Under last time's rules it could only be added as an axiom, and the transporter would have stopped when it met it, just as it stopped at $$\mathsf{ua}(e)$$. Now it is a **theorem** with a proof, and the proof is just a change of order.
 
-The Skeptic finds this suspicious. Suppose there are two programs that sort numbers, he says. One keeps swapping neighbors, and the other splits the list in half, sorts each half, and merges them. Their code is different, and one is much faster than the other. According to Ben, these two would be equal as well.
+The Skeptic finds this suspicious. Suppose there are two programs that sort numbers, he says. One keeps swapping neighbors, and the other splits the list in half, sorts each half, and merges them. Their code is different, and one is much faster than the other. Does this mean that they are equal too?
 
 Ben says that if the question is whether the two pieces of code are the same, then of course they are not. But the equality here is concerned only with what goes in and what comes out, not with how the result is computed in between, or how quickly. For every list of numbers the two programs give equal results, so as machines they are equal. The Clerk adds that when he compares things himself, he still looks at how they are written. He will not recognize by himself that they are equal, so someone has to hand him the proof.
 
@@ -139,11 +139,11 @@ Inside the machine are the rules that Ada found earlier. The Skeptic asks her to
 
 A square does not vary with the slider, so its elements always remain themselves and can be sent out unchanged. In the figure this is drawn as a gray double line, whose two ends are the same thing. For a row and for a pair, each member slides across on its own.
 
-At the machine, the Skeptic interrupts. Suppose the type is $$B(i)\to C(i)$$. Then the original machine has the type $$B(0)\to C(0)$$, and the transporter has to turn it into a new machine of type $$B(1)\to C(1)$$. What is put into the new machine is an element of $$B(1)$$, but the original machine accepts only elements of $$B(0)$$, so he does not see how it can run. Ada says that here, the sliding takes a detour. First, what was put in slides backward along $$B(i)$$ to the $$0$$ end. There the original machine runs. Then the result slides along $$C(i)$$ to the $$1$$ end and is sent out. The slider can be pushed in either direction, so sliding backward uses the same transporter.
+At the machine, the Skeptic interrupts. Suppose the type is $$B(i)\to C(i)$$. Then the original machine has the type $$B(0)\to C(0)$$, and the transporter has to turn it into a new machine of type $$B(1)\to C(1)$$. What is put into the new machine is an element of $$B(1)$$, but the original machine accepts only elements of $$B(0)$$. How can it run? Ada says that here the sliding takes a detour. First, what was put in slides backward along $$B(i)$$ to the $$0$$ end. There the original machine runs. Then the result slides along $$C(i)$$ to the $$1$$ end and is sent out. The slider can be pushed in either direction, so sliding backward uses the same transporter.
 
 With these rules, Cleo soon has the machine built. She announces that from beginning to end this machine never asks which kind of proof was put in, so the complaint about endless patches no longer applies.
 
-The Skeptic disagrees. In his view the difficulty has only been moved to another place. The proof has been put into the type, so if there are countless forms of proof, there must be just as many forms of $$A(i)$$.
+The Skeptic disagrees. In his view the difficulty has only been moved to another place. The proof has been put into the type. If there are countless forms of proof, are there not just as many forms of $$A(i)$$?
 
 This time it is the Clerk who answers. He says that the situation is different. A proof is now a machine, and $$p(i)$$ is an expression that can be computed. Whether $$p$$ comes from reversing or from induction, he will first go on computing $$A(i)$$ until its outermost structure appears, and he can see clearly whether it is a row, a pair or a machine. Only then does he choose the rule that applies. There is no limit to the ways of making proofs, but there are only a few structures that can appear in the end.
 
@@ -164,13 +164,13 @@ Ben draws what he has (Figure 7, left). The bottom edge is $$p$$, going from $$x
 
 The Skeptic looks at the picture and opens his notebook. The joining that Ben still owes him, he says, looks just like this. Keep the left end fixed at $$x$$, let the right end move along $$q$$ from $$y$$ to $$z$$, and let the bottom edge be $$x=y$$. Then the missing top edge is $$x=z$$ (Figure 7, middle). The left edge does not move, and both its ends are $$x$$. If it is shrunk to a point, the bottom edge swings around $$x$$ like a fan (Figure 7, right). The two problems are really the same problem.
 
-Ben thanks him, but the Skeptic says that it is too early for thanks. He sees no reason to believe that the fourth edge always exists.
+Ben thanks him, but the Skeptic says that it is too early for thanks. Why should we believe that the fourth edge always exists?
 
 Ben thinks about it, and goes back to what equality means. He admits that defining a proof as a machine with a slider says only what its two ends are. It does not guarantee that $$x=y$$ and $$y=z$$ give $$x=z$$. But a relation that cannot do this does not deserve to be called equality. Before, path induction guaranteed it. Now that proofs are defined in a new way, the guarantee has to be written into the rules again. So this is not an extra demand. It is part of what the word "equal" means. He calls this rule **filling**:
 
 > Whenever three edges are connected end to end, there is a fourth edge.
 
-The Skeptic has another question. Joining involves only two equalities, and two edges and the one that is filled in make a triangle, as in the fan just now. He asks whether a triangle would not be simpler than a square.
+The Skeptic asks another question. Joining involves only two equalities. Two edges and the one that is filled in make a triangle, as in the fan just now. Would a triangle not be simpler than a square?
 
 Ben agrees that for joining alone, a triangle would be enough. But in the equality we want to move, both ends move, so besides the bottom edge there are paths on the left and on the right. There were three known edges all along, and joining is the special case in which one of them happens not to move. Besides, two sliders that each go from $$0$$ to $$1$$ naturally form a square. With one more slider we get a cube, filling an edge becomes filling a face, and the statement of the rule does not change. If we start with a triangle and add a slider, we get a prism. It is no longer the same kind of shape, and has to be cut up before we can continue (Figure 8).
 
@@ -183,7 +183,7 @@ The system of rules that the friends are building later came to be called **cubi
 
 ## How to compute the fourth edge
 
-The Skeptic accepts this reason, but he has not forgotten the lesson of last time. The rule for $$\mathsf{ua}$$ was also a new rule that only said that a certain proof exists, and as a result the machine stopped. Now another such rule has been added, and he wants to know whether the Clerk knows how to compute the fourth edge.
+The Skeptic accepts this reason, but he has not forgotten the lesson of last time. The rule for $$\mathsf{ua}$$ was also a new rule that only said that a certain proof exists, and as a result the machine stopped. Now another such rule has been added. Does the Clerk know how to compute the fourth edge?
 
 The Clerk says honestly that he does not. The book says only that there is one. It does not say how to find it.
 
@@ -210,7 +210,7 @@ The Skeptic goes on to a pair, then a machine, and finally a proof of an equalit
 
 ## Two question marks left
 
-Cleo cannot help asking why they have spent so long filling in edges, when they were supposed to be building a transporter.
+Cleo cannot help asking: weren't we building a transporter? Why have we spent so long filling in edges?
 
 Ada draws a picture of the whole thing (Figure 10). What they want to understand has always been **how the transporter works**. The old transporter only looked at whether the proof was $$\mathsf{refl}$$. The new one looks at the structure of the type, and each kind of type specifies how it is to be moved. Only equality is special, because moving it requires filling, so each kind of type also specifies how it is to be filled. The whole machine therefore has two layers, with transport above and filling below. In the past, to define a type, we only had to say what its elements are. Now we also have to say how to move things along it and how to fill edges in it. As long as every type explains these things clearly, the machine will never stop halfway.
 
@@ -226,7 +226,7 @@ The Skeptic points at the picture and says that there is still a question mark i
   <figcaption>Figure 11: The corners change from elements to types</figcaption>
 </figure>
 
-Cleo says that in that case they can fill in an edge just as before. The Skeptic asks her to consider this. When the corners hold numbers, pushing the slider to the middle of the fourth edge gives a number. Now the corners hold types, so in the middle, there should also be a type. He wants to know what type it is, what its elements are, and how things are moved along it.
+Cleo says that in that case they can fill in an edge just as before. The Skeptic asks her to consider this. When the corners hold numbers, pushing the slider to the middle of the fourth edge gives a number. Now the corners hold types, so in the middle there should also be a type. What type is it? What are its elements, and how do we move things along it?
 
 Cleo has no answer.
 
@@ -303,15 +303,15 @@ The second test is going there and back. The Skeptic joins $$\mathsf{ua}(e)$$ to
 
 The Clerk announces the result, and it is blue.
 
-The Skeptic seizes on this at once. When they were filling edges, he says, the friends themselves told him that red is equal only to red. Now red has gone out and come back as blue, and for him, this is a contradiction.
+The Skeptic seizes on this at once. When they were filling edges, he says, the friends themselves told him that red is equal only to red. Now red has gone out and come back as blue. Is that not a contradiction?
 
 Cleo asks him to look at the picture again. The edges in it connect types. What they say is that $$\square$$ is equal to $$\square$$, not that red is equal to blue. When we go all the way around, the type returns to $$\square$$, but its two elements have changed places. Red has become blue, and blue has become red. The Skeptic studies the two crossed lines carefully, and says no more about it.
 
 ## The band really shrinks
 
-Both tests have been passed, but the Skeptic still has a doubt. Many of last time's proofs used path induction: to prove something for every $$y$$ and every $$p:x=y$$, it is enough to prove it for $$\mathsf{refl}$$. Now proofs have become sliders, and the transporter has been replaced as well. If this rule can no longer be used, all of last time's results are lost.
+Both tests have been passed, but the Skeptic still has a doubt. Many of last time's proofs used path induction: to prove something for every $$y$$ and every $$p:x=y$$, it is enough to prove it for $$\mathsf{refl}$$. Now proofs have become sliders, and the transporter has been replaced as well. Can this rule still be used? If not, all of last time's results are lost.
 
-Ben thinks of the band, with one end pinned at $$x$$ and the other free to move. When the free end slides back along it, the band shrinks to $$\mathsf{refl}$$. Now that a proof really has become a path, perhaps "sliding back" can be written as an expression too.
+Ben thinks of the band, with one end pinned at $$x$$ and the other free to move. When the free end slides back along it, the band shrinks to $$\mathsf{refl}$$. Now that a proof really has become a path, could "sliding back" be written as an expression too?
 
 He needs an operation on two sliders. $$i\wedge j$$ stands for whichever of $$i$$ and $$j$$ is closer to $$0$$. So if either of them is $$0$$, the result is $$0$$, and if one of them is $$1$$, the result is the other. Then he writes down
 
@@ -347,13 +347,13 @@ The Skeptic is not willing to give in so easily. He examines the whole machine o
 
 When the old transporter met $$\mathsf{refl}$$, it sent everything out unchanged, and the Clerk could see this for himself. The Skeptic asks the Clerk whether he can still see it with the new machine. The Clerk says that it depends on the type. If the type is the square or the natural numbers, he knows that it does not vary with the slider, and he still sends everything out unchanged. But if the type is itself a variable $$A$$, he does not know its structure, so he does not know which rule to use, and the move stops there again.
 
-The Skeptic asks whether this is a step backward. Ada admits that there is a small price to pay. $$A$$ does not vary with the slider, and it can still be **proved** that the result of the move is equal to what was put in. But the Clerk can no longer **see** this for himself as he used to. The old machine recognized only $$\mathsf{refl}$$, so it handled $$\mathsf{refl}$$ quickly and well, and was helpless with any other proof. The new machine can handle every proof, but it no longer treats $$\mathsf{refl}$$ specially. Fortunately, as long as the types are specific and the blocks are real blocks, the machine always computes a result, and that is what the claim asked for.
+"Is this a step backward?" asks the Skeptic. Ada admits that there is a small price to pay. $$A$$ does not vary with the slider, and it can still be **proved** that the result of the move is equal to what was put in. But the Clerk can no longer **see** this for himself as he used to. The old machine recognized only $$\mathsf{refl}$$, so it handled $$\mathsf{refl}$$ quickly and well, and was helpless with any other proof. The new machine can handle every proof, but it no longer treats $$\mathsf{refl}$$ specially. Fortunately, as long as the types are specific and the blocks are real blocks, the machine always computes a result, and that is what the claim asked for.
 
 The Skeptic looks at the claim once more and closes his notebook. He agrees that this machine really has been built.
 
 ## Closing
 
-Looking back, what got the machine running again was not some special part made for $$\mathsf{ua}(e)$$. It was a new answer to the old question of what a proof of an equality is. The answer last time was that it is $$\mathsf{refl}$$, or something else with a label on it. The answer this time is that it is a path with a slider. Since it is called equality, these paths must be able to be joined, and this led to filling. Applying filling to types led to glue types, and $$\mathsf{ua}(e)$$ is one of them. Each of these says clearly what it is, so the Clerk can compute with all of them.
+Looking back, what got the machine running again was not some special part made for $$\mathsf{ua}(e)$$. It was a new answer to an old question: what is a proof of an equality? The answer last time was that it is $$\mathsf{refl}$$, or something else with a label on it. The answer this time is that it is a path with a slider. Since it is called equality, these paths must be able to be joined, and this led to filling. Applying filling to types led to glue types, and $$\mathsf{ua}(e)$$ is one of them. Each of these says clearly what it is, so the Clerk can compute with all of them.
 
 Seen in this way, the transporter works because we have specified, for every kind of type, how things are moved along it. The transporter itself is **generic**. It does not know how a row or a machine should be moved. The types supply these methods themselves, like plug-ins, and each box in Figure 10 is one of these plug-ins.
 
@@ -382,7 +382,7 @@ So the Skeptic brought out **machines**, one at each of the four corners. A mach
   <figcaption>Figure 17: Filling for pairs and machines</figcaption>
 </figure>
 
-The Skeptic thought for a while, and brought out what he considered the hardest case, where the corners hold proofs of **equalities**. Now every corner is a proof of $$x=y$$, a line going from $$x$$ to $$y$$ and no longer a point, and he wanted to know how such a square could even be drawn.
+The Skeptic thought for a while, and brought out what he considered the hardest case, where the corners hold proofs of **equalities**. Now every corner is a proof of $$x=y$$, a line going from $$x$$ to $$y$$ and no longer a point. How could such a square even be drawn?
 
 Ben said that each corner simply holds a band, and an edge is the face swept out as the band moves (Figure 18). So the three edges are three faces, on the left, on the bottom and on the right. Moreover, every band starts at $$x$$ and ends at $$y$$, so the whole front face is $$x$$ and the whole back face is $$y$$, and these two faces are known as well. Five of the six faces of the cube are already there. Only the top is missing, and when it is filled in, we have the fourth edge.
 
@@ -391,7 +391,7 @@ Ben said that each corner simply holds a band, and an edge is the face swept out
   <figcaption>Figure 18: Filling for equalities becomes filling a face</figcaption>
 </figure>
 
-The Skeptic asked at once how a face is filled, then. Ada said that the rule is the same as for an edge, with one more slider. And the problem has moved from the type $$x=y$$ back to the type that $$x$$ and $$y$$ belong to, which is a simpler type. The Skeptic remembered the triangle that he had suggested, and admitted that the square was a good choice. With triangles, they would now have had to cut up a prism before going on.
+"How is a face filled, then?" the Skeptic asked at once. Ada said that the rule is the same as for an edge, with one more slider. And the problem has moved from the type $$x=y$$ back to the type that $$x$$ and $$y$$ belong to, which is a simpler type. The Skeptic remembered the triangle that he had suggested, and admitted that the square was a good choice. With triangles, they would now have had to cut up a prism before going on.
 
 ## Notes
 
