@@ -20,16 +20,16 @@ Today, a letter from the workshop has arrived. It says that the machine has been
 
 ## A circle and a lollipop
 
-The circle has one point, $$\mathsf{base}$$, and one path, $$\mathsf{loop}$$, which leads from $$\mathsf{base}$$ back to $$\mathsf{base}$$. The machine was built for another shape, which has two points, $$N$$ and $$S$$. There is a path $$\ell$$, which leads from $$N$$ back to $$N$$, and there is another path $$t$$, which leads from $$S$$ to $$N$$ (Figure 1). It looks like a lollipop, and $$t$$ is its stick.
+The circle has one point, $$\mathsf{base}$$, and one path, $$\mathsf{loop}$$, which leads from $$\mathsf{base}$$ back to $$\mathsf{base}$$. The machine was built for another shape, which has two points, $$N$$ and $$S$$. There is a path $$\ell$$, which leads from $$S$$ back to $$S$$, and there is another path $$t$$, which leads from $$N$$ to $$S$$ (Figure 1). It looks like a lollipop, and $$t$$ is its stick.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-5/1.png" alt="Figure 1: The circle, the lollipop, and the machines f and g" loading="lazy">
   <figcaption>Figure 1: The circle, the lollipop, and the machines f and g</figcaption>
 </figure>
 
-The machine begins every piece of metal at $$S$$, at the end of the stick, and so all the arcs would have a straight piece at the beginning. Ben wants to send it back. A lollipop is not a circle, he says. Ada thinks that the stick does not matter, because it can be made shorter and shorter until it disappears, and then a circle is left. So they do not need another machine, they only have to hide the stick. People use an **adapter** when a plug does not fit into a socket, and in the same way, they can put an adapter around the machine.
+The machine begins every piece of metal at $$N$$, at the end of the stick, and so all the arcs would have a straight piece at the beginning. Ben wants to send it back. A lollipop is not a circle, he says. Ada thinks that the stick does not matter, because it can be made shorter and shorter until it disappears, and then a circle is left. So they do not need another machine, they only have to hide the stick. People use an **adapter** when a plug does not fit into a socket, and in the same way, they can put an adapter around the machine.
 
-Cleo designs it at once. For the way in, she needs a machine $$f$$, which turns a position on the circle into a position on the lollipop. It sends $$\mathsf{base}$$ to $$N$$ and $$\mathsf{loop}(i)$$ to $$\ell(i)$$. For the way out, she needs a machine $$g$$, which turns a position on the lollipop into a position on the circle. It sends $$N$$ to $$\mathsf{base}$$ and $$\ell(i)$$ to $$\mathsf{loop}(i)$$, and it sends $$S$$ and the whole stick to $$\mathsf{base}$$ as well. If the pointer goes from $$\mathsf{base}$$ to a position $$x$$, the machine bends a piece of metal that leads from $$S$$ along the stick to $$N$$ and then to $$f(x)$$. When it is brought out through $$g$$, the stick disappears, and what is left should be the arc that was ordered (Figure 2).
+Cleo designs it at once. For the way in, she needs a machine $$f$$, which turns a position on the circle into a position on the lollipop. It sends $$\mathsf{base}$$ to $$S$$ and $$\mathsf{loop}(i)$$ to $$\ell(i)$$. For the way out, she needs a machine $$g$$, which turns a position on the lollipop into a position on the circle. It sends $$S$$ to $$\mathsf{base}$$ and $$\ell(i)$$ to $$\mathsf{loop}(i)$$, and it sends $$N$$ and the whole stick to $$\mathsf{base}$$ as well. If the pointer goes from $$\mathsf{base}$$ to a position $$x$$, the machine bends a piece of metal that leads from $$N$$ along the stick to $$S$$ and then to $$f(x)$$. When it is brought out through $$g$$, the stick disappears, and what is left should be the arc that was ordered (Figure 2).
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-5/2.png" alt="Figure 2: The machine with its adapter" loading="lazy">
@@ -48,7 +48,7 @@ The friends know him. Whenever the Skeptic is glad to help, he has already found
 
 This is the usual requirement when two kinds of things should count as the same. There is a way from each kind to the other, and every trip there and back ends where it started. In most of mathematics, nothing more is needed to call them equivalent.
 
-Ben has a doubt about the inner trip. The machine $$f$$ never sends anything to $$S$$. If the trip starts at $$S$$, it goes out and comes in again at $$N$$. Ada says that this would be a problem if the two shapes were only sets of points, because then the lollipop would have more of them. But here, two positions are equal if there is a path between them, and $$S$$ is equal to $$N$$ along the stick. So the points of the two shapes do not have to match. What has to match is which positions are connected, and how many different paths there are between them. The stick does not change this.
+Ben has a doubt about the inner trip. The machine $$f$$ never sends anything to $$N$$. If the trip starts at $$N$$, it goes out and comes in again at $$S$$. Ada says that this would be a problem if the two shapes were only sets of points, because then the lollipop would have more of them. But here, two positions are equal if there is a path between them, and $$N$$ is equal to $$S$$ along the stick. So the points of the two shapes do not have to match. What has to match is which positions are connected, and how many different paths there are between them. The stick does not change this.
 
 For both trips, the Skeptic has to give a proof to the Clerk, and he has to build the adapter as these proofs say. Now Ben is satisfied. He does not see anything in this specification that the Skeptic could do in a different way.
 
@@ -71,9 +71,9 @@ So they complain to the Clerk. The Clerk opens the file. The specification asks 
 
 ## Two ways to be back
 
-Cleo wants to see the proofs, and not only the stamps. For the inner trip, the Skeptic has done what she would have done herself. If the trip starts at $$N$$, it comes back to $$N$$, and nothing has to be moved. If it starts at $$S$$, it comes back to $$N$$ too, and from there, his path goes along the stick to $$S$$.
+Cleo wants to see the proofs, and not only the stamps. For the inner trip, the Skeptic has done what she would have done herself. If the trip starts at $$S$$, it comes back to $$S$$, and nothing has to be moved. If it starts at $$N$$, it comes back to $$S$$ too, and from there, his path goes along the stick to $$N$$.
 
-The proof for the outer trip is a machine that receives a position $$x$$ and sends out a proof of $$g(f(x))=x$$. She puts in $$\mathsf{base}$$. The machine $$f$$ sends $$\mathsf{base}$$ to $$N$$, and $$g$$ sends $$N$$ to $$\mathsf{base}$$, so what comes out should be a proof of
+The proof for the outer trip is a machine that receives a position $$x$$ and sends out a proof of $$g(f(x))=x$$. She puts in $$\mathsf{base}$$. The machine $$f$$ sends $$\mathsf{base}$$ to $$S$$, and $$g$$ sends $$S$$ to $$\mathsf{base}$$, so what comes out should be a proof of
 
 $$\mathsf{base}=\mathsf{base}.$$
 
@@ -105,7 +105,7 @@ She wants to compare them, but $$\eta(x)$$ lies on the circle and $$\varepsilon(
 
 This is the same question, says Ada. The specification asks it twice, and the Skeptic has given two different answers. One of them goes around the lollipop three times, and the other one stands still, because $$f(x)$$ is never on the stick.
 
-Cleo wants to know what this has to do with the spring, and she opens the adapter (Figure 6). Inside the machine, every piece of metal begins at $$S$$. From the outside, this is the position $$g(S)$$, which is $$\mathsf{base}$$. The pointer starts there, but when its way is sent through $$f$$, it begins at $$f(g(S))$$, and this is $$N$$. So on the way in, the adapter has to move the beginning from $$f(g(S))$$ to $$S$$, and it does this along the path of the inner trip, $$\varepsilon(S)$$, which lies on the lollipop. On the way out, it moves the end of the arc from $$g(f(x))$$ to $$x$$, along the path of the outer trip, $$\eta(x)$$, which lies on the circle.
+Cleo wants to know what this has to do with the spring, and she opens the adapter (Figure 6). Inside the machine, every piece of metal begins at $$N$$. From the outside, this is the position $$g(N)$$, which is $$\mathsf{base}$$. The pointer starts there, but when its way is sent through $$f$$, it begins at $$f(g(N))$$, and this is $$S$$. So on the way in, the adapter has to move the beginning from $$f(g(N))$$ to $$N$$, and it does this along the path of the inner trip, $$\varepsilon(N)$$, which lies on the lollipop. On the way out, it moves the end of the arc from $$g(f(x))$$ to $$x$$, along the path of the outer trip, $$\eta(x)$$, which lies on the circle.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-5/6.png" alt="Figure 6: What happens inside the Skeptic's adapter" loading="lazy">
@@ -157,18 +157,18 @@ It is almost midnight, and the museum is still waiting for its arcs. Ben turns t
 
 ## Appendix: why every arc comes out as it went in
 
-As before, $$\eta(x)$$ is the path of the outer trip, from $$g(f(x))$$ to $$x$$, and $$\varepsilon(y)$$ is the path of the inner trip, from $$f(g(y))$$ to $$y$$. If the pointer goes along a path $$p$$ from $$g(S)$$ to $$x$$, the adapter does the following:
+As before, $$\eta(x)$$ is the path of the outer trip, from $$g(f(x))$$ to $$x$$, and $$\varepsilon(y)$$ is the path of the inner trip, from $$f(g(y))$$ to $$y$$. If the pointer goes along a path $$p$$ from $$g(N)$$ to $$x$$, the adapter does the following:
 
-1. It sends $$p$$ through $$f$$. The result leads from $$f(g(S))$$ to $$f(x)$$.
-2. It goes backwards along $$\varepsilon(S)$$ first, so that the path begins at $$S$$. Now it leads from $$S$$ to $$f(x)$$, and this is what the machine bends.
-3. It sends this through $$g$$, and the result leads from $$g(S)$$ to $$g(f(x))$$.
+1. It sends $$p$$ through $$f$$. The result leads from $$f(g(N))$$ to $$f(x)$$.
+2. It goes backwards along $$\varepsilon(N)$$ first, so that the path begins at $$N$$. Now it leads from $$N$$ to $$f(x)$$, and this is what the machine bends.
+3. It sends this through $$g$$, and the result leads from $$g(N)$$ to $$g(f(x))$$.
 4. It adds $$\eta(x)$$ at the end, so that the path ends at $$x$$.
 
-We want to show that the result is equal to $$p$$. By path induction, we only have to check this if $$x$$ is $$g(S)$$ and $$p$$ is $$\mathsf{refl}$$. Then the adapter goes backwards along the path $$\varepsilon(S)$$ after it has been sent through $$g$$, and then forward along $$\eta(g(S))$$. This is equal to $$\mathsf{refl}$$ if these two paths are equal:
+We want to show that the result is equal to $$p$$. By path induction, we only have to check this if $$x$$ is $$g(N)$$ and $$p$$ is $$\mathsf{refl}$$. Then the adapter goes backwards along the path $$\varepsilon(N)$$ after it has been sent through $$g$$, and then forward along $$\eta(g(N))$$. This is equal to $$\mathsf{refl}$$ if these two paths are equal:
 
-$$g(\varepsilon(S))=\eta(g(S))$$
+$$g(\varepsilon(N))=\eta(g(N))$$
 
-This is the Skeptic's condition from the end of the story, for $$y=S$$, and it can be proved from the coherence condition.
+This is the Skeptic's condition from the end of the story, for $$y=N$$, and it can be proved from the coherence condition.
 
 On the circle, we can also see what happens without coherence. If the Skeptic goes around $$m$$ times on the outer trip and $$n$$ times on the inner trip, every arc comes out with $$m-n$$ additional turns.
 
