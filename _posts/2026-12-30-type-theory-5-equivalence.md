@@ -96,14 +96,14 @@ Ada has put the two proofs next to each other. On the outer trip, the Skeptic go
 
 $$\eta(x):g(f(x))=x\qquad\varepsilon(y):f(g(y))=y$$
 
-She wants to compare them, but $$\eta(x)$$ lies on the circle and $$\varepsilon(y)$$ on the lollipop. So she sends $$\eta(x)$$ through $$f$$. The result is a path on the lollipop, $$f(\eta(x))$$, and it leads from $$f(g(f(x)))$$ to $$f(x)$$. Then she begins the inner trip at the position $$f(x)$$, and the path $$\varepsilon(f(x))$$ also leads from $$f(g(f(x)))$$ to $$f(x)$$ (Figure 5).
+She wants to compare them, but $$\eta(x)$$ lies on the circle and $$\varepsilon(y)$$ on the lollipop. So she sends $$\eta(x)$$ through $$f$$. The result is a path on the lollipop, $$f(\eta(x))$$, and it leads from $$f(g(f(x)))$$ to $$f(x)$$. Then she begins the inner trip at the position $$f(x)$$, and the path $$\varepsilon(f(x))$$ also leads from $$f(g(f(x)))$$ to $$f(x)$$ (Figure 5, top).
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-5/5.png" alt="Figure 5: The outer trip and the inner trip both give a path between the same two positions" loading="lazy">
   <figcaption>Figure 5: The outer trip and the inner trip both give a path between the same two positions</figcaption>
 </figure>
 
-This is the same question, says Ada. The specification asks it twice, and the Skeptic has given two different answers. One of them goes around the lollipop three times, and the other one stands still, because $$f(x)$$ is never on the stick.
+This is the same question, says Ada. The specification asks it twice, and the Skeptic has given two different answers. One of them goes around the lollipop three times, and the other one stands still, because $$f(x)$$ is never on the stick (Figure 5, bottom).
 
 Cleo wants to know what this has to do with the spring, and she opens the adapter (Figure 6). Inside the machine, every piece of metal begins at $$N$$. From the outside, this is the position $$g(N)$$, which is $$\mathsf{base}$$. The pointer starts there, but when its way is sent through $$f$$, it begins at $$f(g(N))$$, and this is $$S$$. So on the way in, the adapter has to move the beginning from $$f(g(N))$$ to $$N$$, and it does this along the path of the inner trip, $$\varepsilon(N)$$, which lies on the lollipop. On the way out, it moves the end of the arc from $$g(f(x))$$ to $$x$$, along the path of the outer trip, $$\eta(x)$$, which lies on the circle.
 
