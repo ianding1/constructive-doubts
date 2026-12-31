@@ -1,14 +1,14 @@
 ---
 layout: post
-title: "Homotopy Type Theory, Part 5: Equivalence"
-subtitle: "If the way in and the way out are fixed, what is left to choose?"
+title: "Homotopy Type Theory, Part 5: Equivalence and Coherence"
+subtitle: "Is it enough that every trip there and back ends where it started?"
 description: "Two machines that undo each other are not enough to say what an equivalence is. A machine that makes springs instead of arcs shows what is missing."
 date: 2026-12-30 12:00:00 -0800
 tags: [mathematics]
 featured: true
 series: type-theory
 part: 5
-short_title: "Equivalence"
+short_title: "Equivalence and Coherence"
 ---
 *This is the sequel to [Part 1, on proofs of equality and the univalence axiom]({% post_url 2026-12-25-type-theory-1-equality-and-univalence %}), [Part 2, on cubical type theory]({% post_url 2026-12-25-type-theory-2-cubical-type-theory %}), [Part 3, on the circle]({% post_url 2026-12-25-type-theory-3-the-circle %}) and [Part 4, on mere propositions]({% post_url 2026-12-29-type-theory-4-mere-propositions %}).*
 
