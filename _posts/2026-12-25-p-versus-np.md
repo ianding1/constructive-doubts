@@ -2,7 +2,7 @@
 layout: post
 title: "P versus NP: Checking an Answer and Finding One"
 subtitle: "If an answer is easy to check, must it be easy to find?"
-description: "A dialogue about coloring a board, which explains the classes P and NP, reductions and NP-completeness, and why nobody has settled the question."
+description: "The classes P and NP, reductions and NP-completeness, explained by coloring a board, and why nobody has settled the question."
 date: 2026-12-25 13:00:00 -0800
 tags: [mathematics]
 featured: true

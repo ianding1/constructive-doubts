@@ -2,7 +2,7 @@
 layout: post
 title: "Homotopy Type Theory, Part 1: Proofs of Equality and the Univalence Axiom"
 subtitle: "Why can't a computer see that a+b is b+a?"
-description: "A dialogue on dependent types, equality types, path induction and the univalence axiom, starting from a machine that joins two rows of blocks."
+description: "Dependent types, equality types, path induction and the univalence axiom, starting from a machine that joins two rows of blocks."
 date: 2026-12-25 00:02:00 -0800
 tags: [mathematics]
 featured: true

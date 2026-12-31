@@ -2,7 +2,7 @@
 layout: post
 title: "Proofs and Models"
 subtitle: "How can you know that there is no proof?"
-description: "A dialogue that shows how a model can tell us that a statement has no proof, and explains Gödel’s completeness theorem, which says that there is always such a model if there is no proof."
+description: "How a model can tell us that a statement has no proof, and why there is always such a model if there is no proof, which is Gödel’s completeness theorem."
 date: 2026-12-26 10:00:00 -0800
 tags: [mathematics]
 featured: true

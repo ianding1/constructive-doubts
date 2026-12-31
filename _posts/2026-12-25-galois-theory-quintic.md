@@ -2,7 +2,7 @@
 layout: post
 title: "Galois Theory: Why Some Quintic Equations Have No Solution in Radicals"
 subtitle: "If the roots of an equation are hidden, can anyone tell which is which?"
-description: "A dialogue that explains Galois theory through a guessing game, and shows why some quintic equations cannot be solved in radicals while others can."
+description: "What the symmetries of the roots of an equation say about its solutions, and why some quintic equations cannot be solved in radicals while others can."
 date: 2026-12-25 00:01:00 -0800
 tags: [mathematics]
 featured: true

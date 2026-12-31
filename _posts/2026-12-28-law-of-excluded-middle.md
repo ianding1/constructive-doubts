@@ -2,7 +2,7 @@
 layout: post
 title: "The Law of Excluded Middle"
 subtitle: "What happens when a proof that uses it is run as a program?"
-description: "A dialogue about a law of logic that most mathematicians use without thinking about it. It shows why proofs with this law cannot be run as ordinary programs, and what a programming language needs so that they can."
+description: "Why proofs with the law of excluded middle cannot be run as ordinary programs, and what a programming language needs so that they can."
 date: 2026-12-28 09:00:00 -0800
 tags: [mathematics]
 featured: true

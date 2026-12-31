@@ -2,7 +2,7 @@
 layout: post
 title: "Polymorphism, Part 1: Parametricity"
 subtitle: "How much can we know about a machine from its interface alone?"
-description: "A dialogue about parametricity, which explains how much the type of a program says about its behavior, and shows why a sorting machine that never looks at the things it sorts can be tested with nothing but zeros and ones."
+description: "How much the type of a program says about its behavior, and why a sorting machine that never looks at the things it sorts can be tested with nothing but zeros and ones."
 date: 2026-12-31 12:00:00 -0800
 tags: [mathematics]
 featured: true

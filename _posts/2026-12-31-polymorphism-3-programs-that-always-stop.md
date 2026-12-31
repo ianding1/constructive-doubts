@@ -2,7 +2,7 @@
 layout: post
 title: "Polymorphism, Part 3: Programs That Always Stop"
 subtitle: "How can we know that a machine will stop before we start it?"
-description: "A dialogue that explains Girard’s proof that every program with a type in System F stops, and shows why some programs that always stop cannot have such a type."
+description: "Girard’s proof that every program with a type in System F stops, and why some programs that always stop cannot have such a type."
 date: 2026-12-31 13:30:00 -0800
 tags: [mathematics]
 featured: true
