@@ -7,7 +7,7 @@ date: 2026-12-29 09:00:00 -0800
 tags: [mathematics]
 featured: true
 ---
-Ada, Ben and the Skeptic have come to Cleo's office to pick her up for dinner, but she does not want to leave yet. She wants to know what programs do when they receive themselves, so she has written a program called the **mirror**. It receives another program and starts it with this same program as its input. Whatever comes out is the result of the mirror too. The mirror is a program as well, so this morning, she tried what happens if the mirror receives itself. She has been waiting ever since. Perhaps it will never stop, she says, but perhaps it will stop in the next minute. Before she goes, she has to switch off the computer, and then she would have waited the whole day for nothing.
+Ada, Ben and the Skeptic have come to Cleo's office to pick her up for dinner, but she does not want to leave yet. She wants to know what programs do when they receive themselves, so she has written a program called the **mirror**. It receives another program and starts it with this same program as its input. Whatever comes out is the result of the mirror too. The mirror is a program as well, so this morning, she tried out what happens when the mirror receives itself. She has been waiting ever since. Perhaps it will never stop, she says, but perhaps it will stop in the next minute. Before she goes, she has to switch off the computer, and then she would have waited the whole day for nothing.
 
 The Clerk is waiting too. He keeps a **register** of all the programs in the company, with one file for each of them. A file says what the program does with every input, but not how the program is written. The file of the mirror is lying in front of him. Many of its rows are still blank, but today, everybody is asking about only one of them. It is the row that says what the mirror does when it receives itself.
 
@@ -50,7 +50,7 @@ Ben draws some files (Figure 3). At the bottom is the file in which all the rows
   <figcaption>Figure 3: Files that are more and more complete. The green ones belong to the observation &quot;for 3, the result is 6&quot;</figcaption>
 </figure>
 
-The same observation can be made with many files, so Ben draws it as a set. If a file belongs to this set, every file above it belongs to it too, because it has all the results of the first one, so the same observation can be made with it. He also notices that nobody has to read a whole file to know that it belongs to the set. Here, the row for $$3$$ is enough. Other observations may need more rows of the list, but never infinitely many, because an observation only takes a finite time.
+The same observation can be made with many files, so Ben draws it as a set. If a file belongs to this set, every file above it belongs to it too, because it has all the results of the first one, and the same observation can be made with it. He also notices that nobody has to read a whole file to know that it belongs to the set. Here, the row for $$3$$ is enough. Other observations may need more rows of the list, but never infinitely many, because an observation only takes a finite time.
 
 Ada wants to know what happens if observations are combined with "or" and with "and". Ben has seen the answers before, but with points in a plane. There, an **open set** is a set like the inside of a circle, without the points on the circle itself. He writes down what happens to open sets, Ada writes down next to it what happens to observations, and the two columns agree (Figure 4).
 

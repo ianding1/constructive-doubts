@@ -81,7 +81,7 @@ Ben asks whether Ada's method also works with three colors. She tries it. The bl
 
 ## Checking
 
-The Skeptic turns back to the page with the claim and reads it out again: every problem whose answers are easy to check is also a problem whose answers are easy to find. So far, they have talked only about finding, he says. He would like to know what it means to check an answer, and who is supposed to do what.
+The Skeptic turns back to the page with the claim and reads it out again: every problem whose answers are easy to check is also a problem whose answers are easy to find. So far, they have talked only about finding, he says. What does it mean to check an answer, and who is supposed to do what?
 
 The Clerk answers first. He does not solve problems, he says, and he does not look for colorings. If somebody gives him one, he checks it, and then he either accepts it or does not. For this, he needs only polynomial time.
 
@@ -117,7 +117,7 @@ So she does not need a new machine. If somebody ever finds a fast machine for bo
 
 Ada asks what the converter has to guarantee. It must be fast, says Cleo, and the answer must stay the same, so that a yes remains a yes and a no remains a no. This is called a **reduction** from the timetable problem to the coloring problem. If problem $$A$$ can be reduced to problem $$B$$ in this way, then a fast method for $$B$$ gives a fast method for $$A$$. In this sense, $$B$$ is at least as hard as $$A$$.
 
-The Skeptic says that this is very nice, but the friends have been lucky. Timetables happen to look like boards. The claim is about **every** problem in NP, and there are infinitely many of them. Some are about numbers, some about routes, and some have not been thought of yet. He asks whether the friends intend to go through all of them.
+The Skeptic says that this is very nice, but the friends have been lucky. Timetables happen to look like boards. The claim is about **every** problem in NP, and there are infinitely many of them. Some are about numbers, some about routes, and some have not been thought of yet. Do the friends intend to go through all of them?
 
 Cleo would be willing to start. Ada looks for something that all these problems have in common, and she finds only one thing: in every case, the Clerk can check the answer.
 
@@ -214,7 +214,7 @@ By Ben's construction, the question can be changed into a board (Figure 11). Som
 
 The Skeptic asks why it should be one thousand pages. The shortest proof may be longer, and nobody can know this in advance. Ada agrees that nobody can tell her the right number. But if the machine says no, she can ask again with two thousand pages, then with four thousand, and so on. If there is a proof, she will get to it at some point, and as long as the proof is not extremely long, this will not take much time.
 
-The Skeptic asks what happens if there is no proof, however many pages she allows. Then the statement may be false, says Ada, so she should also ask the machine about the opposite statement. If one of the two has a proof, she will find it as long as she keeps trying.
+And if there is no proof, asks the Skeptic, however many pages she allows? Then the statement may be false, says Ada, so she should also ask the machine about the opposite statement. If one of the two has a proof, she will find it as long as she keeps trying.
 
 It becomes quiet at the table. If the claim is true, a machine could quickly find the proofs on which people now spend years, and it would not even need to understand what the statements are about.
 
@@ -272,7 +272,7 @@ So each component has only a fixed number of blocks, as Ben said.
 - **From yes or no to a coloring.** In the article, Ada paints some blocks and asks whether the rest can still be colored. The machine, however, accepts only boards on which nothing has been painted, so she has to express the colors by lines. She adds a palette, that is, three new blocks that are all connected to each other, and calls them red, blue and yellow. To say that a block is red, she connects it to the blue one and the yellow one. The result is an ordinary board, and it can be colored exactly when the original board has a coloring in which this block is red, up to an exchange of the colors. For $$n$$ blocks, at most $$3n$$ questions are needed. Something similar works for every problem in NP: if P and NP are equal, then certificates can also be found quickly, and not only shown to exist.
 - **Checking a "no".** The problems whose "no" is easy to check form a class called coNP. It is not known either whether NP and coNP are the same. If they are different, then P and NP are different too.
 - **The steps of the Clerk.** With three colors, the Clerk asks two questions about every block, whether it is blue and whether it is red. If both answers are "no", the block is yellow, and he must also make sure that they are not both "yes". The drawing in the article is made for questions of one fixed size, because the number of steps depends on the size. For each question, the converter first works out how large the drawing has to be, and then draws it. This also takes polynomial time.
-- **History.** Stephen Cook proved in 1971 that there are NP-complete problems, and so did Leonid Levin independently, who published it in 1973. They used other problems than the board. Richard Karp showed in 1972 that 21 well-known problems are NP-complete. For boards with three colors, the result is due to Larry Stockmeyer.
+- **History.** In 1971, Stephen Cook proved that there are NP-complete problems. Leonid Levin found this independently and published it in 1973. They used other problems than the board. Richard Karp showed in 1972 that 21 well-known problems are NP-complete. For boards with three colors, the result is due to Larry Stockmeyer.
 - **Problems that are harder.** One example is the game of chess on boards of any size, with correspondingly many pieces. Aviezri Fraenkel and David Lichtenstein proved in 1981 that no polynomial method can find out for every position whether White can force a win. This does not decide the question of P and NP, because the problem is probably not in NP.
 - **Finding proofs.** In 1956, Kurt Gödel wrote a letter to John von Neumann in which he asked how quickly a machine could decide whether a statement has a proof of a given length. He remarked that a fast method would have consequences of the greatest importance. This was fifteen years before the question of P and NP was stated in its present form.
 - **Why some methods fail.** Theodore Baker, John Gill and Robert Solovay showed in 1975 that an important group of arguments, among them the ones used for chess, cannot decide the question. Other barriers of this kind have been found since.

@@ -17,7 +17,7 @@ The first theorem in the book says that there are two lines that never meet, whi
 
 Cleo thinks that nobody should do this by hand. Her computer can go through all the possible proofs, first the short ones and then the longer ones. And in case Ben is wrong, it can search for a proof of the opposite at the same time. Sooner or later, one of the two has to come, she says, and all they have to do is wait.
 
-The Skeptic is still standing at the door with his coat on. He asks how they know that there is a proof at all.
+The Skeptic is still standing at the door with his coat on. How do they know, he asks, that there is a proof at all?
 
 <!--more-->
 
@@ -43,7 +43,7 @@ Nobody wants to watch a printer all evening, so they put the cards on the table.
   <figcaption>Figure 2: The seven cards</figcaption>
 </figure>
 
-Ben loses one round after another, because he is still thinking about his theorem. When it is his turn to name two pictures, he asks what happens if there is no card with both of them. There always is one, says Ada, whatever he names. Then Ben asks what happens if there are two such cards. There is never more than one, says Cleo, because otherwise they would always quarrel about who has won.
+Ben loses one round after another, because he is still thinking about his theorem. When it is his turn to name two pictures, he asks what happens if there is no card with both of them. There always is one, says Ada, whatever he names. And if there are two such cards, asks Ben. There is never more than one, says Cleo, because otherwise they would always quarrel about who has won.
 
 Ben forgets to name the pictures. For any two pictures, there is exactly one card on which both of them are. He has been reading this sentence every day for three weeks, he says, only in other words. He takes the book and reads the other axioms aloud, saying "picture" for "point" and "card" for "line". On every card there are at least two pictures. The pictures are not all on the same card. All three axioms are true for the game (Figure 3).
 
@@ -63,7 +63,7 @@ So the sentence that he wants to prove is false for the cards. For the plane, it
 
 ## What does this mean?
 
-Ben says that it means nothing, because the axioms are about points and lines, and not about a children's game. The Skeptic asks him where the axioms say what a point is. Ben looks for it on the page, but there is nothing. So the axioms are true for the plane, says the Skeptic, and they are just as true for the cards. He would like to know which of the two the computer is going to believe.
+Ben says that it means nothing, because the axioms are about points and lines, and not about a children's game. The Skeptic asks him where the axioms say what a point is. Ben looks for it on the page, but there is nothing. So the axioms are true for the plane, says the Skeptic, and they are just as true for the cards. Which of the two is the computer going to believe?
 
 It has to be right for both of them, says Ada. The three axioms are true for the cards, and the rules of logic only ever make true sentences out of true sentences. So everything that the computer prints, tonight or in a thousand years, is true for the cards too. If it printed a proof of Ben's sentence, there would have to be two cards without a common picture. But Ben has just compared all of them, and there are no such cards. So this proof will never come.
 
@@ -82,13 +82,13 @@ Ben would still like to know whether his sentence is true. Ada tells him that th
 
 ## What if there are no cards on the table?
 
-This time, they have been lucky, says the Skeptic. If they had left the cards at home, the computer would still be running, and they would still be waiting. Next time, there may be a sentence without a proof, and nobody will have a game in his pocket for which it is false. Perhaps there is no such model in the whole world, and then they will never find out that there is no proof.
+This time, they have been lucky, says the Skeptic. What would they have done if they had left the cards at home? The computer would still be running, and they would still be waiting. Next time, there may be a sentence without a proof, and nobody will have a game in his pocket for which it is false. Perhaps there is no such model in the whole world, and then they will never find out that there is no proof.
 
 Cleo thinks that they can make one themselves. If there is no proof of a sentence, she says, then they can write its opposite under the axioms without causing a contradiction, because a contradiction would be a proof of the sentence. So they only have to know how to make a model for any axioms without a contradiction. She tries it with Ben's sentence. Under the three axioms, she writes the opposite, that any two lines have a point in common, and then she begins with names. Since the points do not all lie on the same line, she writes down $$P$$ and $$Q$$ for two points on a line, and $$R$$ for a point that is not on it. For any two points, there has to be a line, so she calls the lines $$PQ$$, $$PR$$ and $$QR$$.
 
 Then she goes through all the questions that can be asked about these things, one after another. If the sentences on the paper give an answer, she writes it down. Is there a fourth point? The sentences on the paper leave this open, so she is free to choose, and she writes down that there is none. In the end, there are no open questions left.
 
-Ben asks what these points are. They are the names, says Cleo. She cuts three cards out of a printed page, and on each of them, she writes two of the letters (Figure 6). The Skeptic turns the cards over to see whether there is something on the back.
+And what are these points, asks Ben. They are the names, says Cleo. She cuts three cards out of a printed page, and on each of them, she writes two of the letters (Figure 6). The Skeptic turns the cards over to see whether there is something on the back.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/proofs-and-models/6.png" alt="Figure 6: A model that is made of nothing but names" loading="lazy">
@@ -144,7 +144,7 @@ The Skeptic asks him how he knows that there is no page missing from this one. B
 - **The names of things.** David Hilbert is said to have remarked that instead of points, lines and planes, we could also speak of tables, chairs and beer mugs. What matters is only that the axioms are true for them.
 - **The cards.** The set of seven cards is known as the Fano plane, after Gino Fano, who described it in 1892. The game Dobble, which is also sold as Spot It!, is made in the same way, but it has eight pictures on every card, and any two cards have exactly one picture in common. Our seven cards can be played in this way too, by looking for the picture that two cards have in common.
 - **The search for both proofs.** Cleo's first idea is not always wrong. There are formal systems in which every sentence has a proof, or its opposite has one, and then the computer always stops. Alfred Tarski showed this for a system of axioms for the ordinary plane, with the same restriction as in the completeness theorem.
-- **The completeness theorem.** Gödel's own proof was different from the one in the article. In general, two names can stand for the same thing, and whether they do is one of the questions. And whenever it is written down that there is something with a certain property, a new name is needed for it. Such a name can never cause a contradiction, because it has not been used before, so nothing else is written about it. If it led to a contradiction, then it would follow that there is no such thing, and this would contradict what is already on the paper. The logic for which the theorem holds is called first-order logic. The theorem does not contradict Gödel's incompleteness theorems, which are the subject of [another article]({% post_url 2026-12-25-godels-incompleteness-theorems %}). They say that for some axioms, there are always sentences that can be neither proved nor refuted, so these sentences are true for some models and false for others.
+- **The completeness theorem.** Gödel's own proof was different from the one in the article. In general, two names can stand for the same thing, and whether they do is one of the questions. And whenever it is written down that there is something with a certain property, a new name is needed for it. Such a name can never cause a contradiction, because it has not been used before and nothing else is written about it. If it led to a contradiction, then it would follow that there is no such thing, and this would contradict what is already on the paper. The logic for which the theorem holds is called first-order logic. The theorem does not contradict Gödel's incompleteness theorems, which are the subject of [another article]({% post_url 2026-12-25-godels-incompleteness-theorems %}). They say that for some axioms, there are always sentences that can be neither proved nor refuted, so these sentences are true for some models and false for others.
 - **The search for models.** To check a model with finitely many points, the computer can simply try out everything, which is why the search for small models works. Some axioms have only infinite models. For example, suppose that there is a first point, which does not follow any other one, and that every point is followed by another one. If no two points are followed by the same point, the points never come to an end.
 
 ## References

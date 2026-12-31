@@ -48,7 +48,7 @@ The friends know him. Whenever the Skeptic is glad to help, he has already found
 
 This is the usual requirement when two kinds of things should count as the same. There is a way from each kind to the other, and every trip there and back ends where it started. In most of mathematics, nothing more is needed to call them equivalent.
 
-Ben has a doubt about the inner trip. The machine $$f$$ never sends anything to $$N$$. If the trip starts at $$N$$, it goes out and comes in again at $$S$$. Ada says that this would be a problem if the two shapes were only sets of points, because then the lollipop would have more of them. But here, two positions are equal if there is a path between them, and $$N$$ is equal to $$S$$ along the stick. So the points of the two shapes do not have to match. What has to match is which positions are connected, and how many different paths there are between them, and the stick does not change this.
+Ben has a doubt about the inner trip. The machine $$f$$ never sends anything to $$N$$. If the trip starts at $$N$$, it goes out and comes in again at $$S$$. Ada says that this would be a problem if the two shapes were only sets of points, because then the lollipop would have more of them. But here, two positions are equal if there is a path between them, and $$N$$ is equal to $$S$$ along the stick. So the points of the two shapes do not have to match. What has to match is which positions are connected, and how many different paths there are between them. The stick does not change this.
 
 For both trips, the Skeptic has to give a proof to the Clerk, and the two proofs must have these types:
 

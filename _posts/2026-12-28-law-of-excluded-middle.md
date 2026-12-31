@@ -20,7 +20,7 @@ Ben thinks about it for a while, and then he says that a single call is enough, 
 
 > There is a room with this property: if this room is occupied, then the whole hotel is full.
 
-If they call this room and it is free, they have a room, and if a guest answers, they know that no other room is free either. Everybody looks at him, because nobody can imagine what kind of room this could be, or how one guest could know anything about all the others. But Ben has a proof, and it is quite short (Figure 2). Either there is a free room in the hotel, or there is none. If there is a free room, then we choose this one. It is not occupied, so it can never happen that it is occupied although the hotel is not full. If there is no free room, then the hotel is full anyway, and we can choose any room we like, for example room $$0$$.
+If they call this room and it is free, they have a room, and if a guest answers, they know that no other room is free either. Everybody looks at him, because nobody can imagine what kind of room this could be. How can one guest know anything about all the others? But Ben has a proof, and it is quite short (Figure 2). Either there is a free room in the hotel, or there is none. If there is a free room, then we choose this one. It is not occupied, so it can never happen that it is occupied although the hotel is not full. If there is no free room, then the hotel is full anyway, and we can choose any room we like, for example room $$0$$.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/lem/2.png" alt="Figure 2: Ben's proof. In both cases there is a room with the property" loading="lazy">
@@ -129,7 +129,7 @@ Cleo reads the form and thanks him. She takes the copy of the pile out of her po
   <figcaption>Figure 8: The Clerk's record of the night</figcaption>
 </figure>
 
-On the way to the hotel, the Skeptic wants to know whether anybody is going to admit that the porter was wrong. Cleo admits it at once. But she invites him to try it again, because now there is a new answer. To refute that room $$17$$ is the right one, he would have to show that it is occupied, and the recorded voice has already told them twice that it is free. So the porter can be refuted only once, and after that, she has given the right answer and will never have to change it again.
+On the way to the hotel, the Skeptic wants to know whether anybody is going to admit that the porter was wrong. Cleo admits it at once. But she invites him to try it again, because now there is a new answer. To refute the claim that room $$17$$ is the right one, he would have to show that it is occupied, and the recorded voice has already told them twice that it is free. So the porter can be refuted only once, and after that, she has given the right answer and will never have to change it again.
 
 "And what if I had not found any free room?" asks the Skeptic. "Then we would still be in the waiting room," says Ben, "and room $$0$$ would still be our answer." Perhaps there would be a free room somewhere, but as long as nobody knew about it, nobody could tell them that their answer was wrong, and nobody could sleep in this room either. The Skeptic remarks that this is not the same as being right.
 
@@ -139,7 +139,7 @@ Ben is not quite happy about this. For him, the law of excluded middle says some
 
 ## Why does the porter need a copy?
 
-There is a slow elevator in the hotel, and Cleo uses the time to think about her program. As a programmer, she does not like to copy things, because in a long proof, the pile can get very high, so she wants to know whether the porter really needs his copy. She looks up in the record what happened to the slips. When the answer was "none", the Clerk filled in the three blanks and threw the slips away. When the answer was $$17$$, he needed the same three slips again, with empty blanks, and he got them from her copy (Figure 9).
+There is a slow elevator in the hotel, and Cleo uses the time to think about her program. As a programmer, she does not like to copy things, because in a long proof, the pile can get very high, and she wants to know whether the porter really needs his copy. She looks up in the record what happened to the slips. When the answer was "none", the Clerk filled in the three blanks and threw the slips away. When the answer was $$17$$, he needed the same three slips again, with empty blanks, and he got them from her copy (Figure 9).
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/lem/9.png" alt="Figure 9: The same slips are filled in twice, once for each answer" loading="lazy">

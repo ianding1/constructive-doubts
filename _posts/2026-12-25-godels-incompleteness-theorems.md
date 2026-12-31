@@ -138,7 +138,7 @@ When she explains this to the Skeptic, he has nothing to add, except that it can
   <figcaption>Figure 9: Gödel's first theorem, with its three conditions</figcaption>
 </figure>
 
-This is **Gödel's first incompleteness theorem**, which Kurt Gödel published in 1931, when there were no computers as we know them. Cleo thinks that a book from that time may have been too weak, and that Lean will do better. She has bought a second computer, on which the office uses the rules of Lean, and the proof of the Riemann hypothesis has already got its stamp there. The Skeptic asks her whether the rules of Lean are consistent. Everybody believes that they are, says Cleo. He asks her whether its axioms can be recognized mechanically. Of course, says Cleo, because this is what the program was made for. Then he asks whether it knows addition and multiplication. Cleo does not answer any more. She puts a second tray next to the second computer.
+This is **Gödel's first incompleteness theorem**, which Kurt Gödel published in 1931, when there were no computers as we know them. Cleo thinks that a book from that time may have been too weak, and that Lean will do better. She has bought a second computer, on which the office uses the rules of Lean, and the proof of the Riemann hypothesis has already got its stamp there. The Skeptic asks her whether the rules of Lean are consistent. Everybody believes that they are, says Cleo. He asks her whether its axioms can be recognized mechanically. Of course, says Cleo, because this is what the program was made for. And does it know addition and multiplication? Cleo does not answer any more. She puts a second tray next to the second computer.
 
 ## Does anybody else hand in such applications?
 

@@ -216,7 +216,7 @@ The Skeptic reads it and says that this is not a route. The Clerk agrees with hi
 
 On the way out, Ada says that they have to be more careful from now on. Whenever they write down that there is something, they have to decide whether they want to have the thing itself, or only want to know that there is one.
 
-The Skeptic has one more question, as always. The truncation forgets everything except whether there is an element, he says. He asks whether it is possible to forget a little less. For example, they could keep the different elements of a type, and only forget that two of them can be equal in different ways.
+The Skeptic has one more question, as always. The truncation forgets everything except whether there is an element, he says. Is it possible to forget a little less? For example, they could keep the different elements of a type, and only forget that two of them can be equal in different ways.
 
 Ada is sure that this is possible, and Cleo wants to go back in and write down the definition. But the Clerk has already locked the door.
 
