@@ -64,7 +64,7 @@ h1, h2, h3, h4 { font-weight: 600; line-height: 1.25; text-wrap: balance; }
 .subtitle { color: var(--soft); font-style: italic; }
 .series-group { margin-bottom: 3.75rem; }
 .series-group > h2 { margin-bottom: 1.25rem; }
-.part { display: grid; grid-template-columns: 5rem 1fr; margin-bottom: 1.9rem; }
+.part { display: grid; grid-template-columns: max-content 1fr; margin-bottom: 1.9rem; column-gap: 1.5rem; }
 .part > * { grid-column: 2; }
 .part .blocks { grid-column: 1; grid-row: 1; margin-top: .5rem; }
 .earlier h2, .topic h2 { margin: 0 0 .75rem; font-size: 1.3rem; }
