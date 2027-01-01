@@ -52,11 +52,11 @@ $$x^2+5y^2=(x+y\sqrt{-5})(x-y\sqrt{-5}).$$
 
 If $$x$$ and $$y$$ have nothing in common, then neither do the two factors on the left side. Their product is $$z^2$$, so by Cleo's rule, each of them is a square. In other words, there are whole numbers $$a$$ and $$b$$ with
 
-$$x+y\sqrt{-5}=(a+b\sqrt{-5})^2=(a^2-5b^2)+2ab\sqrt{-5}.$$
+$$\begin{aligned}x+y\sqrt{-5}&=(a+b\sqrt{-5})^2\\&=(a^2-5b^2)+2ab\sqrt{-5}.\end{aligned}$$
 
 This gives her a formula:
 
-$$x=a^2-5b^2,\qquad y=2ab,\qquad z=a^2+5b^2.$$
+$$\begin{aligned}x&=a^2-5b^2,\\y&=2ab,\\z&=a^2+5b^2.\end{aligned}$$
 
 If $$x$$ or $$y$$ comes out negative, they can drop the sign, because a slab has no negative size.
 
@@ -156,9 +156,9 @@ They decide that this set is $$q$$, and from now on, they write it as $$Q$$. Thi
 
 The Skeptic reminds them of his question. They have made $$Q$$ from the numbers $$3$$ and $$2+\sqrt{-5}$$:
 
-$$Q=\{\,3u+(2+\sqrt{-5})\,v\;\mid\;u\text{ and }v\text{ are numbers on the grid}\,\}.$$
+$$Q=\{\,3u+(2+\sqrt{-5})\,v\,\},$$
 
-But these two numbers come from $$9$$ again. What if he gives them others?
+where $$u$$ and $$v$$ can be any numbers on the grid. But $$3$$ and $$2+\sqrt{-5}$$ come from $$9$$ again. What if he gives them others?
 
 She has not used the $$9$$, says Cleo. She has only taken two ideals, $$(3)$$ and $$(2+\sqrt{-5})$$, and added every number of the first one to every number of the second one. This works with any two ideals $$I$$ and $$J$$, and the result is an ideal again, which is written $$I+J$$. It stands for the factor that the two have in common. With whole numbers, for example, $$(4)+(6)$$ is $$(2)$$, and $$2$$ is the greatest common factor of $$4$$ and $$6$$. In the same way, $$Q$$ is $$(3)+(2+\sqrt{-5})$$, the common factor of $$3$$ and $$2+\sqrt{-5}$$, even though it is not a number. And if two ideals have no factor in common, they will see this too, because then the sums are all the numbers of the grid.
 
@@ -170,11 +170,11 @@ It has to agree with what they already know, says Ada. $$2$$ times $$3$$ is $$6$
 
 So Cleo has to show that $$Q\cdot Q$$ is $$(2+\sqrt{-5})$$. Since $$Q$$ is $$(3)+(2+\sqrt{-5})$$, she can expand the product like ordinary brackets:
 
-$$Q\cdot Q=(3\cdot3)+\big(3\cdot(2+\sqrt{-5})\big)+\big((2+\sqrt{-5})^2\big).$$
+$$\begin{aligned}Q\cdot Q=(3\cdot3)&+\big(3\cdot(2+\sqrt{-5})\big)\\&+\big((2+\sqrt{-5})^2\big).\end{aligned}$$
 
 All three parts have the factor $$2+\sqrt{-5}$$, even the first one, because $$9$$ is also the product of $$2+\sqrt{-5}$$ and $$2-\sqrt{-5}$$. So she takes it out:
 
-$$Q\cdot Q=(2+\sqrt{-5})\cdot\big[(2-\sqrt{-5})+(3)+(2+\sqrt{-5})\big].$$
+$$\begin{aligned}&Q\cdot Q=(2+\sqrt{-5})\\&\quad\cdot\big[(2-\sqrt{-5})+(3)+(2+\sqrt{-5})\big].\end{aligned}$$
 
 The three ideals that are left in the brackets have no common factor. If she takes $$2-\sqrt{-5}$$ from the first one, $$2+\sqrt{-5}$$ from the last one and $$-3$$ from the one in the middle, their sum is $$1$$. So the brackets contain $$1$$, and with it all the numbers of the grid. This is the ideal $$(1)$$, and to multiply by it changes nothing. What remains is
 
@@ -224,7 +224,7 @@ Ada says that this is no accident. It can be proved that all slanted ideals on t
 
 So if $$I$$ is slanted, then $$I\cdot P$$ comes from a number $$a+b\sqrt{-5}$$, and Cleo can square it:
 
-$$(I\cdot P)\cdot(I\cdot P)=(I\cdot I)\cdot(P\cdot P)=(x+y\sqrt{-5})\cdot(2).$$
+$$\begin{aligned}(I\cdot P)\cdot(I\cdot P)&=(I\cdot I)\cdot(P\cdot P)\\&=(x+y\sqrt{-5})\cdot(2).\end{aligned}$$
 
 She wanted $$x+y\sqrt{-5}$$, but since she has multiplied by $$P$$ twice, she gets twice as much:
 
@@ -236,7 +236,7 @@ He checks it with his own yard. There, $$I$$ is $$Q$$, and $$Q\cdot P$$ comes fr
 
 So the missing solutions have a formula too. It is the first one, divided by 2:
 
-$$x=\frac{a^2-5b^2}{2},\qquad y=ab,\qquad z=\frac{a^2+5b^2}{2}.$$
+$$\begin{aligned}x&=\frac{a^2-5b^2}{2},\\y&=ab,\\z&=\frac{a^2+5b^2}{2}.\end{aligned}$$
 
 Here, $$a$$ and $$b$$ must both be odd. If only one of them is odd, $$x$$ and $$z$$ are not whole numbers, and if both are even, the solution has the common factor 2. With $$a=1$$ and $$b=1$$, they get Ben's own yard, and with $$a=3$$ and $$b=1$$, the yard of 7 by 7.
 
@@ -258,13 +258,13 @@ They sit outside until it gets dark. Somebody has left the light on in the kitch
 
 **The product $$P\cdot P$$.** $$P$$ is $$(2)+(1+\sqrt{-5})$$. We expand the product and take out the factor $$2$$:
 
-$$\begin{aligned}P\cdot P&=(4)+(2+2\sqrt{-5})+(-4+2\sqrt{-5})\\&=(2)\cdot\big[(2)+(1+\sqrt{-5})+(-2+\sqrt{-5})\big].\end{aligned}$$
+$$\begin{aligned}P\cdot P&=(4)+(2+2\sqrt{-5})\\&\quad+(-4+2\sqrt{-5})\\&=(2)\cdot\big[(2)+(1+\sqrt{-5})\\&\quad+(-2+\sqrt{-5})\big].\end{aligned}$$
 
 If we take $$1+\sqrt{-5}$$ and subtract $$-2+\sqrt{-5}$$ and $$2$$, we get $$1$$, so the brackets contain all the numbers of the grid, and $$P\cdot P$$ is $$(2)$$.
 
 **The product $$Q\cdot P$$.** The number $$1-\sqrt{-5}$$ is in $$Q$$ and in $$P$$, and we can also write $$Q$$ as $$(3)+(1-\sqrt{-5})$$ and $$P$$ as $$(2)+(1-\sqrt{-5})$$. Since $$6$$ is the product of $$1-\sqrt{-5}$$ and $$1+\sqrt{-5}$$, all parts of $$Q\cdot P$$ have the factor $$1-\sqrt{-5}$$:
 
-$$Q\cdot P=(1-\sqrt{-5})\cdot\big[(1+\sqrt{-5})+(3)+(2)+(1-\sqrt{-5})\big].$$
+$$\begin{aligned}Q\cdot P&=(1-\sqrt{-5})\\&\quad\cdot\big[(1+\sqrt{-5})+(3)\\&\quad+(2)+(1-\sqrt{-5})\big].\end{aligned}$$
 
 The brackets contain $$3-2=1$$, so $$Q\cdot P$$ is $$(1-\sqrt{-5})$$.
 
