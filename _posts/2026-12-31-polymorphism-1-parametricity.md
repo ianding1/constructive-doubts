@@ -88,7 +88,7 @@ $$h(\mathsf{judge}_A(p,q))=\mathsf{judge}_B(h(p),h(q))$$
 
 for all $$p$$ and $$q$$ of type $$A$$, then
 
-$$\begin{aligned}&h(\mathsf{sort}(\mathsf{judge}_A,r))\\&\quad=\mathsf{sort}(\mathsf{judge}_B,h(r))\end{aligned}$$
+$$h(\mathsf{sort}(\mathsf{judge}_A,r))=\mathsf{sort}(\mathsf{judge}_B,h(r))$$
 
 for every row $$r$$ of type $$A^{10}$$.
 

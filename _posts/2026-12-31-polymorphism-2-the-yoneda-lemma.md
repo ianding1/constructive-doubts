@@ -122,7 +122,7 @@ The Clerk asks what this means for his competition. "You wanted a box that answe
 
 The Clerk considers a different label. If the box only accepts questions that are answered with "yes" or "no", nobody can ask for a name any more:
 
-$$\begin{aligned}&(\mathsf{Baker}\to\mathsf{YesNo})\\&\quad\to(\mathsf{Cake}\to\mathsf{YesNo}).\end{aligned}$$
+$$(\mathsf{Baker}\to\mathsf{YesNo})\to(\mathsf{Cake}\to\mathsf{YesNo}).$$
 
 There is no $$\forall$$ in this type, and Ada's question does not fit. But Ben has another one. He would ask whether the baker's name comes before "M" in the alphabet, and with the next question, he would divide the rest in half again. There are 900 people in the town, so ten questions are enough for all five cakes. This is not much better than one.
 

@@ -111,7 +111,7 @@ If the slider position is given first, what remains is the input, so what we are
 
 The Clerk pushes the slider to both ends, checks each time, and does not send it back. This result is called **function extensionality**: if two machines $$f$$ and $$g$$ give equal results for every input, then the two machines are equal. As a type, it is
 
-$$\begin{aligned}&\big((x:A)\to(f(x)=g(x))\big)\\&\quad\to(f=g).\end{aligned}$$
+$$\big((x:A)\to(f(x)=g(x))\big)\to(f=g).$$
 
 Under last time's rules it could only be added as an axiom, and the transporter would have stopped when it met it, just as it stopped at $$\mathsf{ua}(e)$$. Now it is a **theorem** with a proof, and the proof is just a change of order.
 

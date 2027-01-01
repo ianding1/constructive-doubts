@@ -175,7 +175,7 @@ The first two rules are the lambda calculus. An input is put on the pile, and a 
 
 Let $$P$$ be any statement. In intuitionistic logic, a proof of $$P+(P\to\bot)$$ is either $$\mathsf{yes}\,a$$, where $$a$$ is a proof of $$P$$, or $$\mathsf{no}\,f$$, where $$f$$ is a function that takes a proof of $$P$$ and leads to a contradiction. This $$f$$ is the complaint form. The porter is the program
 
-$$\begin{aligned}\mathsf{porter}&=\mathsf{copy}\,\big(\lambda k.\\&\quad\mathsf{no}\,(\lambda a.\ k\,(\mathsf{yes}\,a))\big)\end{aligned}$$
+$$\mathsf{porter} \;=\; \mathsf{copy}\,\big(\lambda k.\ \mathsf{no}\,(\lambda a.\ k\,(\mathsf{yes}\,a))\big)$$
 
 When it is asked, it runs as follows.
 
