@@ -31,11 +31,11 @@ $$\mathbb{N}\to\mathbb{N}.$$
 
 The things that go in and come out have types too. Here, $$\mathbb{N}$$ is the type of numbers, and in the same way, there is a type $$\mathsf{Pumpkin}$$ and a type $$\mathsf{Rose}$$. Two pumpkins together have the type $$\mathsf{Pumpkin}\times\mathsf{Pumpkin}$$, and a row of ten has the type $$\mathsf{Pumpkin}^{10}$$. The judge for the pumpkins takes two of them and gives two back, so its type is
 
-$$\mathsf{judge}_{\mathsf{Pumpkin}}:\;\mathsf{Pumpkin}\times\mathsf{Pumpkin}\to\mathsf{Pumpkin}\times\mathsf{Pumpkin}.$$
+$$\begin{aligned}&\mathsf{judge}_{\mathsf{Pumpkin}}:\\&\quad\mathsf{Pumpkin}\times\mathsf{Pumpkin}\\&\quad\to\mathsf{Pumpkin}\times\mathsf{Pumpkin}.\end{aligned}$$
 
 Cleo's machine is not made for any particular type, so the Clerk has used the letter $$A$$, which can stand for any of them. The machine takes a judge for $$A$$ and a row of ten things of type $$A$$, and it gives back a row of ten things of type $$A$$. The sign $$\forall$$ means "for every", and the whole type is
 
-$$\mathsf{sort}:\;\forall A.\;(A\times A\to A\times A)\to A^{10}\to A^{10}.$$
+$$\begin{aligned}\mathsf{sort}:\;&\forall A.\;(A\times A\to A\times A)\\&\to A^{10}\to A^{10}.\end{aligned}$$
 
 Figure 2 shows how to read it. A machine with such a type is called **polymorphic**, which means that it has many forms.
 
@@ -88,7 +88,7 @@ $$h(\mathsf{judge}_A(p,q))=\mathsf{judge}_B(h(p),h(q))$$
 
 for all $$p$$ and $$q$$ of type $$A$$, then
 
-$$h(\mathsf{sort}(\mathsf{judge}_A,r))=\mathsf{sort}(\mathsf{judge}_B,h(r))$$
+$$\begin{aligned}&h(\mathsf{sort}(\mathsf{judge}_A,r))\\&\quad=\mathsf{sort}(\mathsf{judge}_B,h(r))\end{aligned}$$
 
 for every row $$r$$ of type $$A^{10}$$.
 
@@ -127,7 +127,7 @@ The Skeptic asks which test they would like to use for this. If they try all the
 
 Meanwhile, the Clerk has noticed that the second machine has no label yet, and he begins to write one. Going through the parts, he comes to the one that weighs a box and compares the result with 7. He asks what the weight of an $$A$$ is. Nobody has handed it to the machine, so he may not write a $$\forall$$. He can only write
 
-$$\begin{aligned}\mathsf{spare}:\;&(\mathsf{Pumpkin}\times\mathsf{Pumpkin}\to\mathsf{Pumpkin}\times\mathsf{Pumpkin})\\&\to\mathsf{Pumpkin}^{10}\to\mathsf{Pumpkin}^{10}.\end{aligned}$$
+$$\begin{aligned}\mathsf{spare}:\;&(\mathsf{Pumpkin}\times\mathsf{Pumpkin}\\&\quad\to\mathsf{Pumpkin}\times\mathsf{Pumpkin})\\&\to\mathsf{Pumpkin}^{10}\to\mathsf{Pumpkin}^{10}.\end{aligned}$$
 
 According to this label, it is a machine for pumpkins, and it has to be tested with pumpkins. Ben has just done that, and the Clerk puts his stamp back into the bag.
 
@@ -135,7 +135,7 @@ Cleo compares this label with the one on the first machine. There, the Clerk was
 
 The Skeptic would still like to have a $$\forall$$ on his machine. The Clerk looks it up in his book, and there is a way. If the machine needs the weight of an $$A$$, then a scale for $$A$$ has to be handed to it from outside, just like the judge. The label is then
 
-$$\forall A.\;(A\to\mathsf{Weight})\to(A\times A\to A\times A)\to A^{10}\to A^{10}.$$
+$$\begin{aligned}&\forall A.\;(A\to\mathsf{Weight})\\&\quad\to(A\times A\to A\times A)\\&\quad\to A^{10}\to A^{10}.\end{aligned}$$
 
 "And then everybody can read on it that it weighs the boxes," says the Skeptic. He does not want this label.
 
@@ -153,7 +153,7 @@ Cleo can say at once what this machine cannot do, although she has never seen it
 
 Ben asks whether it could turn a row of pumpkins around and leave a row of roses as it is. Ada says that it cannot, and that a single test is enough to find out what it does with every row. All they have to do is put in ten slips of paper with the numbers from 1 to 10. Suppose that the slip with the number 2 comes out in the first place (Figure 6). Now take any other row, and let $$h$$ be the function that replaces each number by the thing that has this number in the row. Since this machine has no judge, there is no condition to check, and the rule says that it makes no difference whether the slips are replaced after the machine or before it:
 
-$$h(\mathsf{move}(1,2,\ldots,10))=\mathsf{move}(h(1),h(2),\ldots,h(10)).$$
+$$\begin{aligned}&h(\mathsf{move}(1,2,\ldots,10))\\&\quad=\mathsf{move}(h(1),h(2),\ldots,h(10)).\end{aligned}$$
 
 On the left side, the slip with the number 2 is replaced by the second thing of the row, so this thing is in the first place. The right side is what the machine does with the row itself. In every row, then, the second thing goes to the first place, whether it is a pumpkin or a rose, and the slips show the same for the other nine places.
 

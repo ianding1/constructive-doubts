@@ -303,7 +303,7 @@ The Skeptic thinks that it is a beautiful picture, but the Clerk has not written
 
 Ada takes over. The new version of $$\mathsf{Walk}$$ has to be specified for every position $$y$$ on the circle. It receives an element of $$\mathsf{Num}(y)$$ and sends out a path from $$\mathsf{base}$$ to $$y$$, and so its type is
 
-$$\mathsf{Walk}:(y:\bigcirc)\to\mathsf{Num}(y)\to(\mathsf{base}=y).$$
+$$\begin{aligned}\mathsf{Walk}:{}&(y:\bigcirc)\to\mathsf{Num}(y)\\&\to(\mathsf{base}=y).\end{aligned}$$
 
 (When it is clear which $$y$$ is meant, we leave it out and write $$\mathsf{Walk}(n)$$ as before.) This is a machine that starts from the circle, so two things have to be specified.
 

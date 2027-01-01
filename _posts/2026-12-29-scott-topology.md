@@ -127,7 +127,7 @@ The Skeptic does not like these names. On page 0, the mirror is called $$\textsf
 
 Cleo says that they can go on like this. In every round, they ask what the program does if it receives an input with one of the possible pages from the round before. All the possible pages 2 form the collection $$D_2$$, all the possible pages 3 form the collection $$D_3$$, and so on:
 
-$$D_2=(D_1\to D_1),\quad D_3=(D_2\to D_2),\;\ldots$$
+$$\begin{aligned}D_2&=(D_1\to D_1),\\D_3&=(D_2\to D_2),\;\ldots\end{aligned}$$
 
 No page has to wait until another file is finished, because it only needs the possible pages from the round before.
 

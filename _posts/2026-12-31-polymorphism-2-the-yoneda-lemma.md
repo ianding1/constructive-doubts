@@ -31,7 +31,7 @@ When the box is given such a question, it looks up the baker of the first cake i
 
 What kind of answers there will be is up to the jury, and Cleo cannot know it in advance. The box therefore has to work for every type $$A$$ of answers, and its type is
 
-$$\mathsf{box}:\;\forall A.\;(\mathsf{Baker}\to A)\to(\mathsf{Cake}\to A).$$
+$$\begin{aligned}\mathsf{box}:\;&\forall A.\;(\mathsf{Baker}\to A)\\&\to(\mathsf{Cake}\to A).\end{aligned}$$
 
 In the town hall, the Clerk writes the type of each machine on its label, and he is careful with the sign $$\forall$$, which means "for every". He goes through all the parts of the box, and [none of them may use anything about $$A$$]({% post_url 2026-12-31-polymorphism-1-parametricity %}). Cleo's box only takes a baker from the list, puts this person into the question and passes on what comes out. It does not need to know what kind of thing this is, so the Clerk writes the label, closes the box and puts it on the table.
 
@@ -107,7 +107,7 @@ The Skeptic's box failed this test when Ada wrote the ages under the names. For 
 
 "Then the box is the list," says Cleo. Given a list, she can build the box, and given the box, she can ask Ada's question and write down the list. Nothing is lost on the way and nothing is added (Figure 6):
 
-$$\begin{aligned}&(\mathsf{Cake}\to\mathsf{Baker})\\&\qquad\cong\;\forall A.\;(\mathsf{Baker}\to A)\to(\mathsf{Cake}\to A).\end{aligned}$$
+$$\begin{aligned}&(\mathsf{Cake}\to\mathsf{Baker})\\&\quad\cong\;\forall A.\;(\mathsf{Baker}\to A)\\&\quad\qquad\to(\mathsf{Cake}\to A).\end{aligned}$$
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/polymorphism-2/6.png" alt="Figure 6: From the list to the box and back" loading="lazy">
@@ -122,7 +122,7 @@ The Clerk asks what this means for his competition. "You wanted a box that answe
 
 The Clerk considers a different label. If the box only accepts questions that are answered with "yes" or "no", nobody can ask for a name any more:
 
-$$(\mathsf{Baker}\to\mathsf{YesNo})\to(\mathsf{Cake}\to\mathsf{YesNo}).$$
+$$\begin{aligned}&(\mathsf{Baker}\to\mathsf{YesNo})\\&\quad\to(\mathsf{Cake}\to\mathsf{YesNo}).\end{aligned}$$
 
 There is no $$\forall$$ in this type, and Ada's question does not fit. But Ben has another one. He would ask whether the baker's name comes before "M" in the alphabet, and with the next question, he would divide the rest in half again. There are 900 people in the town, so ten questions are enough for all five cakes. This is not much better than one.
 

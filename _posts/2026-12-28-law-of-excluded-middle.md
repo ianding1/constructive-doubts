@@ -54,7 +54,7 @@ Ben cannot see anything special in this sentence. One of the two is the case, wh
 
 To show what she means, she writes Ben's sentence as a **type**, which says what a program takes in and what it gives back. An arrow $$A\to B$$ stands for a program that takes a proof of $$A$$ and gives back a proof of $$B$$. A proof of $$\mathsf{Free}(n)$$ is a proof that room $$n$$ is free, and a proof of $$\exists n.\,\mathsf{Free}(n)$$ consists of a number $$n$$ and a proof that this room is free. She calls this type $$S$$. Finally, $$\bot$$ is a contradiction, for which there is no proof. That there is no free room means that a free room would lead to a contradiction, and this is $$S\to\bot$$. With a plus sign for "or", Ben's sentence becomes
 
-$$S+(S\to\bot),\qquad\text{where } S=\exists n.\,\mathsf{Free}(n).$$
+$$\begin{gathered}S+(S\to\bot),\\\text{where } S=\exists n.\,\mathsf{Free}(n).\end{gathered}$$
 
 A program of this type would have to give back one of the two sides, and it would have to know which one. The Skeptic is pleased to hear this. Then the law of excluded middle is simply a sentence that cannot be run, he says, and everything that is proved with it is empty.
 
@@ -82,7 +82,7 @@ Then the answer "none" has to come with a complaint form, says Cleo, and this is
 
 Now Cleo can write down the type of Ben's program as well. It takes the answer to its question, and it gives back a number $$n$$ together with a proof of what Ben has claimed about this room:
 
-$$\begin{aligned}&\big(S+(S\to\bot)\big)\\&\qquad\to\;\exists n.\,\big((\mathsf{Free}(n)\to\bot)\to(S\to\bot)\big)\end{aligned}$$
+$$\begin{aligned}&\big(S+(S\to\bot)\big)\\&\quad\to\;\exists n.\,\big((\mathsf{Free}(n)\to\bot)\\&\quad\qquad\to(S\to\bot)\big)\end{aligned}$$
 
 The part after $$\exists n$$ says that if room $$n$$ is occupied, then the whole hotel is full. For room $$0$$, the form is all that is needed to prove it.
 
@@ -175,25 +175,15 @@ The first two rules are the lambda calculus. An input is put on the pile, and a 
 
 Let $$P$$ be any statement. In intuitionistic logic, a proof of $$P+(P\to\bot)$$ is either $$\mathsf{yes}\,a$$, where $$a$$ is a proof of $$P$$, or $$\mathsf{no}\,f$$, where $$f$$ is a function that takes a proof of $$P$$ and leads to a contradiction. This $$f$$ is the complaint form. The porter is the program
 
-$$\mathsf{porter} \;=\; \mathsf{copy}\,\big(\lambda k.\ \mathsf{no}\,(\lambda a.\ k\,(\mathsf{yes}\,a))\big)$$
+$$\begin{aligned}\mathsf{porter}&=\mathsf{copy}\,\big(\lambda k.\\&\quad\mathsf{no}\,(\lambda a.\ k\,(\mathsf{yes}\,a))\big)\end{aligned}$$
 
 When it is asked, it runs as follows.
 
-$$\begin{aligned}
-\langle \mathsf{porter} \mid \pi\rangle
-&\;\to\; \langle \mathsf{copy} \mid (\lambda k.\,\ldots)\cdot\pi\rangle\\
-&\;\to\; \langle \lambda k.\,\ldots \mid k_\pi\cdot\pi\rangle\\
-&\;\to\; \langle \mathsf{no}\,(\lambda a.\ k_\pi\,(\mathsf{yes}\,a)) \mid \pi\rangle
-\end{aligned}$$
+$$\begin{aligned}&\langle \mathsf{porter} \mid \pi\rangle\\&\;\to\; \langle \mathsf{copy} \mid (\lambda k.\,\ldots)\cdot\pi\rangle\\&\;\to\; \langle \lambda k.\,\ldots \mid k_\pi\cdot\pi\rangle\\&\;\to\; \langle \mathsf{no}\,(\lambda a.\ k_\pi\,(\mathsf{yes}\,a)) \mid \pi\rangle\end{aligned}$$
 
 So the first answer is "no". If the form is used later with a proof $$a$$, there is some other pile $$\pi'$$ at that time.
 
-$$\begin{aligned}
-\langle \lambda a.\ k_\pi\,(\mathsf{yes}\,a) \mid a\cdot\pi'\rangle
-&\;\to\; \langle k_\pi\,(\mathsf{yes}\,a) \mid \pi'\rangle\\
-&\;\to\; \langle k_\pi \mid \mathsf{yes}\,a\cdot\pi'\rangle\\
-&\;\to\; \langle \mathsf{yes}\,a \mid \pi\rangle
-\end{aligned}$$
+$$\begin{aligned}&\langle \lambda a.\ k_\pi\,(\mathsf{yes}\,a) \mid a\cdot\pi'\rangle\\&\;\to\; \langle k_\pi\,(\mathsf{yes}\,a) \mid \pi'\rangle\\&\;\to\; \langle k_\pi \mid \mathsf{yes}\,a\cdot\pi'\rangle\\&\;\to\; \langle \mathsf{yes}\,a \mid \pi\rangle\end{aligned}$$
 
 Now the answer is "yes", and the pile is the old one.
 

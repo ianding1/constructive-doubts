@@ -52,7 +52,7 @@ Ben has a doubt about the inner trip. The machine $$f$$ never sends anything to 
 
 For both trips, the Skeptic has to give a proof to the Clerk, and the two proofs must have these types:
 
-$$\begin{aligned}\text{outer trip:}\quad&(x:\bigcirc)\to(g(f(x))=x)\\\text{inner trip:}\quad&(y:\mathsf{Lollipop})\to(f(g(y))=y)\end{aligned}$$
+$$\begin{aligned}&\text{outer trip:}\\&\quad(x:\bigcirc)\to(g(f(x))=x)\\&\text{inner trip:}\\&\quad(y:\mathsf{Lollipop})\to(f(g(y))=y)\end{aligned}$$
 
 He also has to build the adapter as these proofs say. Now Ben is satisfied. He does not see anything in this specification that would leave the Skeptic a choice.
 
@@ -98,7 +98,7 @@ Ben wants to add to the specification that nobody is allowed to go around. The C
 
 Ada has put the two proofs next to each other. On the outer trip, the Skeptic goes around, and on the inner trip, he never does. She gives names to the two paths:
 
-$$\eta(x):g(f(x))=x\qquad\varepsilon(y):f(g(y))=y$$
+$$\begin{aligned}\eta(x)&:g(f(x))=x\\\varepsilon(y)&:f(g(y))=y\end{aligned}$$
 
 She wants to compare them, but $$\eta(x)$$ lies on the circle and $$\varepsilon(y)$$ on the lollipop. So she sends $$\eta(x)$$ through $$f$$. The result is a path on the lollipop, $$f(\eta(x))$$, which leads from $$f(g(f(x)))$$ to $$f(x)$$. Then she begins the inner trip at the position $$f(x)$$, and the path $$\varepsilon(f(x))$$ also leads from $$f(g(f(x)))$$ to $$f(x)$$ (Figure 5, top).
 

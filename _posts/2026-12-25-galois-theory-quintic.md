@@ -65,7 +65,7 @@ $${\textcolor{red}{\blacksquare}}^2={\textcolor{blue}{\blacksquare}}^2=2,\qquad 
 
 So red and blue are $$\pm\sqrt2$$, green and orange are $$\pm\sqrt2\,i$$, and only 4 of the 24 worlds are left. Cleo wants to go on asking, but Ben thinks that no further question will help. All they really know about the four blocks is their sums and products:
 
-$${\textcolor{red}{\blacksquare}}+{\textcolor{blue}{\blacksquare}}=0,\quad {\textcolor{red}{\blacksquare}}\times{\textcolor{blue}{\blacksquare}}=-2,\qquad {\textcolor{green}{\blacksquare}}+{\textcolor{orange}{\blacksquare}}=0,\quad {\textcolor{green}{\blacksquare}}\times{\textcolor{orange}{\blacksquare}}=2.$$
+$$\begin{aligned}&{\textcolor{red}{\blacksquare}}+{\textcolor{blue}{\blacksquare}}=0,\quad {\textcolor{red}{\blacksquare}}\times{\textcolor{blue}{\blacksquare}}=-2,\\&{\textcolor{green}{\blacksquare}}+{\textcolor{orange}{\blacksquare}}=0,\quad {\textcolor{green}{\blacksquare}}\times{\textcolor{orange}{\blacksquare}}=2.\end{aligned}$$
 
 Every other true equation can be derived from these. For example, substituting $${\textcolor{blue}{\blacksquare}}=-{\textcolor{red}{\blacksquare}}$$ into $${\textcolor{red}{\blacksquare}}\times{\textcolor{blue}{\blacksquare}}=-2$$ gives $${\textcolor{red}{\blacksquare}}^2=2$$. The order of the terms does not matter in a sum or a product, so when the numbers in red and blue are swapped, these equations do not change, and neither does anything derived from them. The same holds for green and orange. The 4 remaining worlds differ by exactly these swaps, so with rational numbers alone the friends can never tell them apart.
 
@@ -246,11 +246,11 @@ There are 6 worlds at first, and the Skeptic has both rotations and swaps.
 
 **Round one: remove the swaps.** Cleo writes down an expression at random, $${\textcolor{red}{\blacksquare}}^2{\textcolor{blue}{\blacksquare}}$$. Ben says that it will do and continues from there. The rotations are left for the next round, so he applies them to this expression and adds the results to get $$z_1$$. Then he swaps red and blue in $$z_1$$ to get $$z_2$$:
 
-$$z_1={\textcolor{red}{\blacksquare}}^2{\textcolor{blue}{\blacksquare}}+{\textcolor{blue}{\blacksquare}}^2{\textcolor{green}{\blacksquare}}+{\textcolor{green}{\blacksquare}}^2{\textcolor{red}{\blacksquare}},\qquad z_2={\textcolor{blue}{\blacksquare}}^2{\textcolor{red}{\blacksquare}}+{\textcolor{red}{\blacksquare}}^2{\textcolor{green}{\blacksquare}}+{\textcolor{green}{\blacksquare}}^2{\textcolor{blue}{\blacksquare}}.$$
+$$\begin{aligned}z_1&={\textcolor{red}{\blacksquare}}^2{\textcolor{blue}{\blacksquare}}+{\textcolor{blue}{\blacksquare}}^2{\textcolor{green}{\blacksquare}}+{\textcolor{green}{\blacksquare}}^2{\textcolor{red}{\blacksquare}},\\z_2&={\textcolor{blue}{\blacksquare}}^2{\textcolor{red}{\blacksquare}}+{\textcolor{red}{\blacksquare}}^2{\textcolor{green}{\blacksquare}}+{\textcolor{green}{\blacksquare}}^2{\textcolor{blue}{\blacksquare}}.\end{aligned}$$
 
 Doing the swap twice brings everything back, so this layer is the cyclic group $$C_2$$, and the root of unity to use is $$-1$$, a square root of $$1$$. This gives
 
-$$D=z_1+(-1)\,z_2=({\textcolor{red}{\blacksquare}}-{\textcolor{blue}{\blacksquare}})({\textcolor{blue}{\blacksquare}}-{\textcolor{green}{\blacksquare}})({\textcolor{red}{\blacksquare}}-{\textcolor{green}{\blacksquare}}).$$
+$$\begin{aligned}D&=z_1+(-1)\,z_2\\&=({\textcolor{red}{\blacksquare}}-{\textcolor{blue}{\blacksquare}})({\textcolor{blue}{\blacksquare}}-{\textcolor{green}{\blacksquare}})({\textcolor{red}{\blacksquare}}-{\textcolor{green}{\blacksquare}}).\end{aligned}$$
 
 The Skeptic tries swapping red and blue. Then $$z_1$$ and $$z_2$$ change places, $$D$$ becomes $$-D$$, and the hand turns by one step, while $$D^2$$ stays the same. From the relations between roots and coefficients, the friends calculate that $$D^2=81$$, so $$D=\pm9$$. These two numbers are already in the bag, so the friends can ask about them without taking a root. Suppose the Clerk answers that $$D=9$$. Then the Skeptic has lost all the swaps, and 3 worlds are left (Figure 8, left). This is why Ben was able to rule out half of the worlds in the earlier game with rational numbers alone.
 
@@ -441,7 +441,7 @@ where the second factor cannot be factored further, so the group also contains a
 
 Ben has to find a question that exposes as many permutations as possible. After a long calculation he asks:
 
-$$({\textcolor{red}{\blacksquare}}{\textcolor{blue}{\blacksquare}}+{\textcolor{blue}{\blacksquare}}{\textcolor{green}{\blacksquare}}+{\textcolor{green}{\blacksquare}}{\textcolor{orange}{\blacksquare}}+{\textcolor{orange}{\blacksquare}}{\textcolor{purple}{\blacksquare}}+{\textcolor{purple}{\blacksquare}}{\textcolor{red}{\blacksquare}})^2=45\ ?$$
+$$\begin{aligned}(&{\textcolor{red}{\blacksquare}}{\textcolor{blue}{\blacksquare}}+{\textcolor{blue}{\blacksquare}}{\textcolor{green}{\blacksquare}}+{\textcolor{green}{\blacksquare}}{\textcolor{orange}{\blacksquare}}\\&+{\textcolor{orange}{\blacksquare}}{\textcolor{purple}{\blacksquare}}+{\textcolor{purple}{\blacksquare}}{\textcolor{red}{\blacksquare}})^2=45\ ?\end{aligned}$$
 
 Cleo asks where the 45 comes from. Ben explains that when the five roots are placed in the blocks in different orders, the square on the left has only 6 possible values, and all of them can be calculated from the coefficients of the equation. Five of them are not rational, so they are not in the bag. Only 45 is rational and can be used in a question. The equation is true in exactly 20 of the 120 worlds. If the Clerk says that it is false, they can change the order of the colors and ask again, and some order will make it true.
 
@@ -467,7 +467,7 @@ Cleo wants to see the root with her own eyes. Ben says that the method is the sa
 
 He first adds a fifth root of unity $$\zeta$$, in order to remove the spacings. From $$\zeta$$ he can calculate $$\sqrt5$$, so the friends can ask whether the expression whose square is 45 is $$3\sqrt5$$ or $$-3\sqrt5$$, and the 20 worlds become 10. Then he takes a square root, adding $$\sqrt{10}$$, and 5 are left. Last, he takes a fifth root to remove the positions, and only 1 world remains. He writes out the result. One root of the equation is
 
-$$\begin{aligned}\frac15\Big(&\sqrt[5]{25\,(-75+21\sqrt{10})}+\sqrt[5]{25\,(-75-21\sqrt{10})}\\+{}&\sqrt[5]{25\,(225+72\sqrt{10})}+\sqrt[5]{25\,(225-72\sqrt{10})}\Big),\end{aligned}$$
+$$\begin{aligned}\frac15\Big(&\sqrt[5]{25\,(-75+21\sqrt{10})}\\+{}&\sqrt[5]{25\,(-75-21\sqrt{10})}\\+{}&\sqrt[5]{25\,(225+72\sqrt{10})}\\+{}&\sqrt[5]{25\,(225-72\sqrt{10})}\Big),\end{aligned}$$
 
 which is approximately $$-0.7807$$. The calculation is given in the notes at the end.
 
@@ -535,7 +535,7 @@ When the Skeptic rotates, each $$t$$ moves on its own dial, and its fifth power 
 
 Divide these into two pairs. Using the relations between roots and coefficients and the equation above, calculate the sum and product of each pair, and solve two quadratic equations. The 4 values turn out to be
 
-$$25\,(-75\pm21\sqrt{10}),\qquad 25\,(225\pm72\sqrt{10}).$$
+$$\begin{aligned}&25\,(-75\pm21\sqrt{10}),\\&25\,(225\pm72\sqrt{10}).\end{aligned}$$
 
 It takes two steps to find out which of them is $$t_1^5$$. The bag already contains $$\zeta$$, from which we can calculate
 

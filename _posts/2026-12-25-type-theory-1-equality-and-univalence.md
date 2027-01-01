@@ -97,7 +97,7 @@ The input of a machine can be given a name too. For example, $$(n:\mathbb N)\to\
 
 Now the whole claim can be written as a type:
 
-$$(a:\mathbb N)\to(b:\mathbb N)\to\mathsf{Row}(a)\to\mathsf{Row}(b)\to\mathsf{Row}(a+b).$$
+$$\begin{aligned}&(a:\mathbb N)\to(b:\mathbb N)\\&\quad\to\mathsf{Row}(a)\to\mathsf{Row}(b)\\&\quad\to\mathsf{Row}(a+b).\end{aligned}$$
 
 If we first put in $$a=3$$ and then $$b=2$$, the type that remains is
 
@@ -196,7 +196,7 @@ If the slots hold a statement $$P(n)$$ about $$n$$ instead of blocks, the first 
 
 Before he starts on the proof, Ben prepares two small tools. One reverses an equality, and the other joins two equalities. Their types are
 
-$$\begin{aligned}\text{reversing:}\quad&(x=y)\to(y=x)\\\text{joining:}\quad&(x=y)\to(y=z)\to(x=z)\end{aligned}$$
+$$\begin{aligned}&\text{reversing:}\\&\quad(x=y)\to(y=x)\\&\text{joining:}\\&\quad(x=y)\to(y=z)\to(x=z)\end{aligned}$$
 
 We normally take both for granted, but the Clerk's rules contain only $$\mathsf{refl}$$ and the transporter, so these have to do the work.
 
@@ -250,7 +250,7 @@ The Clerk searches through all his rules, but none of them says that types which
 
 Cleo does have a safe alternative. She can use the conversion functions to rebuild her machine: first turn every incoming square into a triangle, then join them, and then turn every triangle back into a square. This follows the rules completely, but it is tedious, and every new machine would have to be rebuilt in the same way. Cleo remembers the transporter that Ben used. Types can themselves be regarded as elements, so $$\triangle=\square$$ is an equality type too. If only she had a proof of it, she could leave blanks in the places that give the shape,
 
-$$\mathsf{Row}_{\underline{\quad}}(a)\to\mathsf{Row}_{\underline{\quad}}(b)\to\mathsf{Row}_{\underline{\quad}}(a+b),$$
+$$\begin{aligned}&\mathsf{Row}_{\underline{\quad}}(a)\to\mathsf{Row}_{\underline{\quad}}(b)\\&\quad\to\mathsf{Row}_{\underline{\quad}}(a+b),\end{aligned}$$
 
 and move the entire joining machine at once.
 
@@ -316,7 +316,7 @@ The type $$P(\underline{\quad})$$ used by the transporter has only one blank, wh
 
 There is one condition. Whichever $$y$$ and whichever $$p$$ are put into the blanks, the result must be a meaningful type. This rule is called **path induction**. If $$A$$ is the type to which $$x$$ and $$y$$ belong, the whole rule can be written as the type of a machine:
 
-$$\begin{aligned}&C(x,\mathsf{refl})\\&\qquad\to(y:A)\to(p:x=y)\to C(y,p).\end{aligned}$$
+$$\begin{aligned}&C(x,\mathsf{refl})\\&\quad\to(y:A)\to(p:x=y)\\&\quad\to C(y,p).\end{aligned}$$
 
 It is very similar to mathematical induction. For natural numbers, we prove only the case of $$0$$ and the case of adding a bead, and induction gives all the other numbers. For equalities, we prove only the case of $$\mathsf{refl}$$, and all the other $$C(y,p)$$ follow.
 
@@ -425,7 +425,7 @@ Reversing Lemma 1 gives $$a=a+0$$, and the first part is done.
 
 **Second, from $$b$$ to $${\textcolor{orange}{\bullet}} b$$.** What this machine receives is a proof about $$b$$, namely
 
-$$b+a=a+b.\qquad\text{(induction hypothesis)}$$
+$$\begin{gathered}b+a=a+b.\\\text{(induction hypothesis)}\end{gathered}$$
 
 What it has to send out is a proof about $${\textcolor{orange}{\bullet}} b$$, namely $${\textcolor{orange}{\bullet}} b+a=a+{\textcolor{orange}{\bullet}} b$$. The equality that comes in is called the induction hypothesis because, while building the machine, we may assume that it has been proved, and use it. We start from the left side and go step by step to the right side (see Figure 11).
 
@@ -433,7 +433,7 @@ To begin with, the bead is at the front of the first number, so the Clerk can ta
 
 Next, the $$b+a$$ in the parentheses has to be replaced by $$a+b$$. This is exactly what the induction hypothesis says, so if we use it to run the transporter, a $$b+a$$ in the blank can be replaced by $$a+b$$. We leave the blank in $${\textcolor{orange}{\bullet}}(b+a)={\textcolor{orange}{\bullet}}\underline{\quad}$$, and the transporter does the following:
 
-$${\textcolor{orange}{\bullet}}(b+a)={\textcolor{orange}{\bullet}}(b+a)\quad\longrightarrow\quad{\textcolor{orange}{\bullet}}(b+a)={\textcolor{orange}{\bullet}}(a+b).$$
+$$\begin{aligned}&{\textcolor{orange}{\bullet}}(b+a)={\textcolor{orange}{\bullet}}(b+a)\\&\quad\longrightarrow\;{\textcolor{orange}{\bullet}}(b+a)={\textcolor{orange}{\bullet}}(a+b).\end{aligned}$$
 
 The equality after the arrow is the one we need, and the equality before it has two identical sides, so it can be proved by $$\mathsf{refl}$$. Putting $$\mathsf{refl}$$ into the transporter completes this step.
 
@@ -445,7 +445,7 @@ $$a+{\textcolor{orange}{\bullet}} b={\textcolor{orange}{\bullet}}(a+b).\qquad\te
 
 Reversing Lemma 2 gives $${\textcolor{orange}{\bullet}}(a+b)=a+{\textcolor{orange}{\bullet}} b$$. Joining this to $${\textcolor{orange}{\bullet}}(b+a)={\textcolor{orange}{\bullet}}(a+b)$$ from before gives
 
-$${\textcolor{orange}{\bullet}} b+a\;=\;{\textcolor{orange}{\bullet}}(b+a)\;=\;{\textcolor{orange}{\bullet}}(a+b)\;=\;a+{\textcolor{orange}{\bullet}} b,$$
+$$\begin{aligned}{\textcolor{orange}{\bullet}} b+a&={\textcolor{orange}{\bullet}}(b+a)\\&={\textcolor{orange}{\bullet}}(a+b)\\&=a+{\textcolor{orange}{\bullet}} b,\end{aligned}$$
 
 and the second part is done. In the whole proof, a bead has only been moved from one side of a bag to the other, and moving a bead past an unopened bag is exactly what the Clerk does not know how to do.
 

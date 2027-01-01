@@ -96,7 +96,7 @@ She then brings out the machine that came from the induction, which takes any $$
 
 This machine was Ben's proof. He looks at it for a while, and says that it can be used in another way. He calls it $$H$$, and its type is
 
-$$H:(a:\mathbb N)\to(b:\mathbb N)\to(a+b=b+a).$$
+$$\begin{aligned}H:{}&(a:\mathbb N)\to(b:\mathbb N)\\&\to(a+b=b+a).\end{aligned}$$
 
 Given $$a$$ and $$b$$, it produces a proof. But now a proof is itself a machine with a slider, and only when it is also given the slider position $$i$$ does it produce the final result $$H(a,b,i)$$. So $$H$$ needs two things in all, the input $$a$$ and $$b$$ and the slider position $$i$$, and either of them may be given first (Figure 4).
 
@@ -111,7 +111,7 @@ If the slider position is given first, what remains is the input, so what we are
 
 The Clerk pushes the slider to both ends, checks each time, and does not send it back. This result is called **function extensionality**: if two machines $$f$$ and $$g$$ give equal results for every input, then the two machines are equal. As a type, it is
 
-$$\big((x:A)\to(f(x)=g(x))\big)\to(f=g).$$
+$$\begin{aligned}&\big((x:A)\to(f(x)=g(x))\big)\\&\quad\to(f=g).\end{aligned}$$
 
 Under last time's rules it could only be added as an axiom, and the transporter would have stopped when it met it, just as it stopped at $$\mathsf{ua}(e)$$. Now it is a **theorem** with a proof, and the proof is just a change of order.
 
