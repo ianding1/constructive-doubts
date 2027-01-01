@@ -9,7 +9,7 @@ featured: true
 ---
 Ben has bought a house. Behind it is a small square yard that he wants to pave, and he needs 3 by 3 bricks for it. But the shop in town only sells square slabs, the size of 1 by 1 brick, 2 by 2, 3 by 3 and so on, and the 3 by 3 slab is sold out. So Ben takes one slab of 2 by 2 and five of 1 by 1, which together are just enough.
 
-On the way home, he decides that this cannot have been luck. There must be larger yards, too, that can be paved with one slab and five others of equal size, with nothing missing and nothing left over. The slabs would not have to fit into the yard as they are, because he can cut them into 1 by 1 bricks himself. When Ada, Cleo and the Skeptic come over to help him with the yard, he asks them which yards these are.
+On the way home, he decides that this cannot have been luck. There must be larger yards, too, that can be paved with one slab and five others of equal size, with nothing missing and nothing left over. The slabs would not have to fit into the yard as they are, because he can cut them into 1 by 1 bricks himself. When Ada, Cleo and the Skeptic come over to help him with the yard, he tells them about this puzzle.
 
 <!--more-->
 
