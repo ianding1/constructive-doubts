@@ -14,26 +14,29 @@ together and in order. All other posts are listed by title.
             {% unless shown contains key %}
                 {% capture shown %}{{ shown }}{{ key }}{% endcapture %}
                 {% assign parts = site.posts | where: "series", post.series | sort: "part" %}
-    <section class="series-group">
+    <section class="group">
         <h2>{{ site.data.series[post.series].title }}</h2>
                 {% for p in parts %}
         <article class="entry part">
-            <p class="blocks" aria-hidden="true">{% for q in parts %}<i{% if q.part <= p.part %} class="on"{% endif %}></i>{% endfor %}</p>
-            <h3><a href="{{ p.url | relative_url }}">{{ p.short_title }}</a></h3>
+            <h3><a href="{{ p.url | relative_url }}">{{ p.short_title }}</a> <span class="blocks" aria-hidden="true">{% for q in parts %}<i{% if q.part <= p.part %} class="on"{% endif %}></i>{% endfor %}</span></h3>
             <p class="subtitle">{{ p.subtitle }}</p>
             <p>{{ p.description }}</p>
         </article>
                 {% endfor %}
     </section>
             {% endunless %}
-        {% else %}
-    <article class="entry">
-        <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-        {% if post.subtitle %}<p class="subtitle">{{ post.subtitle }}</p>{% endif %}
-        <p>{{ post.description }}</p>
-    </article>
         {% endif %}
     {% endif %}{% endfor %}
+    <section class="group">
+        <h2>Other articles</h2>
+        {% for post in site.posts %}{% if post.featured %}{% unless post.series %}
+        <article class="entry">
+            <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+            {% if post.subtitle %}<p class="subtitle">{{ post.subtitle }}</p>{% endif %}
+            <p>{{ post.description }}</p>
+        </article>
+        {% endunless %}{% endif %}{% endfor %}
+    </section>
     <section class="earlier">
         <h2>Earlier posts</h2>
         <ul class="post-list">
