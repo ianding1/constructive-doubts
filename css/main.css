@@ -116,7 +116,7 @@ h1, h2, h3, h4 { font-weight: 600; line-height: 1.25; text-wrap: balance; }
 .content .highlight table, .content .highlight td { border: 0; padding: 0; margin: 0; }
 .katex { font-size: 1.06em; }
 .katex-display { margin: 1.3em 0; padding: .2em 0; overflow-x: auto; overflow-y: hidden; }
-@media (max-width: 379px) { .katex-display { font-size: .88em; } }
+@media (max-width: 389px) { .katex-display { font-size: .88em; } }
 
 .article-footer { margin-top: 4rem; }
 .next { display: flex; justify-content: space-between; gap: 2rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
