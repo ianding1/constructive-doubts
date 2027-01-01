@@ -4,7 +4,7 @@ title: "Homotopy Type Theory, Part 3: Higher Inductive Types and the Circle"
 subtitle: "Why is going around once not the same as standing still?"
 description: "How to define a circle inside type theory, and how to prove that paths around it are counted by the integers."
 date: 2026-12-25 00:04:00 -0800
-tags: [mathematics]
+tags: [types]
 featured: true
 series: type-theory
 part: 3

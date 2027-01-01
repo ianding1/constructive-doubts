@@ -4,7 +4,7 @@ title: "Scott Topology and the Meaning of Programs"
 subtitle: "How do you write down what a program does?"
 description: "How a topology describes what can be observed about a program, and how programs that receive themselves can still be understood as functions."
 date: 2026-12-29 09:00:00 -0800
-tags: [mathematics]
+tags: [types]
 featured: true
 ---
 Ada, Ben and the Skeptic have come to Cleo's office to pick her up for dinner, but she does not want to leave yet. She wants to know what programs do when they receive themselves, so she has written a program called the **mirror**. It receives another program and starts it with this same program as its input. Whatever comes out is the result of the mirror too. The mirror is a program as well, so this morning, she tried out what happens when the mirror receives itself. She has been waiting ever since. Perhaps it will never stop, she says, but perhaps it will stop in the next minute. Before she goes, she has to switch off the computer, and then she would have waited the whole day for nothing.

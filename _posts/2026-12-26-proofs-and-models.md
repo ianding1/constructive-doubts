@@ -4,7 +4,7 @@ title: "Proofs and Models"
 subtitle: "How can you know that there is no proof?"
 description: "How a model can tell us that a statement has no proof, and why there is always such a model if there is no proof, which is Gödel’s completeness theorem."
 date: 2026-12-26 10:00:00 -0800
-tags: [mathematics]
+tags: [logic]
 featured: true
 ---
 On Friday evenings, the friends play cards, but Ben has not come for three weeks. So this Friday, they go to him and bring the cards along. They find him at a desk covered in paper, with an old book about geometry in the middle of it. He bought it at a flea market, he says, and only noticed at home that it is damaged. The lower half of the page with the axioms has been torn off, and only the first three of them are left:

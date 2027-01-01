@@ -4,7 +4,7 @@ title: "Gödel’s Incompleteness Theorems and the Limits of Proof"
 subtitle: "If a machine can check every proof, can every question be settled?"
 description: "Why rules that a machine can check cannot settle every question about numbers without contradicting themselves, and why they cannot prove that they are free of contradictions."
 date: 2026-12-25 14:00:00 -0800
-tags: [mathematics]
+tags: [logic]
 featured: true
 ---
 Cleo has rented a small shop, and Ada, Ben, the Skeptic and the Clerk have come to see it. There is not much to see yet, only a counter, a computer and a few chairs, so they sit down and talk about the news. In recent weeks, several famous problems of mathematics have been solved with the help of AI. The Riemann hypothesis has even been proved twice, first with a proof of about seventeen million lines, and soon after that with a completely different one, which is much shorter. Nobody has read the seventeen million lines, but a computer program called Lean has checked all of them. Such a program is called a **theorem prover**.

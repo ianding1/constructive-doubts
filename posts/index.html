@@ -21,4 +21,10 @@ title: Posts
         </ul>
     </section>
     {% endfor %}
+    <section class="topic" id="earlier">
+        <h2>Earlier Posts</h2>
+        <ul class="post-list">
+        {% for post in site.posts %}{% unless post.featured %}{% include post_line.html post=post %}{% endunless %}{% endfor %}
+        </ul>
+    </section>
 </main>

@@ -4,7 +4,7 @@ title: "The Law of Excluded Middle"
 subtitle: "What happens when a proof that uses it is run as a program?"
 description: "Why proofs with the law of excluded middle cannot be run as ordinary programs, and what a programming language needs so that they can."
 date: 2026-12-28 09:00:00 -0800
-tags: [mathematics]
+tags: [logic]
 featured: true
 ---
 The last train has left without them, and Ada, Ben, Cleo, the Skeptic and the Clerk are sitting in the waiting room of the station, talking about where they could spend the night. There is a hotel nearby, and the Clerk has a leaflet for it in his bag. It has infinitely many rooms, numbered $$0, 1, 2$$ and so on, with a telephone in every room. If you call a room that is occupied, the guest answers. If you call a room that is free, a recorded voice tells you that you can have it (Figure 1). The reception does not know which rooms are free, and recommends that you try it yourself.

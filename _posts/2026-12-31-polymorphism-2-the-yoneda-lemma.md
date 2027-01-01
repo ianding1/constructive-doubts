@@ -4,7 +4,7 @@ title: "Polymorphism, Part 2: The Yoneda Lemma"
 subtitle: "Can a secret be kept if every question about it is answered?"
 description: "Why a thing is completely known once we know everything that can be done with it. This is one way to read the Yoneda lemma, and parametricity explains why it is true."
 date: 2026-12-31 13:00:00 -0800
-tags: [mathematics]
+tags: [types]
 featured: true
 series: polymorphism
 part: 2

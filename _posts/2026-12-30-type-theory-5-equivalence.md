@@ -4,7 +4,7 @@ title: "Homotopy Type Theory, Part 5: Equivalence and Coherence"
 subtitle: "Is it enough that every trip there and back ends where it started?"
 description: "Why a pair of functions that undo each other is not enough to define an equivalence, and how a coherence condition turns the definition into a mere proposition."
 date: 2026-12-30 12:00:00 -0800
-tags: [mathematics]
+tags: [types]
 featured: true
 series: type-theory
 part: 5

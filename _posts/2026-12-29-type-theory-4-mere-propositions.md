@@ -4,7 +4,7 @@ title: "Homotopy Type Theory, Part 4: Mere Propositions"
 subtitle: "What if it only matters that there is a proof, and not which one?"
 description: "Why type theory can prove that not every point of a circle can be reached, and how propositional truncation says what was really meant."
 date: 2026-12-29 22:00:00 -0800
-tags: [mathematics]
+tags: [types]
 featured: true
 series: type-theory
 part: 4
