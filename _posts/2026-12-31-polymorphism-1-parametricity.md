@@ -10,16 +10,16 @@ series: polymorphism
 part: 1
 short_title: "Parametricity"
 ---
-The harvest fair opens tomorrow morning, and Ada, Ben, Cleo, the Skeptic and the Clerk are standing in the town hall in front of a machine that takes up half the room. There will be thirty competitions, for pumpkins, cheeses, roses and many other things, and in each of them, ten things have to be put in order from worst to best. The Clerk is in charge of this, and Cleo has built the machine for him. She was in such a hurry that she only finished it last night, and she cannot say whether there is a mistake in it. This is why she has asked her friends to help her find out before the fair begins.
+The harvest fair opens tomorrow morning, and Ada, Ben, Cora, the Skeptic and the Clerk are standing in the town hall in front of a machine that takes up half the room. There will be thirty competitions, for pumpkins, cheeses, roses and many other things, and in each of them, ten things have to be put in order from worst to best. The Clerk is in charge of this, and Cora has built the machine for him. She was in such a hurry that she only finished it last night, and she cannot say whether there is a mistake in it. This is why she has asked her friends to help her find out before the fair begins.
 
-The things arrive in closed boxes. Ten boxes go into the machine in a row, and ten boxes come out in a row. Since the machine cannot look into them itself, it relies on a small device called a **judge**, and every competition has its own. The judge for the pumpkins has a scale inside, and the judge for the roses has a camera. The machine works in steps. In each step, it takes two neighboring boxes and gives them to the judge, which returns them with the worse one on the left and the better one on the right, but does not say what it has seen. Then the machine puts the two boxes back into the row (Figure 1). After 45 of these steps, says Cleo, the whole row should be in order.
+The things arrive in closed boxes. Ten boxes go into the machine in a row, and ten boxes come out in a row. Since the machine cannot look into them itself, it relies on a small device called a **judge**, and every competition has its own. The judge for the pumpkins has a scale inside, and the judge for the roses has a camera. The machine works in steps. In each step, it takes two neighboring boxes and gives them to the judge, which returns them with the worse one on the left and the better one on the right, but does not say what it has seen. Then the machine puts the two boxes back into the row (Figure 1). After 45 of these steps, says Cora, the whole row should be in order.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/polymorphism-1/1.png" alt="Figure 1: One step of the machine. Only the judge looks into the boxes" loading="lazy">
   <figcaption>Figure 1: One step of the machine. Only the judge looks into the boxes</figcaption>
 </figure>
 
-The Clerk can only approve a machine that has been tested, so he asks Cleo what she has tested it with. "With pumpkins," says Cleo. Then it may be used for pumpkins, says the Clerk, and he asks about the other twenty-nine competitions. The Skeptic has a question too. Every year, somebody brings things that nobody has seen before, and he would like to know how they are going to test the machine with those.
+The Clerk can only approve a machine that has been tested, so he asks Cora what she has tested it with. "With pumpkins," says Cora. Then it may be used for pumpkins, says the Clerk, and he asks about the other twenty-nine competitions. The Skeptic has a question too. Every year, somebody brings things that nobody has seen before, and he would like to know how they are going to test the machine with those.
 
 <!--more-->
 
@@ -33,7 +33,7 @@ The things that go in and come out have types too. Here, $$\mathbb{N}$$ is the t
 
 $$\begin{aligned}\mathsf{judge}_{\mathsf{Pum}}:\;&\mathsf{Pum}\times\mathsf{Pum}\\&\to\mathsf{Pum}\times\mathsf{Pum}.\end{aligned}$$
 
-Cleo's machine is not made for any particular type, so the Clerk has used the letter $$A$$, which can stand for any of them. The machine takes a judge for $$A$$ and a row of ten things of type $$A$$, and it gives back a row of ten things of type $$A$$. The sign $$\forall$$ means "for every", and the whole type is
+Cora's machine is not made for any particular type, so the Clerk has used the letter $$A$$, which can stand for any of them. The machine takes a judge for $$A$$ and a row of ten things of type $$A$$, and it gives back a row of ten things of type $$A$$. The sign $$\forall$$ means "for every", and the whole type is
 
 $$\begin{aligned}\mathsf{sort}:\;&\forall A.\;(A\times A\to A\times A)\\&\to A^{10}\to A^{10}.\end{aligned}$$
 
@@ -46,23 +46,23 @@ Figure 2 shows how to read it. A machine with such a type is called **polymorphi
 
 The Clerk is careful with the sign $$\forall$$. Before he writes it on a machine, he goes through all the parts to make sure that none of them uses anything about $$A$$ that has not been handed to the machine from outside. This morning, he did this with $$\mathsf{sort}$$. Its parts only carry boxes from one place to another and pass them to the judge, and for this, they do not need to know what $$A$$ is.
 
-"Then it can be used for everything," says Cleo. The Clerk answers that any judge can be plugged in, but that this is all he knows. The label promises that ten boxes come out, not that they come out in the right order. The Skeptic adds that in five minutes, he could build a machine that gives back every row exactly as it came in, and it would get the same label.
+"Then it can be used for everything," says Cora. The Clerk answers that any judge can be plugged in, but that this is all he knows. The label promises that ten boxes come out, not that they come out in the right order. The Skeptic adds that in five minutes, he could build a machine that gives back every row exactly as it came in, and it would get the same label.
 
 ## What a mistake looks like
 
 So they have to test whether the row really comes out in order. Ben has brought ten pumpkins, which weigh from 1 to 10 kilos. He puts them into the machine in a hundred different orders, and every time, they come out from lightest to heaviest. For him, this is enough.
 
-It is not enough for Cleo. If a mistake only shows up in a few orders, Ben may simply have missed it, so she would like to try every possible one. There are 10 pumpkins to choose from for the first place, 9 for the second, and so on, which makes the number of all orders
+It is not enough for Cora. If a mistake only shows up in a few orders, Ben may simply have missed it, so she would like to try every possible one. There are 10 pumpkins to choose from for the first place, 9 for the second, and so on, which makes the number of all orders
 
 $$10\cdot 9\cdot 8\cdots 2\cdot 1=3\,628\,800.$$
 
 The machine needs ten seconds for a row, so the test would take 420 days. "And then we would know that it can sort Ben's pumpkins," says the Skeptic.
 
-Ada asks what a mistake would look like, and Cleo describes it: somewhere in the row that comes out, there is a box $$x$$ with a better box $$y$$ to the left of it. To see this, nobody has to know how much $$x$$ and $$y$$ weigh. It is enough to know that $$y$$ is better than $$x$$.
+Ada asks what a mistake would look like, and Cora describes it: somewhere in the row that comes out, there is a box $$x$$ with a better box $$y$$ to the left of it. To see this, nobody has to know how much $$x$$ and $$y$$ weigh. It is enough to know that $$y$$ is better than $$x$$.
 
 This gives Ada an idea. The machine does not know what $$A$$ is, and the judge is its only way of finding out anything about the boxes. It cannot tell whether it is working with pumpkins and their judge, or with something else and another judge. This means that they are free to choose which $$A$$ and which judge they use for the test, she says. They do not need pumpkins. They can take the simplest $$A$$ with which a mistake can still be seen. If all the things were alike, no order could be wrong, so there must be at least two different things, a better one and a worse one.
 
-Cleo goes out and comes back with a bucket of stones. From now on, she says, there will be only two kinds of boxes, those with a stone in them and those that are empty. A stone counts as better than nothing, and it takes her only a minute to build a judge that can tell the two apart.
+Cora goes out and comes back with a bucket of stones. From now on, she says, there will be only two kinds of boxes, those with a stone in them and those that are empty. A stone counts as better than nothing, and it takes her only a minute to build a judge that can tell the two apart.
 
 The Skeptic is not convinced that a mistake with pumpkins can also be found with stones. The machine depends on the judge, and the judge for the stones is a different one. If it ever returns two boxes in a different order than the judge for the pumpkins would, then the machine puts them back in a different order too. From that step on, the row of stones has nothing to do with the row of pumpkins any more.
 
@@ -92,17 +92,17 @@ $$h(\mathsf{sort}(\mathsf{judge}_A,r))=\mathsf{sort}(\mathsf{judge}_B,h(r))$$
 
 for every row $$r$$ of type $$A^{10}$$.
 
-So if the machine makes a mistake with some row of pumpkins, says Cleo, it also makes a mistake with some row of stones. This means that they only need the stones, and with stones, they can try every row. Each of the ten boxes either has a stone in it or not, which makes $$2^{10}=1024$$ rows. The whole test takes less than three hours.
+So if the machine makes a mistake with some row of pumpkins, says Cora, it also makes a mistake with some row of stones. This means that they only need the stones, and with stones, they can try every row. Each of the ten boxes either has a stone in it or not, which makes $$2^{10}=1024$$ rows. The whole test takes less than three hours.
 
 Ben asks whether they have to do the same for the roses. Ada says that they do not. All they have used is that some things are better than others, and nothing in the argument depends on pumpkins.
 
 ## 1024 rows
 
-They begin at six in the evening. Ben fills the boxes, Cleo watches the machine, Ada looks at the rows that come out, and the Clerk counts. The Skeptic has nothing to do. Cleo has built a second machine in case the first one breaks down, and he offers to test it in the room next door. Nobody objects.
+They begin at six in the evening. Ben fills the boxes, Cora watches the machine, Ada looks at the rows that come out, and the Clerk counts. The Skeptic has nothing to do. Cora has built a second machine in case the first one breaks down, and he offers to test it in the room next door. Nobody objects.
 
-Shortly before nine, Ada stops the machine. In row 993, the first five boxes each had a stone in them and the last five were empty, and now a stone has come out to the left of an empty box. When Cleo opens the cover, she finds that the thirty-first of the 45 steps is not being carried out, because a cable has come loose.
+Shortly before nine, Ada stops the machine. In row 993, the first five boxes each had a stone in them and the last five were empty, and now a stone has come out to the left of an empty box. When Cora opens the cover, she finds that the thirty-first of the 45 steps is not being carried out, because a cable has come loose.
 
-Ben wants to know why he did not see this with his pumpkins. Cleo works out that this step only matters if the five heaviest pumpkins are in the first five places. This is the case for one order in 252, and he only tried a hundred. Among the 1024 rows of stones, there is also just one that shows the mistake, but with the stones, they were trying every row there is.
+Ben wants to know why he did not see this with his pumpkins. Cora works out that this step only matters if the five heaviest pumpkins are in the first five places. This is the case for one order in 252, and he only tried a hundred. Among the 1024 rows of stones, there is also just one that shows the mistake, but with the stones, they were trying every row there is.
 
 She reconnects the cable, and they start again from the first row. At a quarter to twelve, they finish the last one without a single mistake. Now they know that the machine can sort pumpkins, roses, and things that nobody has seen before, and the Clerk puts his stamp on it.
 
@@ -117,9 +117,9 @@ Ben still has his ten pumpkins with him, and he puts them into the second machin
   <figcaption>Figure 5: The second machine. With stones, it never makes a mistake</figcaption>
 </figure>
 
-Cleo opens the cover and finds a scale in the floor of the machine. If a box weighs exactly 7 kilos, it is taken out of the row and put at the end. "I have tested it for hours, and it was always right," says the Skeptic. "Neither a stone nor nothing weighs 7 kilos. You could test it like this until the next harvest."
+Cora opens the cover and finds a scale in the floor of the machine. If a box weighs exactly 7 kilos, it is taken out of the row and put at the end. "I have tested it for hours, and it was always right," says the Skeptic. "Neither a stone nor nothing weighs 7 kilos. You could test it like this until the next harvest."
 
-Then the test is worth nothing, says Ben, and he looks at the first machine, because there might be something in it as well. Cleo is worried about something else. According to Ada's argument, a machine that makes a mistake with pumpkins also makes a mistake with stones, and nobody has found anything wrong with this argument. If it is right, the second machine cannot exist, but it is standing in front of them.
+Then the test is worth nothing, says Ben, and he looks at the first machine, because there might be something in it as well. Cora is worried about something else. According to Ada's argument, a machine that makes a mistake with pumpkins also makes a mistake with stones, and nobody has found anything wrong with this argument. If it is right, the second machine cannot exist, but it is standing in front of them.
 
 Ada goes through her argument again, and after each sentence, she asks whether it is true for the second machine. "The machine does not know what $$A$$ is, and the judge is the only thing that it can use." She stops there, because the first sentence is already wrong. The second machine has a scale of its own, and with this scale, it can tell a pumpkin of 7 kilos from a stone. It takes the pumpkin out of the row and leaves the stone in its place. Her argument only holds for a machine that does not look into the boxes, and the stones cannot tell them whether a machine does.
 
@@ -131,7 +131,7 @@ $$\begin{aligned}\mathsf{spare}:\;&(\mathsf{Pum}\times\mathsf{Pum}\to\mathsf{Pum
 
 According to this label, it is a machine for pumpkins, and it has to be tested with pumpkins. Ben has just done that, and the Clerk puts his stamp back into the bag.
 
-Cleo compares this label with the one on the first machine. There, the Clerk was able to write a $$\forall$$ because none of the parts looks into the boxes, and this is exactly what the first sentence of Ada's argument says. The label tells them that the first machine does the same with stones as with pumpkins, and the 1024 rows tell them that it makes no mistake with stones. Only the two together show that it can sort everything.
+Cora compares this label with the one on the first machine. There, the Clerk was able to write a $$\forall$$ because none of the parts looks into the boxes, and this is exactly what the first sentence of Ada's argument says. The label tells them that the first machine does the same with stones as with pumpkins, and the 1024 rows tell them that it makes no mistake with stones. Only the two together show that it can sort everything.
 
 The Skeptic would still like to have a $$\forall$$ on his machine. The Clerk looks it up in his book, and there is a way. If the machine needs the weight of an $$A$$, then a scale for $$A$$ has to be handed to it from outside, just like the judge. The label is then
 
@@ -149,7 +149,7 @@ Ben would like to see an example. Ada writes down the label of a machine that ha
 
 $$\mathsf{move}:\;\forall A.\;A^{10}\to A^{10}$$
 
-Cleo can say at once what this machine cannot do, although she has never seen it. It cannot sort, because nobody tells it which of two things is better. Nor can it put anything new into the boxes, since it does not know what $$A$$ is, and the only things of type $$A$$ that it has are the ten that it was given. All that is left for it to decide is which of them goes where. It can exchange neighbors, for example, or turn the whole row around. If it can make copies, it can even give back the first thing ten times.
+Cora can say at once what this machine cannot do, although she has never seen it. It cannot sort, because nobody tells it which of two things is better. Nor can it put anything new into the boxes, since it does not know what $$A$$ is, and the only things of type $$A$$ that it has are the ten that it was given. All that is left for it to decide is which of them goes where. It can exchange neighbors, for example, or turn the whole row around. If it can make copies, it can even give back the first thing ten times.
 
 Ben asks whether it could turn a row of pumpkins around and leave a row of roses as it is. Ada says that it cannot, and that a single test is enough to find out what it does with every row. All they have to do is put in ten slips of paper with the numbers from 1 to 10. Suppose that the slip with the number 2 comes out in the first place (Figure 6). Now take any other row, and let $$h$$ be the function that replaces each number by the thing that has this number in the row. Since this machine has no judge, there is no condition to check, and the rule says that it makes no difference whether the slips are replaced after the machine or before it:
 
@@ -162,7 +162,7 @@ On the left side, the slip with the number 2 is replaced by the second thing of 
   <figcaption>Figure 6: The numbers on the slips show what the machine does with every other row</figcaption>
 </figure>
 
-This means that they can even count these machines, says Cleo. For each of the ten places, there are ten things to choose from, so there are exactly $$10^{10}$$ things that a machine with this label can do. Two such machines may be built in very different ways, but if the slips come out in the same order, they do the same with every other row too.
+This means that they can even count these machines, says Cora. For each of the ten places, there are ten things to choose from, so there are exactly $$10^{10}$$ things that a machine with this label can do. Two such machines may be built in very different ways, but if the slips come out in the same order, they do the same with every other row too.
 
 Ben asks why they needed 1024 tests for $$\mathsf{sort}$$ if a single one is enough here. The reason is the judge, says Ada. With a judge, what the machine does can depend on what is in the boxes. The more a machine is given, the more it can do, and the less its label says about it. The label of the second machine says almost nothing about what it does, because this machine may use everything there is to know about pumpkins.
 

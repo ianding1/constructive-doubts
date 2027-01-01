@@ -12,11 +12,11 @@ short_title: "Cubical Type Theory"
 ---
 *This is the sequel to [Part 1, on proofs of equality and the univalence axiom]({% post_url 2026-12-25-type-theory-1-equality-and-univalence %}).*
 
-At the end of the last discussion, Cleo's transporter had stopped and refused to move.
+At the end of the last discussion, Cora's transporter had stopped and refused to move.
 
 Here is a short review. In type theory, "$$x$$ is equal to $$y$$" is a type $$x=y$$, and its elements are the proofs of the equality. With such a proof we can run a transporter, which replaces $$x$$ by $$y$$ inside a type. There is only one case inside the transporter: if the proof put in is $$\mathsf{refl}$$, which says that everything is equal to itself, then send everything out unchanged.
 
-Later, Cleo proposed a new rule. The square $$\square$$ and the triangle $$\triangle$$ each have a red element and a blue element. She built a pair of functions $$e$$ that converts between them, and proposed that such a pair should give a proof that the two types are equal, $$\mathsf{ua}(e):\square=\triangle$$. The rule is very useful and does not lead to a contradiction, but the transporter does not recognize $$\mathsf{ua}(e)$$, and stops as soon as it is put in. The Clerk can accept what the result of the move should be, but he has no way of computing it.
+Later, Cora proposed a new rule. The square $$\square$$ and the triangle $$\triangle$$ each have a red element and a blue element. She built a pair of functions $$e$$ that converts between them, and proposed that such a pair should give a proof that the two types are equal, $$\mathsf{ua}(e):\square=\triangle$$. The rule is very useful and does not lead to a contradiction, but the transporter does not recognize $$\mathsf{ua}(e)$$, and stops as soon as it is put in. The Clerk can accept what the result of the move should be, but he has no way of computing it.
 
 After a break, the friends return to the table with a new claim:
 
@@ -24,22 +24,22 @@ After a break, the friends return to the table with a new claim:
 
 Everything works as it did before. The friends actually have to build the machine, the Skeptic looks for what is wrong with it, and the Clerk checks by the rules and never uses his own judgment. The Skeptic has also prepared two tests, both of them left over from last time:
 
-- **Test one**: take Cleo's machine for joining triangles, move it over to squares, put in some real blocks, and see whether it joins them.
+- **Test one**: take Cora's machine for joining triangles, move it over to squares, put in some real blocks, and see whether it joins them.
 - **Test two**: send a red square out and back again, using $$\mathsf{ua}(e)$$ on the way there and the color-changing $$\mathsf{ua}(e')$$ on the way back, and see whether the Clerk can compute by himself that it has turned blue.
 
 <!--more-->
 
 ## More and more patches
 
-Cleo goes first, and her method is direct. She adds a case to the transporter: when it meets $$\mathsf{ua}(e)$$, it converts with $$e$$. She puts in a red square, the machine uses $$e$$ to turn it into a red triangle, and the triangle comes out.
+Cora goes first, and her method is direct. She adds a case to the transporter: when it meets $$\mathsf{ua}(e)$$, it converts with $$e$$. She puts in a red square, the machine uses $$e$$ to turn it into a red triangle, and the triangle comes out.
 
-The Skeptic nods and puts in a row of squares. The machine stops again, because $$e$$ can convert only a single square and does not know what to do with a row. Cleo quickly adds another case: for a row, convert each block in it.
+The Skeptic nods and puts in a row of squares. The machine stops again, because $$e$$ can convert only a single square and does not know what to do with a row. Cora quickly adds another case: for a row, convert each block in it.
 
-The Skeptic puts in a joining machine. Cleo thinks for a while and adds yet another case: for a machine, first convert whatever goes in, then run the original machine, and then convert the result back.
+The Skeptic puts in a joining machine. Cora thinks for a while and adds yet another case: for a machine, first convert whatever goes in, then run the original machine, and then convert the result back.
 
 The Skeptic asks how long she plans to go on adding patches.
 
-Cleo is ready to add more, but Ada stops her. She has been comparing the patches, and she has noticed a pattern. They were written for $$\mathsf{ua}(e)$$, but what they describe is really the **structure of the type**, which has little to do with $$\mathsf{ua}(e)$$. Whatever we use for the move, moving a row always means moving each of its members, moving a pair always means moving both parts, and moving a machine always means moving backward at the input and forward at the output (Figure 1). There are only finitely many ways to build types, so this list of rules can be completed. And once the rules are written into the machine, nothing has to be done by hand again.
+Cora is ready to add more, but Ada stops her. She has been comparing the patches, and she has noticed a pattern. They were written for $$\mathsf{ua}(e)$$, but what they describe is really the **structure of the type**, which has little to do with $$\mathsf{ua}(e)$$. Whatever we use for the move, moving a row always means moving each of its members, moving a pair always means moving both parts, and moving a machine always means moving backward at the input and forward at the output (Figure 1). There are only finitely many ways to build types, so this list of rules can be completed. And once the rules are written into the machine, nothing has to be done by hand again.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-2/1.png" alt="Figure 1: Moving according to the structure of the type" loading="lazy">
@@ -90,7 +90,7 @@ The last one is joining. Given proofs of $$x=y$$ and $$y=z$$, how do we get a pr
 
 Seeing that Ben is stuck, the Skeptic turns to another question, one that he already wanted to ask last time. By induction it was proved that $$a+b=b+a$$ whatever $$a$$ and $$b$$ are. Then consider the machine that computes $$a+b$$ from $$a$$ and $$b$$, and the machine that computes $$b+a$$. Are these **two machines themselves** equal?
 
-Of course they are, says Cleo. Whatever goes in, the results are equal. She hands in $$\mathsf{refl}$$ as the proof, and the Clerk sends it back immediately, because the two machines are written differently.
+Of course they are, says Cora. Whatever goes in, the results are equal. She hands in $$\mathsf{refl}$$ as the proof, and the Clerk sends it back immediately, because the two machines are written differently.
 
 She then brings out the machine that came from the induction, which takes any $$a$$ and $$b$$ and hands over a proof of $$a+b=b+a$$. The Skeptic shakes his head. This machine has to receive $$a$$ and $$b$$ first, and only then can it show that two **results** are equal. His question is whether the two **machines** are equal before anything has been put in. Under last time's rules, there really was no way to get from the first to the second.
 
@@ -121,7 +121,7 @@ Ben says that if the question is whether the two pieces of code are the same, th
 
 ## A transporter with a single input
 
-Now that proofs have sliders, the transporter has to be rebuilt as well. Cleo wants to start immediately, but Ada asks her to wait until the rules have been written down clearly.
+Now that proofs have sliders, the transporter has to be rebuilt as well. Cora wants to start immediately, but Ada asks her to wait until the rules have been written down clearly.
 
 The old transporter had two inputs, one for the type with a blank and one for the proof of the equality. Ada says that since a proof is now $$p(i)$$, we may as well put it straight into the blank. For example, suppose the type with a blank is "a row of $$\underline{\quad}$$", written $$\mathsf{Row}_{\underline{\quad}}$$, and the proof is $$p:\square=\triangle$$. Filling it in gives $$\mathsf{Row}_{p(i)}$$. When the slider is at $$0$$ this is a row of squares, and when it is at $$1$$ it is a row of triangles. In this way the two inputs become one. All that goes in is a **type with a slider**, $$A(i)$$, and what the transporter makes from it is a machine of type $$A(0)\to A(1)$$ (Figure 5).
 
@@ -141,7 +141,7 @@ A square does not vary with the slider, so its elements always remain themselves
 
 At the machine, the Skeptic interrupts. Suppose the type is $$B(i)\to C(i)$$. Then the original machine has the type $$B(0)\to C(0)$$, and the transporter has to turn it into a new machine of type $$B(1)\to C(1)$$. What is put into the new machine is an element of $$B(1)$$, but the original machine accepts only elements of $$B(0)$$. How can it run? Ada says that here the sliding takes a detour. First, what was put in slides backward along $$B(i)$$ to the $$0$$ end. There the original machine runs. Then the result slides along $$C(i)$$ to the $$1$$ end and is sent out. The slider can be pushed in either direction, so sliding backward uses the same transporter.
 
-With these rules, Cleo soon has the machine built. She announces that from beginning to end this machine never asks which kind of proof was put in, so the complaint about endless patches no longer applies.
+With these rules, Cora soon has the machine built. She announces that from beginning to end this machine never asks which kind of proof was put in, so the complaint about endless patches no longer applies.
 
 The Skeptic disagrees. In his view the difficulty has only been moved to another place. The proof has been put into the type. If there are countless forms of proof, are there not just as many forms of $$A(i)$$?
 
@@ -210,7 +210,7 @@ The Skeptic goes on to a pair, then a machine, and finally a proof of an equalit
 
 ## Two question marks left
 
-Cleo cannot help asking: weren't we building a transporter? Why have we spent so long filling in edges?
+Cora cannot help asking: weren't we building a transporter? Why have we spent so long filling in edges?
 
 Ada draws a picture of the whole thing (Figure 10). What they want to understand has always been **how the transporter works**. The old transporter only looked at whether the proof was $$\mathsf{refl}$$. The new one looks at the structure of the type, and each kind of type specifies how it is to be moved. Only equality is special, because moving it requires filling, so each kind of type also specifies how it is to be filled. The whole machine therefore has two layers, with transport above and filling below. In the past, to define a type, we only had to say what its elements are. Now we also have to say how to move things along it and how to fill edges in it. As long as every type explains these things clearly, the machine will never stop halfway.
 
@@ -226,9 +226,9 @@ The Skeptic points at the picture and says that there is still a question mark i
   <figcaption>Figure 11: The corners change from elements to types</figcaption>
 </figure>
 
-Cleo says that in that case they can fill in an edge just as before. The Skeptic asks her to consider this. When the corners hold numbers, pushing the slider to the middle of the fourth edge gives a number. Now the corners hold types, so in the middle there should also be a type. What type is it? What are its elements, and how do we move things along it?
+Cora says that in that case they can fill in an edge just as before. The Skeptic asks her to consider this. When the corners hold numbers, pushing the slider to the middle of the fourth edge gives a number. Now the corners hold types, so in the middle there should also be a type. What type is it? What are its elements, and how do we move things along it?
 
-Cleo has no answer.
+Cora has no answer.
 
 ## The fourth edge is a type
 
@@ -241,22 +241,22 @@ Ada first draws the general situation (Figure 12, middle), in which $$A$$, $$B$$
 
 She suggests answering the question about moving first, because a method is already at hand. To get from $$A$$ to $$C$$, there is no need to go along the fourth edge itself. We can go around: down the left edge, along the bottom, and up the right edge. They are connected end to end, they arrive at the same place $$C$$, and the machine already knows how to handle all three.
 
-At this point something occurs to Cleo. On the way around, she says, the left and right edges are used for only one thing, which is to convert elements from one end to the other. In that case, they do not have to be proofs of equalities. **A pair of conversion functions will do just as well**, as long as it comes with a proof that going there and back changes nothing. And her $$e$$ is exactly such a pair of functions.
+At this point something occurs to Cora. On the way around, she says, the left and right edges are used for only one thing, which is to convert elements from one end to the other. In that case, they do not have to be proofs of equalities. **A pair of conversion functions will do just as well**, as long as it comes with a proof that going there and back changes nothing. And her $$e$$ is exactly such a pair of functions.
 
 She replaces the three edges in the picture (Figure 12, right). On the left she puts $$e$$, going from $$\square$$ to $$\triangle$$. The bottom edge stays fixed at $$\triangle$$, and the right edge also stays fixed at $$\triangle$$. The fourth edge that is filled in then has the square at one end and the triangle at the other, and this is exactly the $$\mathsf{ua}(e)$$ that she has wanted all along.
 
 The Skeptic can finally ask the question that interests him most: **in the middle, is it a square or a triangle?**
 
-Cleo redraws the picture. She treats the bottom edge as a **backing**, and the left and right edges as things attached to its two ends (Figure 13, top). The backing is a triangle from one end to the other. At the $$0$$ end a square is attached, and $$e$$ says which triangle on the backing each square corresponds to. At the $$1$$ end the triangle itself is attached, and the correspondence is to stay fixed. When the slider is pushed to an end, what we see is the type attached there, so it is $$\square$$ at $$0$$ and $$\triangle$$ at $$1$$. When the slider is in the middle, it is neither a square nor a triangle, but a new kind of type, called a **glue type**.
+Cora redraws the picture. She treats the bottom edge as a **backing**, and the left and right edges as things attached to its two ends (Figure 13, top). The backing is a triangle from one end to the other. At the $$0$$ end a square is attached, and $$e$$ says which triangle on the backing each square corresponds to. At the $$1$$ end the triangle itself is attached, and the correspondence is to stay fixed. When the slider is pushed to an end, what we see is the type attached there, so it is $$\square$$ at $$0$$ and $$\triangle$$ at $$1$$. When the slider is in the middle, it is neither a square nor a triangle, but a new kind of type, called a **glue type**.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-2/13.png" alt="Figure 13: A glue type, and moving along it" loading="lazy">
   <figcaption>Figure 13: A glue type, and moving along it</figcaption>
 </figure>
 
-The Clerk reminds her that to define a new type, she has to say what its elements are. Cleo says that an element has two parts. One is a triangle on the backing. The other is an agreement about what should be handed over at each end if the slider is pushed there, and what is handed over must correspond to the triangle on the backing. For example, a red triangle on the backing, with the agreement to hand over a red square at $$0$$ and a red triangle at $$1$$, is one element. The Clerk checks this item by item and writes it into his book.
+The Clerk reminds her that to define a new type, she has to say what its elements are. Cora says that an element has two parts. One is a triangle on the backing. The other is an agreement about what should be handed over at each end if the slider is pushed there, and what is handed over must correspond to the triangle on the backing. For example, a red triangle on the backing, with the agreement to hand over a red square at $$0$$ and a red triangle at $$1$$, is one element. The Clerk checks this item by item and writes it into his book.
 
-The Skeptic still wants to see it for himself. He places a red square at the $$0$$ end and asks Cleo to move it to $$1$$ (Figure 13, bottom):
+The Skeptic still wants to see it for himself. He places a red square at the $$0$$ end and asks Cora to move it to $$1$$ (Figure 13, bottom):
 
 1. Go down the left edge, using $$e$$ to find the corresponding element on the backing, which is a red triangle.
 2. Go along the bottom. The backing does not vary with the slider, so the red triangle reaches the other end unchanged.
@@ -264,17 +264,17 @@ The Skeptic still wants to see it for himself. He places a red square at the $$0
 
 Altogether, this is exactly one conversion by $$e$$. In the other direction, from $$1$$ back to $$0$$, the last step goes from the backing up to the square, and for that we use the function in $$e$$ that converts back.
 
-Cleo looks at it for a long time. Then she says, delighted, that this is just her very first patch: when it meets $$\mathsf{ua}(e)$$, it converts with $$e$$. The result is the same, says Ada, but now they know where it comes from. Before, they only said that there is a proof called $$\mathsf{ua}(e)$$, and never said what it is, so naturally the transporter did not know where to begin. Now they know that it is an edge filled in by means of $$e$$, and the machine can work out what to do without any patch.
+Cora looks at it for a long time. Then she says, delighted, that this is just her very first patch: when it meets $$\mathsf{ua}(e)$$, it converts with $$e$$. The result is the same, says Ada, but now they know where it comes from. Before, they only said that there is a proof called $$\mathsf{ua}(e)$$, and never said what it is, so naturally the transporter did not know where to begin. Now they know that it is an edge filled in by means of $$e$$, and the machine can work out what to do without any patch.
 
 ## The machine runs
 
 Both question marks in the picture now have answers. When the corners hold types, what is filled in is a type like the glue type, and to move things along it, we go around by the other three edges. The Clerk writes these into his book, and the Skeptic brings out the two tests that he prepared long ago.
 
-The first test is joining squares. The type of Cleo's original joining machine is
+The first test is joining squares. The type of Cora's original joining machine is
 
 $$\mathsf{Row}_\triangle\to\mathsf{Row}_\triangle\to\mathsf{Row}_\triangle,$$
 
-that is, it takes in two rows of triangles and sends out one row of triangles (leaving out the numbers, to keep things simple). Replace every triangle in it by $$\mathsf{ua}(e)$$, with the slider pushed the other way, and we get a type that goes from triangles to squares. Cleo puts her joining machine into the transporter, and what comes out should be a machine that joins squares.
+that is, it takes in two rows of triangles and sends out one row of triangles (leaving out the numbers, to keep things simple). Replace every triangle in it by $$\mathsf{ua}(e)$$, with the slider pushed the other way, and we get a type that goes from triangles to squares. Cora puts her joining machine into the transporter, and what comes out should be a machine that joins squares.
 
 The Skeptic puts in the same things as last time, two red squares on one side and a blue square on the other. Last time, this is where the machine stopped. Everyone watches the Clerk as he computes, step by step (Figure 14):
 
@@ -305,7 +305,7 @@ The Clerk announces the result, and it is blue.
 
 The Skeptic seizes on this at once. When they were filling edges, he says, the friends themselves told him that red is equal only to red. Now red has gone out and come back as blue. Is that not a contradiction?
 
-Cleo asks him to look at the picture again. The edges in it connect types. What they say is that $$\square$$ is equal to $$\square$$, not that red is equal to blue. When we go all the way around, the type returns to $$\square$$, but its two elements have changed places. Red has become blue, and blue has become red. The Skeptic studies the two crossed lines carefully, and says no more about it.
+Cora asks him to look at the picture again. The edges in it connect types. What they say is that $$\square$$ is equal to $$\square$$, not that red is equal to blue. When we go all the way around, the type returns to $$\square$$, but its two elements have changed places. Red has become blue, and blue has become red. The Skeptic studies the two crossed lines carefully, and says no more about it.
 
 ## The band really shrinks
 

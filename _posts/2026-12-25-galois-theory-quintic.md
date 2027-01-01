@@ -7,7 +7,7 @@ date: 2026-12-25 00:01:00 -0800
 tags: [algebra]
 featured: true
 ---
-A quadratic equation has a formula for its roots. So do cubic and quartic equations, and all of these formulas use only addition, subtraction, multiplication, division and the taking of roots. Three friends, Ada, Ben and Cleo, have been discussing this, and they have agreed on a claim:
+A quadratic equation has a formula for its roots. So do cubic and quartic equations, and all of these formulas use only addition, subtraction, multiplication, division and the taking of roots. Three friends, Ada, Ben and Cora, have been discussing this, and they have agreed on a claim:
 
 > For any equation with rational coefficients, the roots can be written down starting from the rational numbers, using only addition, subtraction, multiplication, division and roots.
 
@@ -38,15 +38,15 @@ For the first game, the Skeptic chooses
 
 $$x^4-4=0.$$
 
-Its four roots are $$\sqrt2$$, $$-\sqrt2$$, $$\sqrt2\,i$$ and $$-\sqrt2\,i$$, hidden behind red, blue, green and orange blocks. Since $$\sqrt2$$ is not rational, it is not in the bag, and it cannot be used in a question directly. Cleo thinks for a moment and asks:
+Its four roots are $$\sqrt2$$, $$-\sqrt2$$, $$\sqrt2\,i$$ and $$-\sqrt2\,i$$, hidden behind red, blue, green and orange blocks. Since $$\sqrt2$$ is not rational, it is not in the bag, and it cannot be used in a question directly. Cora thinks for a moment and asks:
 
 $${\textcolor{red}{\blacksquare}}^2=2\ ?$$
 
-True, says the Clerk. Cleo announces at once that the red block is $$\sqrt2$$.
+True, says the Clerk. Cora announces at once that the red block is $$\sqrt2$$.
 
-The Skeptic now swaps the numbers behind the red and blue blocks, and asks the Clerk to check the same question again. The Clerk checks and says that it is still true. If the number behind the red block had been $$-\sqrt2$$, Cleo would have received exactly the same answer. So how can she be sure that it is $$\sqrt2$$?
+The Skeptic now swaps the numbers behind the red and blue blocks, and asks the Clerk to check the same question again. The Clerk checks and says that it is still true. If the number behind the red block had been $$-\sqrt2$$, Cora would have received exactly the same answer. So how can she be sure that it is $$\sqrt2$$?
 
-Cleo asks a few more questions: whether red plus blue is $$0$$, and whether red times blue is $$-2$$. Both are true, but after the Skeptic's swap, both are still true (Figure 2).
+Cora asks a few more questions: whether red plus blue is $$0$$, and whether red times blue is $$-2$$. Both are true, but after the Skeptic's swap, both are still true (Figure 2).
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/galois-theory-quintic/2.png" alt="Figure 2: The Skeptic swaps the numbers in the red and blue blocks" loading="lazy">
@@ -63,7 +63,7 @@ ways. Call each arrangement a possible **world**. There are 24 of them at first,
 
 $${\textcolor{red}{\blacksquare}}^2={\textcolor{blue}{\blacksquare}}^2=2,\qquad {\textcolor{green}{\blacksquare}}^2={\textcolor{orange}{\blacksquare}}^2=-2.$$
 
-So red and blue are $$\pm\sqrt2$$, green and orange are $$\pm\sqrt2\,i$$, and only 4 of the 24 worlds are left. Cleo wants to go on asking, but Ben thinks that no further question will help. All they really know about the four blocks is their sums and products:
+So red and blue are $$\pm\sqrt2$$, green and orange are $$\pm\sqrt2\,i$$, and only 4 of the 24 worlds are left. Cora wants to go on asking, but Ben thinks that no further question will help. All they really know about the four blocks is their sums and products:
 
 $$\begin{aligned}&{\textcolor{red}{\blacksquare}}+{\textcolor{blue}{\blacksquare}}=0,\quad {\textcolor{red}{\blacksquare}}\times{\textcolor{blue}{\blacksquare}}=-2,\\&{\textcolor{green}{\blacksquare}}+{\textcolor{orange}{\blacksquare}}=0,\quad {\textcolor{green}{\blacksquare}}\times{\textcolor{orange}{\blacksquare}}=2.\end{aligned}$$
 
@@ -84,7 +84,7 @@ $$x^3-3x+1=0.$$
 
 It has three real roots, $$2\cos40^\circ$$, $$2\cos80^\circ$$ and $$2\cos160^\circ$$, hidden behind red, blue and green blocks. There are 6 possible worlds.
 
-Cleo begins as before, asking whether the square of each block is equal to some rational number. The answer is always no. She asks about the sum and the product of the three blocks, and the Clerk says that the sum is $$0$$ and the product is $$-1$$, but these do not depend on the order, so no rearrangement affects them. The Skeptic concludes that the friends cannot rule out any of the 6 worlds, and that he can keep all 6 permutations.
+Cora begins as before, asking whether the square of each block is equal to some rational number. The answer is always no. She asks about the sum and the product of the three blocks, and the Clerk says that the sum is $$0$$ and the product is $$-1$$, but these do not depend on the order, so no rearrangement affects them. The Skeptic concludes that the friends cannot rule out any of the 6 worlds, and that he can keep all 6 permutations.
 
 Ben is in no hurry to ask anything, and first he does some calculation on paper. Among the angles $$40^\circ$$, $$80^\circ$$, $$160^\circ$$, each is twice the one before, and there is a double-angle formula for the cosine:
 
@@ -107,7 +107,7 @@ The Skeptic still has other permutations, however. He rotates the numbers in the
 
 ## The Skeptic's permutations
 
-Cleo is losing patience. Each time, the friends work hard to find a question, and the Skeptic answers it by producing yet another permutation. She asks him to say clearly which permutations he has and to hand all of them to the Clerk for checking.
+Cora is losing patience. Each time, the friends work hard to find a question, and the Skeptic answers it by producing yet another permutation. She asks him to say clearly which permutations he has and to hand all of them to the Clerk for checking.
 
 The Skeptic says there is no need to check them one by one. Take the first game, $$x^4-4=0$$. After the questions about squares, he needs the Clerk to check only two permutations:
 
@@ -166,7 +166,7 @@ $$1\times6=2\times3=6\times1.$$
 
 This is not a coincidence. As long as the added numbers can be calculated from the roots of the equation, whenever the degree is multiplied by some factor, the number of worlds is divided by the same factor. Each time the field is extended, the group loses a corresponding layer.
 
-Cleo feels that they are nearly finished. If adding numbers always makes the group smaller, then by adding more and more of them, they will sooner or later leave the Skeptic with no permutations at all.
+Cora feels that they are nearly finished. If adding numbers always makes the group smaller, then by adding more and more of them, they will sooner or later leave the Skeptic with no permutations at all.
 
 ## Only roots may be added
 
@@ -216,7 +216,7 @@ The Skeptic says that the roots of $$x^5=2$$ are already arranged on a dial, so 
 
 Ben thinks that if there is no dial, they can build one. His idea is to use the blocks to make an expression $$t$$ whose $$p$$-th power is equal to some number $$a$$ in the bag. Then in every world, the value of $$t$$ is one of the $$p$$-th roots of $$a$$. There are $$p$$ of these, and they are the marks on the dial, while $$t$$ is the hand. Once the friends add $$\sqrt[p]{a}$$ to the bag, they can ask which mark the hand points to.
 
-Cleo asks how such an expression could ever be found.
+Cora asks how such an expression could ever be found.
 
 Ben says that they should first decide how the hand ought to move. A dial does not have to separate all the worlds at once. It only has to divide them into $$p$$ equal groups, one for each mark, and tell the friends which group they are in. For example, the 6 worlds of $$x^3-3x+1=0$$ can first be divided into two groups of 3. Worlds in the same group differ by rotations, and worlds in different groups differ by swaps. The 3 worlds inside a group can be left for the next round.
 
@@ -244,7 +244,7 @@ The Skeptic asks them to demonstrate this on $$x^3-3x+1=0$$ once more, but this 
 
 There are 6 worlds at first, and the Skeptic has both rotations and swaps.
 
-**Round one: remove the swaps.** Cleo writes down an expression at random, $${\textcolor{red}{\blacksquare}}^2{\textcolor{blue}{\blacksquare}}$$. Ben says that it will do and continues from there. The rotations are left for the next round, so he applies them to this expression and adds the results to get $$z_1$$. Then he swaps red and blue in $$z_1$$ to get $$z_2$$:
+**Round one: remove the swaps.** Cora writes down an expression at random, $${\textcolor{red}{\blacksquare}}^2{\textcolor{blue}{\blacksquare}}$$. Ben says that it will do and continues from there. The rotations are left for the next round, so he applies them to this expression and adds the results to get $$z_1$$. Then he swaps red and blue in $$z_1$$ to get $$z_2$$:
 
 $$\begin{aligned}z_1&={\textcolor{red}{\blacksquare}}^2{\textcolor{blue}{\blacksquare}}+{\textcolor{blue}{\blacksquare}}^2{\textcolor{green}{\blacksquare}}+{\textcolor{green}{\blacksquare}}^2{\textcolor{red}{\blacksquare}},\\z_2&={\textcolor{blue}{\blacksquare}}^2{\textcolor{red}{\blacksquare}}+{\textcolor{red}{\blacksquare}}^2{\textcolor{green}{\blacksquare}}+{\textcolor{green}{\blacksquare}}^2{\textcolor{blue}{\blacksquare}}.\end{aligned}$$
 
@@ -283,7 +283,7 @@ $$24\to12\to4\to2\to1$$
 
 (Figure 9, top). So there is a formula for the quartic too.
 
-Cleo thinks the discussion is over. The way to build a dial is fixed, so for a quintic, they would start from 120 worlds and carry on in the same way. It might take a few more rounds, but in the end, 1 world would be left.
+Cora thinks the discussion is over. The way to build a dial is fixed, so for a quintic, they would start from 120 worlds and carry on in the same way. It might take a few more rounds, but in the end, 1 world would be left.
 
 The Skeptic asks a single question. What will they do if, in some round, the group has no cyclic layer that can be removed?
 
@@ -302,9 +302,9 @@ $$5\times4\times3\times2\times1=120$$
 
 permutations. This group is written $$S_5$$.
 
-Cleo says that they should remove the swaps first, as in round one of the cubic. Ben takes the differences between every two of the five roots and multiplies them all together, to get $$D$$. Swapping the numbers in any two blocks turns $$D$$ into $$-D$$, so by taking one square root and adding $$D$$ to the bag, they can remove half of the worlds, and 60 are left. The group is now written $$A_5$$.
+Cora says that they should remove the swaps first, as in round one of the cubic. Ben takes the differences between every two of the five roots and multiplies them all together, to get $$D$$. Swapping the numbers in any two blocks turns $$D$$ into $$-D$$, so by taking one square root and adding $$D$$ to the bag, they can remove half of the worlds, and 60 are left. The group is now written $$A_5$$.
 
-Cleo begins to look for the second dial. The Skeptic tells her that there is no point in looking. Whatever dial the friends build, they will make no further progress, and he needs only four moves to show it.
+Cora begins to look for the second dial. The Skeptic tells her that there is no point in looking. Whatever dial the friends build, they will make no further progress, and he needs only four moves to show it.
 
 Rotating the numbers in three blocks is called a **3-cycle**. We have already met this kind of permutation in the cubic. It does not change $$D$$, so the Skeptic can still use it after $$D$$ has been added. He chooses two 3-cycles:
 
@@ -328,7 +328,7 @@ $$m+n-m-n=0$$
 
 steps, and it is back at its original mark.
 
-Cleo says that if you do something and then undo it, of course you end up where you started.
+Cora says that if you do something and then undo it, of course you end up where you started.
 
 The Skeptic asks her to look again at the first world and the fifth world in Figure 10. The hand is indeed back where it was, but the numbers in the blocks are not. Red and orange have not changed, but the numbers in blue, green and purple have been rotated. So the four moves together are again a 3-cycle, and this 3-cycle does not move the hand at all.
 
@@ -338,7 +338,7 @@ Ada wants to know whether this is only a special case. The Skeptic says that it 
 
 The friends are not ready to give up.
 
-Cleo thinks of the roots of unity. In the game with $$x^5=2$$, before any hand was used, adding the root of unity $$\zeta$$ was enough to rule out some of the worlds. Could roots of unity help here as well?
+Cora thinks of the roots of unity. In the game with $$x^5=2$$, before any hand was used, adding the root of unity $$\zeta$$ was enough to rule out some of the worlds. Could roots of unity help here as well?
 
 The Skeptic answers that what roots of unity can distinguish is worlds with different spacings. The same expression is equal to $$\zeta$$ in one world, a spacing of 1 step, and to $$\zeta^2$$ in another, a spacing of 2 steps. If a permutation changes the spacing, it multiplies it by some factor, and like the number of steps of the hand, this factor is the same whichever world we start from. Suppose A multiplies the spacing by $$k$$ and B multiplies it by $$l$$. After the four moves the spacing has been multiplied by
 
@@ -346,7 +346,7 @@ $$k\times l\div k\div l=1,$$
 
 so it has not changed. Roots of unity cannot detect a 3-cycle either.
 
-Cleo tries again. If one is not enough, they can use many, because among dozens of roots of unity and radicals, one will surely work.
+Cora tries again. If one is not enough, they can use many, because among dozens of roots of unity and radicals, one will surely work.
 
 The Skeptic replies that after each one is added, none of the 60 worlds has been ruled out, and the 3-cycles are still undetectable, so the situation is exactly the same as before. For the next root of unity or radical, the same argument can be repeated word for word. However many are added, there will never be fewer than 60 worlds.
 
@@ -376,7 +376,7 @@ What carries a permutation back is **Dedekind's theorem**: if the five roots of 
 
 So the Skeptic's plan is to choose some primes, find a permutation in the arithmetic of remainders for each, carry them back to the original equation, and see whether they generate all 120. There is no special rule for choosing the primes, so he can simply try them in turn until the permutations found are enough. After a few trials, the Skeptic has settled on 2 and 5, which are enough for this equation and make the calculation simplest.
 
-Cleo finds this strange. A quintic has five roots, but there are only two remainders after dividing by 2, namely $$0$$ and $$1$$. How can five different roots fit?
+Cora finds this strange. A quintic has five roots, but there are only two remainders after dividing by 2, namely $$0$$ and $$1$$. How can five different roots fit?
 
 The Skeptic says that the roots do not have to be in the bag. In the first game, the bag held only rational numbers, and no rational number has a square equal to $$2$$, but the equation still had the root $$\sqrt2$$. It is a new number, introduced from outside the rationals. We declare that its square is $$2$$, and then let it join the rational numbers in arithmetic.
 
@@ -419,7 +419,7 @@ So the group of this equation really is $$S_5$$, and the Skeptic really has 120 
 
 The Clerk goes through the argument by the rules and finds nothing wrong. The friends cannot recognize the roots of this equation, so it has no solution in radicals, and the claim is false.
 
-Cleo would still like to know whether this means that the equation has no roots at all. The Skeptic says that it has five. One of them is a real number, approximately $$1.1673$$, and it can be calculated to as many digits as anyone wants. It just cannot be written down with arithmetic and radicals.
+Cora would still like to know whether this means that the equation has no roots at all. The Skeptic says that it has five. One of them is a real number, approximately $$1.1673$$, and it can be calculated to as many digits as anyone wants. It just cannot be written down with arithmetic and radicals.
 
 ## A quintic that can be solved
 
@@ -429,7 +429,7 @@ The Skeptic writes down another one:
 
 $$x^5+15x+12=0.$$
 
-Cleo takes one look and says that it is just like $$x^5-x-1=0$$. It has only a fifth-power term, a linear term and a constant, so surely it cannot be solved either.
+Cora takes one look and says that it is just like $$x^5-x-1=0$$. It has only a fifth-power term, a linear term and a constant, so surely it cannot be solved either.
 
 Ada thinks they should look at its group, not at its appearance. This time, they decide to work together: the Skeptic will find permutations that are in the group, and the friends will find permutations that are not.
 
@@ -443,7 +443,7 @@ Ben has to find a question that exposes as many permutations as possible. After 
 
 $$\begin{aligned}(&{\textcolor{red}{\blacksquare}}{\textcolor{blue}{\blacksquare}}+{\textcolor{blue}{\blacksquare}}{\textcolor{green}{\blacksquare}}+{\textcolor{green}{\blacksquare}}{\textcolor{orange}{\blacksquare}}\\&+{\textcolor{orange}{\blacksquare}}{\textcolor{purple}{\blacksquare}}+{\textcolor{purple}{\blacksquare}}{\textcolor{red}{\blacksquare}})^2=45\ ?\end{aligned}$$
 
-Cleo asks where the 45 comes from. Ben explains that when the five roots are placed in the blocks in different orders, the square on the left has only 6 possible values, and all of them can be calculated from the coefficients of the equation. Five of them are not rational, so they are not in the bag. Only 45 is rational and can be used in a question. The equation is true in exactly 20 of the 120 worlds. If the Clerk says that it is false, they can change the order of the colors and ask again, and some order will make it true.
+Cora asks where the 45 comes from. Ben explains that when the five roots are placed in the blocks in different orders, the square on the left has only 6 possible values, and all of them can be calculated from the coefficients of the equation. Five of them are not rational, so they are not in the bag. Only 45 is rational and can be used in a question. The equation is true in exactly 20 of the 120 worlds. If the Clerk says that it is false, they can change the order of the colors and ask again, and some order will make it true.
 
 So with rational numbers alone, at most 20 worlds are left. The Skeptic says that there are at least 20, and the friends say that there are at most 20. Together this means that the group has exactly 20 permutations.
 
@@ -463,7 +463,7 @@ $$20\to5\to1.$$
 
 So this quintic does have a solution in radicals.
 
-Cleo wants to see the root with her own eyes. Ben says that the method is the same as for the cubic, building one dial after another.
+Cora wants to see the root with her own eyes. Ben says that the method is the same as for the cubic, building one dial after another.
 
 He first adds a fifth root of unity $$\zeta$$, in order to remove the spacings. From $$\zeta$$ he can calculate $$\sqrt5$$, so the friends can ask whether the expression whose square is 45 is $$3\sqrt5$$ or $$-3\sqrt5$$, and the 20 worlds become 10. Then he takes a square root, adding $$\sqrt{10}$$, and 5 are left. Last, he takes a fifth root to remove the positions, and only 1 world remains. He writes out the result. One root of the equation is
 

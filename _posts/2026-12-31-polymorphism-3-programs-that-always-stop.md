@@ -14,7 +14,7 @@ On Tuesday of last week, one of the machines in the town hall got stuck. A woman
 
 Since then, there has been a new rule: only machines with a label may stand in the hall. The label says what a machine takes in and what it gives back, which is called its **type**, and the Clerk writes it only after examining every part. This morning, he has also written a notice for the entrance: "Every machine in this hall will stop."
 
-Before the notice goes up, the Skeptic reads it and asks the Clerk how many of the machines he has actually tried out, and on how many inputs. None, it turns out. The Clerk has only read their labels, but in all his years here, he has never seen a machine with a label run forever, and so he believes that it cannot happen. "On Monday of last week, you had never seen a machine get stuck," says the Skeptic, and he goes off to Cleo's workshop to build one with a label.
+Before the notice goes up, the Skeptic reads it and asks the Clerk how many of the machines he has actually tried out, and on how many inputs. None, it turns out. The Clerk has only read their labels, but in all his years here, he has never seen a machine with a label run forever, and so he believes that it cannot happen. "On Monday of last week, you had never seen a machine get stuck," says the Skeptic, and he goes off to Cora's workshop to build one with a label.
 
 <!--more-->
 
@@ -24,7 +24,7 @@ That afternoon, he comes back with a small machine that he calls $$S$$. It takes
 
 $$S(x)=x(x).$$
 
-If $$S$$ is given $$S$$, it has to feed $$S$$ to $$S$$, which puts it right back where it started. He demonstrates this to the others, and the machine runs until Cleo pulls the plug.
+If $$S$$ is given $$S$$, it has to feed $$S$$ to $$S$$, which puts it right back where it started. He demonstrates this to the others, and the machine runs until Cora pulls the plug.
 
 The Clerk wants to know what label such a machine should have. At first, there does not seem to be one. If $$x$$ takes things of type $$A$$, then its own type is $$A\to B$$, so it can only be fed to itself if $$A$$ and $$A\to B$$ are the same type. But the Skeptic knows that some labels contain the sign $$\forall$$, which means "for every". A machine of type
 
@@ -34,7 +34,7 @@ takes a thing of any type $$A$$ and gives back a thing of the same type. [It has
 
 $$S:\;(\forall A.\,A\to A)\to(\forall A.\,A\to A).$$
 
-The Skeptic is about to feed $$S$$ to $$S$$ again when the Clerk puts his hand over the opening. This machine accepts things of type $$\forall A.\,A\to A$$, and that is not what its own label says. Cleo looks for an input that is allowed, and she finds the machine $$\mathsf{id}$$, which gives everything back unchanged. $$S$$ feeds $$\mathsf{id}$$ to $$\mathsf{id}$$, out comes $$\mathsf{id}$$, and everything stops (Figure 1).
+The Skeptic is about to feed $$S$$ to $$S$$ again when the Clerk puts his hand over the opening. This machine accepts things of type $$\forall A.\,A\to A$$, and that is not what its own label says. Cora looks for an input that is allowed, and she finds the machine $$\mathsf{id}$$, which gives everything back unchanged. $$S$$ feeds $$\mathsf{id}$$ to $$\mathsf{id}$$, out comes $$\mathsf{id}$$, and everything stops (Figure 1).
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/polymorphism-3/1.png" alt="Figure 1: If S receives itself, it never stops, but its label does not allow this. If it receives id, it stops" loading="lazy">
@@ -45,11 +45,11 @@ The Clerk reaches for his notice, but the Skeptic is not finished. One machine h
 
 ## How can we know which machines stop?
 
-Ben thinks that this is easy. Machines are assembled from smaller parts, and if every part stops, the whole machine must stop too. But Cleo points at $$S$$. Switched on without an input, it has nothing to do and simply stands still. What they saw this afternoon was made of two such parts, $$S$$ and another $$S$$. Each of them stands still on its own, yet together they run forever. Knowing what a part does by itself is not enough to know what it does in combination with others.
+Ben thinks that this is easy. Machines are assembled from smaller parts, and if every part stops, the whole machine must stop too. But Cora points at $$S$$. Switched on without an input, it has nothing to do and simply stands still. What they saw this afternoon was made of two such parts, $$S$$ and another $$S$$. Each of them stands still on its own, yet together they run forever. Knowing what a part does by itself is not enough to know what it does in combination with others.
 
-There are infinitely many labels, far too many for Cleo to think about all at once. Her plan is to start with a small collection of machines that are certain to stop, and then to extend it one type at a time until it contains every machine with a label. She calls the machines in this collection **good**.
+There are infinitely many labels, far too many for Cora to think about all at once. Her plan is to start with a small collection of machines that are certain to stop, and then to extend it one type at a time until it contains every machine with a label. She calls the machines in this collection **good**.
 
-She starts with the type $$\mathbb N$$. A machine of this type takes no input, and it is good if it stops and shows a number. Next comes $$\mathbb N\to\mathbb N$$. Without an input, such a machine stands still, but so did $$S$$, and so Cleo also asks what happens once it gets one. The machine is good only if it shows a number for every number that it is given.
+She starts with the type $$\mathbb N$$. A machine of this type takes no input, and it is good if it stops and shows a number. Next comes $$\mathbb N\to\mathbb N$$. Without an input, such a machine stands still, but so did $$S$$, and so Cora also asks what happens once it gets one. The machine is good only if it shows a number for every number that it is given.
 
 Larger types work the same way. Suppose she already knows which machines of types $$A$$ and $$B$$ are good. Then a machine of type $$A\to B$$ is good if it stands still without an input, and if it turns every good input into a good result. After $$\mathbb N\to\mathbb N$$, for example, she can move on to $$(\mathbb N\to\mathbb N)\to\mathbb N$$, since its inputs are the machines that she has just dealt with (Figure 2). And when a good machine is given a good input, the result is good by definition, so nothing can go wrong when good machines are put together.
 
@@ -58,7 +58,7 @@ Larger types work the same way. Suppose she already knows which machines of type
   <figcaption>Figure 2: What it means to be good is explained for the small types first, and then for the larger ones</figcaption>
 </figure>
 
-"And what about the machines for every $$A$$?" asks the Skeptic. Cleo would call a machine of type $$\forall A.\,A\to A$$ good if it is good for each $$A$$. She begins with the numbers, where it has to turn numbers into numbers, and then goes on to $$\mathbb N\to\mathbb N$$ and to other types. But sooner or later, she has to take $$\forall A.\,A\to A$$ itself. To know which inputs are good there, she would already need the very definition that she is trying to give (Figure 3).
+"And what about the machines for every $$A$$?" asks the Skeptic. Cora would call a machine of type $$\forall A.\,A\to A$$ good if it is good for each $$A$$. She begins with the numbers, where it has to turn numbers into numbers, and then goes on to $$\mathbb N\to\mathbb N$$ and to other types. But sooner or later, she has to take $$\forall A.\,A\to A$$ itself. To know which inputs are good there, she would already need the very definition that she is trying to give (Figure 3).
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/polymorphism-3/3.png" alt="Figure 3: For the type with ∀, the explanation leads back to itself" loading="lazy">
@@ -71,7 +71,7 @@ Nor can she leave this case out. It is exactly the one that the Clerk needed for
 
 "You keep asking which type $$A$$ is," says Ada. "The machine doesn't know." All it does is take something in and give back something of the same kind. If the good things of type $$A$$ were replaced by some other collection $$C$$ of machines, it would never notice, and it would still have to turn things from $$C$$ into things from $$C$$. She suggests that they do not speak about types at all, and take any collection.
 
-Cleo worries that this goes too far. If somebody chooses a collection that contains the machine from the cellar, they can no longer prove that anything stops. So $$C$$ has to meet two conditions. The first is that every machine in $$C$$ stops. The second is needed because results do not appear all at once: if a machine turns into a machine from $$C$$ after one step, then it must have belonged to $$C$$ from the start. A collection with these two properties is called a **candidate**.
+Cora worries that this goes too far. If somebody chooses a collection that contains the machine from the cellar, they can no longer prove that anything stops. So $$C$$ has to meet two conditions. The first is that every machine in $$C$$ stops. The second is needed because results do not appear all at once: if a machine turns into a machine from $$C$$ after one step, then it must have belonged to $$C$$ from the start. A collection with these two properties is called a **candidate**.
 
 Now Ada can define the word without going in a circle. A machine of type $$\forall A.\,A\to A$$ is good if, for every candidate $$C$$, it turns machines from $$C$$ into machines from $$C$$ (Figure 4).
 
@@ -86,7 +86,7 @@ In fact, this is just what she needs for $$S$$. Let $$G$$ be the collection of a
 
 Now suppose that $$S$$ is given a machine $$x$$ from $$G$$. Since $$x$$ is good for every candidate, Ada may choose $$G$$ itself, which means that $$x$$ turns machines from $$G$$ into machines from $$G$$. But $$x$$ is one of those machines. So $$x(x)$$ is in $$G$$ too, and everything in $$G$$ stops. Whatever good input the Skeptic gives to $$S$$, it will always stop.
 
-The rest is work for the Clerk. He goes through the ways in which a machine with a label can be put together: a machine can be given an input, it can wait for an input and use it in its parts, and if there is a $$\forall$$ on its label, somebody can choose a type for $$A$$. In each case, Cleo shows him that good parts make a good machine. So every machine with a label is good, and every good machine stops. This is the method that Jean-Yves Girard found in order to prove this theorem. The Clerk walks to the entrance and puts up his notice.
+The rest is work for the Clerk. He goes through the ways in which a machine with a label can be put together: a machine can be given an input, it can wait for an input and use it in its parts, and if there is a $$\forall$$ on its label, somebody can choose a type for $$A$$. In each case, Cora shows him that good parts make a good machine. So every machine with a label is good, and every good machine stops. This is the method that Jean-Yves Girard found in order to prove this theorem. The Clerk walks to the entrance and puts up his notice.
 
 ## Does every machine that stops have a label?
 
@@ -98,7 +98,7 @@ This is what the new machine $$R$$ makes use of. It takes two numbers, $$n$$ and
 
 So $$R$$ alone can do what all machines of this type do, even the ones that nobody has built yet. Yesterday, they proved that all of these machines stop, and so $$R$$ always stops too. The Skeptic puts it in front of the Clerk and waits.
 
-The Clerk examines the parts, but he cannot find a label that fits. Ben thinks that they just have to keep looking, because a machine that always stops must have a label somewhere. Cleo, meanwhile, is wondering what she could build if $$R$$ did have one. She would take a number $$n$$, let $$R$$ run the machine with the plan $$n$$ on that same number $$n$$, and add 1 to the result:
+The Clerk examines the parts, but he cannot find a label that fits. Ben thinks that they just have to keep looking, because a machine that always stops must have a label somewhere. Cora, meanwhile, is wondering what she could build if $$R$$ did have one. She would take a number $$n$$, let $$R$$ run the machine with the plan $$n$$ on that same number $$n$$, and add 1 to the result:
 
 $$D(n)=R(n,n)+1.$$
 
@@ -117,13 +117,13 @@ For a machine that never stops, this need not be a contradiction. But $$D$$ has 
 
 ## Closing
 
-On Thursday, Theresa comes back. She reads the notice at the entrance, gives the two lists to a machine that Cleo has built for her, and sits down to wait. Like all the others in the hall, the machine has a label.
+On Thursday, Theresa comes back. She reads the notice at the entrance, gives the two lists to a machine that Cora has built for her, and sits down to wait. Like all the others in the hall, the machine has a label.
 
 When the town hall is about to close, it is still working. The Clerk tells Theresa not to worry: it has been proved that this machine will stop.
 
 "When?" asks Theresa.
 
-The Clerk bends down and reads the label. It says what the machine takes in and what it gives back, and nothing else. He looks at Cleo, but all she knows is what they have proved.
+The Clerk bends down and reads the label. It says what the machine takes in and what it gives back, and nothing else. He looks at Cora, but all she knows is what they have proved.
 
 "We all know now that it will stop," says the Skeptic. "It could be in a minute, or when nobody in this room is alive any more, and the label would be the same."
 

@@ -50,19 +50,19 @@ The Skeptic turns to the Clerk and asks whether he can make sense of such a defi
   <figcaption>Figure 2: Pushing the slider of loop</figcaption>
 </figure>
 
-The Skeptic is still uneasy, because he remembers what happened the first time. Cleo added a new rule to type theory, and as a result the machine stopped. Will the same thing happen again? Ada answers that this time nothing has been added to the existing types. The square and the natural numbers are just as they were, and she has only defined a new type. Whether the machine stops depends on whether they can also explain clearly how the new type is used.
+The Skeptic is still uneasy, because he remembers what happened the first time. Cora added a new rule to type theory, and as a result the machine stopped. Will the same thing happen again? Ada answers that this time nothing has been added to the existing types. The square and the natural numbers are just as they were, and she has only defined a new type. Whether the machine stops depends on whether they can also explain clearly how the new type is used.
 
 ## Machines that start from the circle
 
-To use a type means to build a machine that takes in elements of the type and sends out some result. Cleo thinks that a machine that takes in $$\bigcirc$$ should be easy to build. $$\bigcirc$$ has only one element, $$\mathsf{base}$$, so it is enough to say what is sent out for $$\mathsf{base}$$. Suppose that it is $$a$$. She hands this machine to the Clerk, and he sends it back:
+To use a type means to build a machine that takes in elements of the type and sends out some result. Cora thinks that a machine that takes in $$\bigcirc$$ should be easy to build. $$\bigcirc$$ has only one element, $$\mathsf{base}$$, so it is enough to say what is sent out for $$\mathsf{base}$$. Suppose that it is $$a$$. She hands this machine to the Clerk, and he sends it back:
 
 ```
 error: Missing cases: m (loop i)
 ```
 
-The Clerk says that, as he noted a moment ago, $$\mathsf{loop}(i)$$ is an element of $$\bigcirc$$ too. The machine may receive it, and Cleo has not said what should be sent out in that case.
+The Clerk says that, as he noted a moment ago, $$\mathsf{loop}(i)$$ is an element of $$\bigcirc$$ too. The machine may receive it, and Cora has not said what should be sent out in that case.
 
-Ada suggests that Cleo look at how the earlier types work. The definition of the square has two elements, red and blue, so a machine must say what it sends out for red and what it sends out for blue. For the natural numbers we use induction. We say what is sent out for $$0$$, and then how to get from one result to the next when a bead is added. So **a machine must specify as many things as there are rules in the definition, and each thing has the same form as the rule it corresponds to**. The definition of the circle contains an element and a path, so what must be specified is also an element and a path (Figure 3).
+Ada suggests that Cora look at how the earlier types work. The definition of the square has two elements, red and blue, so a machine must say what it sends out for red and what it sends out for blue. For the natural numbers we use induction. We say what is sent out for $$0$$, and then how to get from one result to the next when a bead is added. So **a machine must specify as many things as there are rules in the definition, and each thing has the same form as the rule it corresponds to**. The definition of the circle contains an element and a path, so what must be specified is also an element and a path (Figure 3).
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-3/3.png" alt="Figure 3: The rules in a definition, and what a machine must specify" loading="lazy">
@@ -88,7 +88,7 @@ The Skeptic looks for a counterexample. He deliberately specifies a path from $$
 error: a != b of type A
 ```
 
-To show clearly what is wrong, Cleo draws it in another way, with the results of the machine **above** the circle. Over each position on the circle stands a post, which holds all the possible results, and whatever is sent out for that position is marked as a point on the post. As we go around the circle, these points form a line hanging above it. Ben's line starts from $$a$$, goes around once, and meets its own beginning (Figure 5, left). The Skeptic's line goes around once and ends at $$b$$, and does not meet its beginning (Figure 5, right). For the same $$\mathsf{base}$$, his machine would have to send out both $$a$$ and $$b$$, which is a contradiction.
+To show clearly what is wrong, Cora draws it in another way, with the results of the machine **above** the circle. Over each position on the circle stands a post, which holds all the possible results, and whatever is sent out for that position is marked as a point on the post. As we go around the circle, these points form a line hanging above it. Ben's line starts from $$a$$, goes around once, and meets its own beginning (Figure 5, left). The Skeptic's line goes around once and ends at $$b$$, and does not meet its beginning (Figure 5, right). For the same $$\mathsf{base}$$, his machine would have to send out both $$a$$ and $$b$$, which is a contradiction.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-3/5.png" alt="Figure 5: Drawing the results above the circle" loading="lazy">
@@ -99,7 +99,7 @@ So the Clerk writes the instructions into his book:
 
 > To build a machine of type $$\bigcirc\to A$$, give an element $$a:A$$ and a path $$l:a=a$$.
 
-Following this rule, Cleo builds another machine, whose type is $$\bigcirc\to\bigcirc$$. It receives a position on the circle and sends out another one, which moves in the opposite direction. For $$\mathsf{base}$$ it sends out $$\mathsf{base}$$, and for $$\mathsf{loop}(i)$$ it sends out $$\mathsf{loop}(\bar i)$$. While the received position travels one way around the circle, the position sent out travels the other way, and both return to the start at the same time (Figure 6). This time the Clerk does not send it back.
+Following this rule, Cora builds another machine, whose type is $$\bigcirc\to\bigcirc$$. It receives a position on the circle and sends out another one, which moves in the opposite direction. For $$\mathsf{base}$$ it sends out $$\mathsf{base}$$, and for $$\mathsf{loop}(i)$$ it sends out $$\mathsf{loop}(\bar i)$$. While the received position travels one way around the circle, the position sent out travels the other way, and both return to the start at the same time (Figure 6). This time the Clerk does not send it back.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-3/6.png" alt="Figure 6: A machine that goes the opposite way" loading="lazy">
@@ -112,7 +112,7 @@ They have the circle, and they know how to use it. The Skeptic reminds them that
 
 $$(\mathsf{loop}=\mathsf{refl})\to\bot.$$
 
-"Does that even need a proof?" asks Cleo. They are written differently, and the Clerk can see that for himself. The Skeptic replies that $$a+b$$ and $$b+a$$ are written differently too, and yet they are equal. The Clerk agrees. When two things are written differently, this only means that he cannot confirm by himself that they are equal, and not that they are different.
+"Does that even need a proof?" asks Cora. They are written differently, and the Clerk can see that for himself. The Skeptic replies that $$a+b$$ and $$b+a$$ are written differently too, and yet they are equal. The Clerk agrees. When two things are written differently, this only means that he cannot confirm by himself that they are equal, and not that they are different.
 
 To show that two things are equal, it is enough to produce a path that connects them. To show that they are not equal, there is no such ready-made method. Ben thinks for a while and proposes an indirect one.
 
@@ -142,9 +142,9 @@ Ben does not agree. It shows only that the square and the natural numbers are to
 
 ## Coloring the circle
 
-But where can such a place be found? Cleo says that the Skeptic mentioned it himself. It is the path from $$\square$$ back to $$\square$$ that they saw last time. It is an equality between types. Put a square into the transporter and move it once along this path, and red becomes blue and blue becomes red. Let us call this path $$s$$.
+But where can such a place be found? Cora says that the Skeptic mentioned it himself. It is the path from $$\square$$ back to $$\square$$ that they saw last time. It is an equality between types. Put a square into the transporter and move it once along this path, and red becomes blue and blue becomes red. Let us call this path $$s$$.
 
-So what the machine sends out should not be a color but a **type**. Types are themselves elements of a larger type, which is written $$\mathsf{Type}$$, and so a machine can send them out like anything else. Cleo builds a machine that starts from the circle and calls it $$\mathsf{Color}$$:
+So what the machine sends out should not be a color but a **type**. Types are themselves elements of a larger type, which is written $$\mathsf{Type}$$, and so a machine can send them out like anything else. Cora builds a machine that starts from the circle and calls it $$\mathsf{Color}$$:
 
 $$\mathsf{Color}:\bigcirc\to\mathsf{Type}.$$
 
@@ -162,7 +162,7 @@ In the earlier picture, the posts above all the positions were the same. Now the
 
 The Skeptic does not let this pass. Above $$\mathsf{base}$$ is the square $$\square$$. What type is above the other positions on the circle?
 
-Cleo has no answer ready, so Ada takes the question. There is no position on the circle such as "one third of the way around", she says. Apart from $$\mathsf{base}$$, the only thing that can be written is $$\mathsf{loop}(i)$$. So what the Skeptic is really asking is what kind of type $$s(i)$$ is. This was answered last time. In the middle of the slider there is a glue type, and its rule is as follows:
+Cora has no answer ready, so Ada takes the question. There is no position on the circle such as "one third of the way around", she says. Apart from $$\mathsf{base}$$, the only thing that can be written is $$\mathsf{loop}(i)$$. So what the Skeptic is really asking is what kind of type $$s(i)$$ is. This was answered last time. In the middle of the slider there is a glue type, and its rule is as follows:
 
 > Take a type as a backing, which stays the same from one end to the other. On top of it, a type may be attached at each of the two ends, $$0$$ and $$1$$. The requirement is that between an attached type and the backing there is a pair of conversion functions, and that going there and back changes nothing. When the slider is pushed to an end, what we see is the type attached at that end.
 
@@ -182,14 +182,14 @@ The Skeptic stares at the first of these for a long time. Should it count as red
 
 Ada says that there is no definite answer to this question. Seen from the $$0$$ end, it is a red square that has slid over. Seen from the $$1$$ end, it is a blue square that has slid over. When the red square drops onto the backing, it is a red triangle all the way across, and does not suddenly change color anywhere. The only difference is that at the other end, it is the blue square that is attached above it.
 
-Cleo draws the two elements above every position, and then joins the two ends of the circle together. Going around the circle once, red meets blue and blue meets red. So what lies above the circle is not two separate loops, but a single line that goes around twice before it meets its own beginning (Figure 11).
+Cora draws the two elements above every position, and then joins the two ends of the circle together. Going around the circle once, red meets blue and blue meets red. So what lies above the circle is not two separate loops, but a single line that goes around twice before it meets its own beginning (Figure 11).
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-3/11.png" alt="Figure 11: Above the circle is a line that closes up after two turns" loading="lazy">
   <figcaption>Figure 11: Above the circle is a line that closes up after two turns</figcaption>
 </figure>
 
-Cleo now has the thing that they were looking for. Given any path $$p$$ from $$\mathsf{base}$$ back to $$\mathsf{base}$$, put a red square above the starting point, move it along $$\mathsf{Color}(p(i))$$, and see what comes out at the end. She asks the Clerk to compute it (Figure 12):
+Cora now has the thing that they were looking for. Given any path $$p$$ from $$\mathsf{base}$$ back to $$\mathsf{base}$$, put a red square above the starting point, move it along $$\mathsf{Color}(p(i))$$, and see what comes out at the end. She asks the Clerk to compute it (Figure 12):
 
 - For $$\mathsf{refl}$$, we stay at $$\mathsf{base}$$ the whole time. What is above is always $$\square$$ and does not vary with the slider, so the square is sent out unchanged. The result is **red**.
 - For $$\mathsf{loop}$$, we move once along $$s$$. The result is **blue**.
@@ -216,11 +216,11 @@ Ben points out that the Skeptic has the argument the wrong way around. Different
 
 Then please find an action that can tell them apart, says the Skeptic.
 
-That is not difficult either, says Cleo. If they add one to a number for each turn, then however many turns are made, it never comes back to what it was. She is about to build the machine with natural numbers when the Skeptic asks about going around backward. Starting from $$0$$ and going around once in the other direction, what should the number be? Cleo then remembers that a path between types has to come from a pair of functions that convert there and back. The opposite of adding one is subtracting one, but one cannot be subtracted from the natural number $$0$$. So she includes the negative numbers too, and uses the **integers** $$\mathbb Z$$, that is, $$\cdots,-2,-1,0,1,2,\cdots$$. Adding one and subtracting one are a pair of functions that convert there and back. They give a path from $$\mathbb Z$$ back to $$\mathbb Z$$, and moving along it once adds one.
+That is not difficult either, says Cora. If they add one to a number for each turn, then however many turns are made, it never comes back to what it was. She is about to build the machine with natural numbers when the Skeptic asks about going around backward. Starting from $$0$$ and going around once in the other direction, what should the number be? Cora then remembers that a path between types has to come from a pair of functions that convert there and back. The opposite of adding one is subtracting one, but one cannot be subtracted from the natural number $$0$$. So she includes the negative numbers too, and uses the **integers** $$\mathbb Z$$, that is, $$\cdots,-2,-1,0,1,2,\cdots$$. Adding one and subtracting one are a pair of functions that convert there and back. They give a path from $$\mathbb Z$$ back to $$\mathbb Z$$, and moving along it once adds one.
 
-Following the example of $$\mathsf{Color}$$, Cleo builds another machine, $$\mathsf{Num}:\bigcirc\to\mathsf{Type}$$. For $$\mathsf{base}$$ it sends out $$\mathbb Z$$, and along $$\mathsf{loop}$$ it follows this add-one path.
+Following the example of $$\mathsf{Color}$$, Cora builds another machine, $$\mathsf{Num}:\bigcirc\to\mathsf{Type}$$. For $$\mathsf{base}$$ it sends out $$\mathbb Z$$, and along $$\mathsf{loop}$$ it follows this add-one path.
 
-The Skeptic knows by now what to ask. What is above $$\mathsf{loop}(i)$$? Cleo is prepared as well. The answer is again a glue type (Figure 14). The backing is the integers, and integers are attached at both ends, but in different ways. At the $$0$$ end they are attached by adding one. $$0$$ is attached to the $$1$$ on the backing, $$1$$ is attached to the $$2$$, and every number is shifted by one place. At the $$1$$ end, every number is attached to itself. So if we start from the integer $$0$$ at the $$0$$ end, we first drop onto the $$1$$ on the backing, slide along the backing to the other end, and hand over $$1$$, which is exactly one more.
+The Skeptic knows by now what to ask. What is above $$\mathsf{loop}(i)$$? Cora is prepared as well. The answer is again a glue type (Figure 14). The backing is the integers, and integers are attached at both ends, but in different ways. At the $$0$$ end they are attached by adding one. $$0$$ is attached to the $$1$$ on the backing, $$1$$ is attached to the $$2$$, and every number is shifted by one place. At the $$1$$ end, every number is attached to itself. So if we start from the integer $$0$$ at the $$0$$ end, we first drop onto the $$1$$ on the backing, slide along the backing to the other end, and hand over $$1$$, which is exactly one more.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-3/14.png" alt="Figure 14: Integers attached to integers, shifted by one" loading="lazy">
@@ -282,15 +282,15 @@ The Clerk explains that once the endpoint has been changed to $$y$$, what $$\mat
 
 $$\begin{aligned}\mathsf{Count}&:(\mathsf{base}=y)\to\mathsf{Num}(y)\\\mathsf{Walk}&:\mathbb Z\to(\mathsf{base}=\mathsf{base})\end{aligned}$$
 
-After some discussion, the friends divide the remaining work into three steps. First, Cleo will work out what $$\mathsf{Count}$$ actually produces when the endpoint is $$y$$. Then Ada will rewrite the rules of $$\mathsf{Walk}$$, so that it accepts such things. Finally, Ben will use path induction.
+After some discussion, the friends divide the remaining work into three steps. First, Cora will work out what $$\mathsf{Count}$$ actually produces when the endpoint is $$y$$. Then Ada will rewrite the rules of $$\mathsf{Walk}$$, so that it accepts such things. Finally, Ben will use path induction.
 
 ## Points on the staircase and paths on the circle
 
-The first step is Cleo's. The Skeptic asks her what the number of turns is for a path that makes a little more than one turn and stops partway. It would be wrong to say $$1$$, and just as wrong to say $$2$$.
+The first step is Cora's. The Skeptic asks her what the number of turns is for a path that makes a little more than one turn and stops partway. It would be wrong to say $$1$$, and just as wrong to say $$2$$.
 
-Cleo points to the spiral staircase. To count turns, we start from floor $$0$$, and wherever the path on the circle goes, we follow it on the staircase. If the path ends at $$\mathsf{base}$$, we stop on some floor, and get an integer. If it stops partway, we stop between two floors, and what we get is a **point on the staircase**, directly above the endpoint $$y$$ of the path (Figure 18, left). This is the element of $$\mathsf{Num}(y)$$ that the Clerk was talking about. It is computed exactly as before, starting from $$0$$ and moving along $$\mathsf{Num}(p(i))$$.
+Cora points to the spiral staircase. To count turns, we start from floor $$0$$, and wherever the path on the circle goes, we follow it on the staircase. If the path ends at $$\mathsf{base}$$, we stop on some floor, and get an integer. If it stops partway, we stop between two floors, and what we get is a **point on the staircase**, directly above the endpoint $$y$$ of the path (Figure 18, left). This is the element of $$\mathsf{Num}(y)$$ that the Clerk was talking about. It is computed exactly as before, starting from $$0$$ and moving along $$\mathsf{Num}(p(i))$$.
 
-Cleo has already thought about the second step as well. We need to get from a point on the staircase to a path on the circle, and she thinks that this is easy too. Start from floor $$0$$ and walk along the staircase to the point, then project the route down onto the circle, and it is a path from $$\mathsf{base}$$ to $$y$$ (Figure 18, right). If the point happens to be floor $$n$$, its projection makes $$n$$ turns, which is the original $$\mathsf{Walk}(n)$$. If it is a little above floor $$1$$, its projection makes one turn and then goes a little further.
+Cora has already thought about the second step as well. We need to get from a point on the staircase to a path on the circle, and she thinks that this is easy too. Start from floor $$0$$ and walk along the staircase to the point, then project the route down onto the circle, and it is a path from $$\mathsf{base}$$ to $$y$$ (Figure 18, right). If the point happens to be floor $$n$$, its projection makes $$n$$ turns, which is the original $$\mathsf{Walk}(n)$$. If it is a little above floor $$1$$, its projection makes one turn and then goes a little further.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-3/18.png" alt="Figure 18: From a path to a point, and from a point to a path" loading="lazy">
@@ -311,7 +311,7 @@ The first is what to do when $$y$$ is $$\mathsf{base}$$. In this case what is re
 
 The second is what to do when $$y$$ is $$\mathsf{loop}(i)$$. The Skeptic interrupts. In this case what is received lies between two floors, and we cannot even say which floor it is on. How can the machine know what to send out?
 
-Ada answers that we can say it clearly. What is received is an element of $$\mathsf{Num}(\mathsf{loop}(i))$$, and Cleo has just explained that this is a glue type. Its backing is the integers, attached by adding one at the $$0$$ end, and to itself at the $$1$$ end. Suppose that the element received has the number $$2$$ on the backing. Then it hands over $$1$$ at the $$0$$ end and $$2$$ at the $$1$$ end, and in between it is always "$$2$$ on the backing". This is exactly the part of the staircase from floor $$1$$ to floor $$2$$ (Figure 19, first two rows). So we only have to look at the number on the backing to know which part of the staircase it is: **an element with $$m$$ on the backing is the part from floor $$m-1$$ to floor $$m$$**.
+Ada answers that we can say it clearly. What is received is an element of $$\mathsf{Num}(\mathsf{loop}(i))$$, and Cora has just explained that this is a glue type. Its backing is the integers, attached by adding one at the $$0$$ end, and to itself at the $$1$$ end. Suppose that the element received has the number $$2$$ on the backing. Then it hands over $$1$$ at the $$0$$ end and $$2$$ at the $$1$$ end, and in between it is always "$$2$$ on the backing". This is exactly the part of the staircase from floor $$1$$ to floor $$2$$ (Figure 19, first two rows). So we only have to look at the number on the backing to know which part of the staircase it is: **an element with $$m$$ on the backing is the part from floor $$m-1$$ to floor $$m$$**.
 
 Ada therefore gives this rule. From the element it receives, the machine takes the number $$m$$ on the backing. It first makes $$m-1$$ turns (backward, if this is negative), and then goes along $$\mathsf{loop}$$ as far as $$\mathsf{loop}(i)$$. For example, if $$2$$ is on the backing, it makes one turn, and then goes from $$\mathsf{base}$$ to $$\mathsf{loop}(i)$$ (Figure 19, third row). The path starts at $$\mathsf{base}$$ and ends at $$\mathsf{loop}(i)$$, which is just what is required.
 
@@ -343,7 +343,7 @@ Finally, Ben sets $$y$$ back to $$\mathsf{base}$$. Now the point on the staircas
 
 ## Some turns, and then some more
 
-Cleo takes the opportunity to add that paths and integers can now be converted into each other (Figure 21). Start from a path, count its turns, and take the standard path, and we have the original path again. This is what Ben has just proved. Start from an integer $$n$$, take the standard path, and count its turns, and we have $$n$$ again, because each turn adds one to the count. Going there and back changes nothing. So by her favorite rule, this gives a proof that two types are equal:
+Cora takes the opportunity to add that paths and integers can now be converted into each other (Figure 21). Start from a path, count its turns, and take the standard path, and we have the original path again. This is what Ben has just proved. Start from an integer $$n$$, take the standard path, and count its turns, and we have $$n$$ again, because each turn adds one to the count. Going there and back changes nothing. So by her favorite rule, this gives a proof that two types are equal:
 
 $$(\mathsf{base}=\mathsf{base})=\mathbb Z.$$
 

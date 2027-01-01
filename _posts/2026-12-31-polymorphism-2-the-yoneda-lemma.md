@@ -12,13 +12,13 @@ short_title: "The Yoneda Lemma"
 ---
 Today is the town's cake competition, and there are five cakes on a long table in the town hall, each with a number on a card. Ada, Ben and the Skeptic are the jury, and they are not allowed to know who has made which cake. Only the Clerk has the list with the names, and he keeps it in the inside pocket of his jacket.
 
-But there are a few things that the jury has to know about the bakers. Professionals are judged separately, and so are children under twelve, and nobody may judge a cake made by a relative. Last year, the Clerk answered the jury's questions himself, until he was asked about the third cake and began his answer with "She". This year, he does not want to say anything at all, so he has asked Cleo to build a box that contains the list and answers the questions for him.
+But there are a few things that the jury has to know about the bakers. Professionals are judged separately, and so are children under twelve, and nobody may judge a cake made by a relative. Last year, the Clerk answered the jury's questions himself, until he was asked about the third cake and began his answer with "She". This year, he does not want to say anything at all, so he has asked Cora to build a box that contains the list and answers the questions for him.
 
 <!--more-->
 
 ## The box
 
-Cleo has to decide what the box takes in and what it gives back. The jury will ask questions like "Is the baker a professional?" or "How old is the baker?". She thinks of a question as a function that has an answer for every person in the town. If $$\mathsf{Baker}$$ is the type of these people, the two questions have the types
+Cora has to decide what the box takes in and what it gives back. The jury will ask questions like "Is the baker a professional?" or "How old is the baker?". She thinks of a question as a function that has an answer for every person in the town. If $$\mathsf{Baker}$$ is the type of these people, the two questions have the types
 
 $$\begin{aligned}\mathsf{professional}&:\;\mathsf{Baker}\to\mathsf{YesNo},\\\mathsf{age}&:\;\mathsf{Baker}\to\mathbb N.\end{aligned}$$
 
@@ -29,11 +29,11 @@ When the box is given such a question, it looks up the baker of the first cake i
   <figcaption>Figure 1: The box receives a question about bakers and gives back an answer for each cake</figcaption>
 </figure>
 
-What kind of answers there will be is up to the jury, and Cleo cannot know it in advance. The box therefore has to work for every type $$A$$ of answers, and its type is
+What kind of answers there will be is up to the jury, and Cora cannot know it in advance. The box therefore has to work for every type $$A$$ of answers, and its type is
 
 $$\begin{aligned}\mathsf{box}:\;&\forall A.\;(\mathsf{Baker}\to A)\\&\to(\mathsf{Cake}\to A).\end{aligned}$$
 
-In the town hall, the Clerk writes the type of each machine on its label, and he is careful with the sign $$\forall$$, which means "for every". He goes through all the parts of the box, and [none of them may use anything about $$A$$]({% post_url 2026-12-31-polymorphism-1-parametricity %}). Cleo's box only takes a baker from the list, puts this person into the question and passes on what comes out. It does not need to know what kind of thing this is, so the Clerk writes the label, closes the box and puts it on the table.
+In the town hall, the Clerk writes the type of each machine on its label, and he is careful with the sign $$\forall$$, which means "for every". He goes through all the parts of the box, and [none of them may use anything about $$A$$]({% post_url 2026-12-31-polymorphism-1-parametricity %}). Cora's box only takes a baker from the list, puts this person into the question and passes on what comes out. It does not need to know what kind of thing this is, so the Clerk writes the label, closes the box and puts it on the table.
 
 ## Guessing
 
@@ -58,9 +58,9 @@ The Clerk puts his hand on his jacket. The list is still in his pocket, and ever
 
 ## The question that nobody may ask
 
-Now the jury has to be replaced, and before the new one comes in, the Clerk asks Cleo to change the box. It should answer everything as before and refuse only this one question.
+Now the jury has to be replaced, and before the new one comes in, the Clerk asks Cora to change the box. It should answer everything as before and refuse only this one question.
 
-Cleo opens the box and thinks about where the new part could go. The box would first have to recognize the question. But all it gets is a function $$k:\mathsf{Baker}\to A$$, and all it can do with it is give it a baker and see what comes out. This is a thing of type $$A$$, and since the box does not know what $$A$$ is, a name and a number are the same to it (Figure 3). It can pass such a thing on, but it cannot find out that this is the baker that it has just put in.
+Cora opens the box and thinks about where the new part could go. The box would first have to recognize the question. But all it gets is a function $$k:\mathsf{Baker}\to A$$, and all it can do with it is give it a baker and see what comes out. This is a thing of type $$A$$, and since the box does not know what $$A$$ is, a name and a number are the same to it (Figure 3). It can pass such a thing on, but it cannot find out that this is the baker that it has just put in.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/polymorphism-2/3.png" alt="Figure 3: What the box can see of a question. It puts in a baker, and it cannot look at the result" loading="lazy">
@@ -105,7 +105,7 @@ On the right side, there is the box's answer to any question $$h$$. On the left 
 
 The Skeptic's box failed this test when Ada wrote the ages under the names. For a box with a $$\forall$$ on its label, she does not even have to try.
 
-"Then the box is the list," says Cleo. Given a list, she can build the box, and given the box, she can ask Ada's question and write down the list. Nothing is lost on the way and nothing is added (Figure 6):
+"Then the box is the list," says Cora. Given a list, she can build the box, and given the box, she can ask Ada's question and write down the list. Nothing is lost on the way and nothing is added (Figure 6):
 
 $$\begin{aligned}&(\mathsf{Cake}\to\mathsf{Baker})\\&\quad\cong\;\forall A.\;(\mathsf{Baker}\to A)\\&\quad\qquad\to(\mathsf{Cake}\to A).\end{aligned}$$
 

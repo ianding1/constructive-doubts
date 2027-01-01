@@ -29,7 +29,7 @@ The circle has one point, $$\mathsf{base}$$, and one path, $$\mathsf{loop}$$, wh
 
 The machine begins every piece of metal at $$N$$, at the end of the stick, so all the arcs would have a straight piece at the beginning. Ben wants to send it back. A lollipop is not a circle, he says. Ada thinks that the stick does not matter, because it can be made shorter and shorter until it disappears, and then a circle is left. So they do not need another machine, they only have to hide the stick. People use an **adapter** when a plug does not fit into a socket, and in the same way, the friends can put an adapter around the machine.
 
-Cleo designs it at once. For the way in, she needs a machine $$f:\bigcirc\to\mathsf{Lollipop}$$, which turns a position on the circle into a position on the lollipop. It sends $$\mathsf{base}$$ to $$S$$ and $$\mathsf{loop}(i)$$ to $$\ell(i)$$. For the way out, she needs a machine $$g:\mathsf{Lollipop}\to\bigcirc$$, which turns a position on the lollipop into a position on the circle. It sends $$S$$ to $$\mathsf{base}$$ and $$\ell(i)$$ to $$\mathsf{loop}(i)$$, and it sends $$N$$ and the whole stick to $$\mathsf{base}$$ as well. If the pointer goes from $$\mathsf{base}$$ to a position $$x$$, the machine bends a piece of metal that leads from $$N$$ along the stick to $$S$$ and then to $$f(x)$$. When it is brought out through $$g$$, the stick disappears, and what is left should be the arc that was ordered (Figure 2). The way of the pointer and the arc are both paths from $$\mathsf{base}$$ to $$x$$, so the machine with its adapter has the type $$(\mathsf{base}=x)\to(\mathsf{base}=x)$$ for every $$x$$.
+Cora designs it at once. For the way in, she needs a machine $$f:\bigcirc\to\mathsf{Lollipop}$$, which turns a position on the circle into a position on the lollipop. It sends $$\mathsf{base}$$ to $$S$$ and $$\mathsf{loop}(i)$$ to $$\ell(i)$$. For the way out, she needs a machine $$g:\mathsf{Lollipop}\to\bigcirc$$, which turns a position on the lollipop into a position on the circle. It sends $$S$$ to $$\mathsf{base}$$ and $$\ell(i)$$ to $$\mathsf{loop}(i)$$, and it sends $$N$$ and the whole stick to $$\mathsf{base}$$ as well. If the pointer goes from $$\mathsf{base}$$ to a position $$x$$, the machine bends a piece of metal that leads from $$N$$ along the stick to $$S$$ and then to $$f(x)$$. When it is brought out through $$g$$, the stick disappears, and what is left should be the arc that was ordered (Figure 2). The way of the pointer and the arc are both paths from $$\mathsf{base}$$ to $$x$$, so the machine with its adapter has the type $$(\mathsf{base}=x)\to(\mathsf{base}=x)$$ for every $$x$$.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-5/2.png" alt="Figure 2: The machine with its adapter" loading="lazy">
@@ -67,15 +67,15 @@ It is a spring (Figure 3).
   <figcaption>Figure 3: What Ben has ordered, and what the machine has made</figcaption>
 </figure>
 
-Cleo takes a protractor. The spring begins at $$\mathsf{base}$$, and it ends at 90 degrees, exactly as they ordered it. But on the way, it goes around the whole circle three times. Ben tries again with 30 degrees and with 180 degrees. Now they have three springs, and all the angles are correct.
+Cora takes a protractor. The spring begins at $$\mathsf{base}$$, and it ends at 90 degrees, exactly as they ordered it. But on the way, it goes around the whole circle three times. Ben tries again with 30 degrees and with 180 degrees. Now they have three springs, and all the angles are correct.
 
-Ben is sure that the machine is broken. He takes off the adapter and tries out the machine alone, and it bends a perfect arc, although with a stick. So the Skeptic must have built something else, he says, and he tries out $$f$$ and $$g$$ with many angles. But they are built as Cleo designed them, and every position that goes in and comes out again is the same as before.
+Ben is sure that the machine is broken. He takes off the adapter and tries out the machine alone, and it bends a perfect arc, although with a stick. So the Skeptic must have built something else, he says, and he tries out $$f$$ and $$g$$ with many angles. But they are built as Cora designed them, and every position that goes in and comes out again is the same as before.
 
 So they complain to the Clerk. The Clerk opens the file. The specification asks for $$f$$ and $$g$$, and here they are. It asks for a proof for each of the two trips, and here are two proofs. He has checked them line by line, and there is no mistake in them.
 
 ## Two ways to be back
 
-Cleo wants to see the proofs, and not only the stamps. For the inner trip, the Skeptic has done what she would have done herself. If the trip starts at $$S$$, it comes back to $$S$$, and nothing has to be moved. If it starts at $$N$$, it comes back to $$S$$ too, and from there, his path goes along the stick to $$N$$.
+Cora wants to see the proofs, and not only the stamps. For the inner trip, the Skeptic has done what she would have done herself. If the trip starts at $$S$$, it comes back to $$S$$, and nothing has to be moved. If it starts at $$N$$, it comes back to $$S$$ too, and from there, his path goes along the stick to $$N$$.
 
 The proof for the outer trip is a machine that takes a position $$x$$ and sends out a proof of $$g(f(x))=x$$. She puts in $$\mathsf{base}$$. The machine $$f$$ sends $$\mathsf{base}$$ to $$S$$, and $$g$$ sends $$S$$ to $$\mathsf{base}$$, so what comes out should be a proof of
 
@@ -109,14 +109,14 @@ She wants to compare them, but $$\eta(x)$$ lies on the circle and $$\varepsilon(
 
 This is the same question, says Ada. The specification asks it twice, and the Skeptic has given two different answers. One of them goes around the lollipop three times, and the other one stands still, because $$f(x)$$ is never on the stick (Figure 5, bottom).
 
-Cleo wants to know what this has to do with the spring, and she opens the adapter (Figure 6). Inside the machine, every piece of metal begins at $$N$$. From the outside, this is the position $$g(N)$$, which is $$\mathsf{base}$$. The pointer starts there, but when its way is sent through $$f$$, it begins at $$f(g(N))$$, which is $$S$$. So on the way in, the adapter has to move the beginning from $$f(g(N))$$ to $$N$$, and it does this along the path of the inner trip, $$\varepsilon(N)$$, which lies on the lollipop. On the way out, it moves the end of the arc from $$g(f(x))$$ to $$x$$, along the path of the outer trip, $$\eta(x)$$, which lies on the circle.
+Cora wants to know what this has to do with the spring, and she opens the adapter (Figure 6). Inside the machine, every piece of metal begins at $$N$$. From the outside, this is the position $$g(N)$$, which is $$\mathsf{base}$$. The pointer starts there, but when its way is sent through $$f$$, it begins at $$f(g(N))$$, which is $$S$$. So on the way in, the adapter has to move the beginning from $$f(g(N))$$ to $$N$$, and it does this along the path of the inner trip, $$\varepsilon(N)$$, which lies on the lollipop. On the way out, it moves the end of the arc from $$g(f(x))$$ to $$x$$, along the path of the outer trip, $$\eta(x)$$, which lies on the circle.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-5/6.png" alt="Figure 6: What happens inside the Skeptic's adapter" loading="lazy">
   <figcaption>Figure 6: What happens inside the Skeptic's adapter</figcaption>
 </figure>
 
-What is added at one end of the arc has to be taken away at the other, says Cleo. But the Skeptic goes around three times at the end, and at the beginning, he only goes along the stick. The stick disappears on the way out, and the three turns remain.
+What is added at one end of the arc has to be taken away at the other, says Cora. But the Skeptic goes around three times at the end, and at the beginning, he only goes along the stick. The stick disappears on the way out, and the three turns remain.
 
 This means that the friends do not have to forbid going around. They only have to require that the two answers agree, so they add this to the specification:
 
@@ -130,14 +130,14 @@ The Clerk takes back his stamp, because the two trips do not agree. The Skeptic 
 
 Ben has seen the proofs, and he is sure that he will get another spring. He turns the pointer by 90 degrees. The machine makes some noise, and an arc of 90 degrees falls into his hand.
 
-Cleo looks into the machine. On the way in, the inner trip has turned the beginning of the arc back three times. So what the machine has bent is in fact a spring with a stick, but it is wound in the other direction. On the way out, the outer trip has turned the end of it forward three times, and nothing is left of the turns (Figure 7).
+Cora looks into the machine. On the way in, the inner trip has turned the beginning of the arc back three times. So what the machine has bent is in fact a spring with a stick, but it is wound in the other direction. On the way out, the outer trip has turned the end of it forward three times, and nothing is left of the turns (Figure 7).
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-5/7.png" alt="Figure 7: What the adapter does at the two ends of an arc" loading="lazy">
   <figcaption>Figure 7: What the adapter does at the two ends of an arc</figcaption>
 </figure>
 
-The Skeptic tries it with five turns and then with a hundred, and he always gets the same arc. Cleo can prove that it must be like this, and she does not need the circle for it. For any two types and any adapter that satisfies the new specification, every path comes out as it went in. (The proof is in the appendix.)
+The Skeptic tries it with five turns and then with a hundred, and he always gets the same arc. Cora can prove that it must be like this, and she does not need the circle for it. For any two types and any adapter that satisfies the new specification, every path comes out as it went in. (The proof is in the appendix.)
 
 ## Closing
 
@@ -155,11 +155,11 @@ $$g(\varepsilon(y))=\eta(g(y))$$
 
 "Why has nobody asked for that?"
 
-Ben looks at Cleo, and Cleo looks at Ada, but none of them has an answer.
+Ben looks at Cora, and Cora looks at Ada, but none of them has an answer.
 
 "If you want to have it in the definition," says the Clerk, "you have to prove that '$$f$$ is an equivalence' is still a mere proposition." He puts an empty sheet of paper on the table.
 
-It is almost midnight, and the museum is still waiting for its arcs. Ben turns the pointer, Cleo measures the angles, and Ada puts the arcs into a box, from the smallest to the largest. When they carry the box out, the Skeptic is still sitting at the table, writing. He has put one of the springs on the paper to hold it down. The Clerk closes his book and turns off all the lamps except the one on the table.
+It is almost midnight, and the museum is still waiting for its arcs. Ben turns the pointer, Cora measures the angles, and Ada puts the arcs into a box, from the smallest to the largest. When they carry the box out, the Skeptic is still sitting at the table, writing. He has put one of the springs on the paper to hold it down. The Clerk closes his book and turns off all the lamps except the one on the table.
 
 ## Appendix: why every arc comes out as it went in
 

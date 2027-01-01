@@ -10,7 +10,7 @@ series: type-theory
 part: 1
 short_title: "Proofs of Equality and the Univalence Axiom"
 ---
-Three friends, Ada, Ben and Cleo, are sitting at a table with two rows of square blocks in front of them. Row 1 has $$a$$ blocks and Row 2 has $$b$$ blocks. They have made a claim:
+Three friends, Ada, Ben and Cora, are sitting at a table with two rows of square blocks in front of them. Row 1 has $$a$$ blocks and Row 2 has $$b$$ blocks. They have made a claim:
 
 > It is possible to build a machine that joins Row 1 and Row 2 into a single row of $$a+b$$ blocks.
 
@@ -29,7 +29,7 @@ Ben does not accept this. Both machines use the same blocks, with none added and
 
 The Clerk in this story is really a kind of computer program called a **proof assistant**. Well-known examples are Lean, Rocq (formerly called Coq) and Agda. Mathematicians use them to check proofs and make sure that there are no gaps. The strength of these programs is exactly that they never use their own judgment. If something is not in the rules, they will not accept it, however reasonable it sounds. The rules they follow are called **type theory**. The classic version, called MLTT for short, was created by the Swedish logician Per Martin-Löf in the 1970s.
 
-In this article, we follow the friends and work out these rules step by step. Ben has to find a proof that connects $$a+b$$ and $$b+a$$. Cleo, who comes after him, will make an even stranger mistake, and to repair it she will propose a new rule. The rule is very useful, but it leads to a puzzling question, and for a while, it seems to put the whole theory in danger.
+In this article, we follow the friends and work out these rules step by step. Ben has to find a proof that connects $$a+b$$ and $$b+a$$. Cora, who comes after him, will make an even stranger mistake, and to repair it she will propose a new rule. The rule is very useful, but it leads to a puzzling question, and for a while, it seems to put the whole theory in danger.
 
 <!--more-->
 
@@ -233,22 +233,22 @@ Ben hands in the whole proof. The Skeptic questions every step, the Clerk checks
 
 Ben and the Skeptic were both right. $$a+b$$ and $$b+a$$ really are equal, but the equality needs a proof, and the proof has to be used to move the blocks. In everyday work we replace $$b+a$$ by $$a+b$$ without a thought, and all of these steps are skipped. The Clerk recognizes only the rules, so they have to be written out.
 
-## Cleo's triangles
+## Cora's triangles
 
-Now it is Cleo's turn. She hands in a very well made joining machine. Unfortunately, she did not read the claim carefully either, and her machine joins triangles (Figure 12, top).
+Now it is Cora's turn. She hands in a very well made joining machine. Unfortunately, she did not read the claim carefully either, and her machine joins triangles (Figure 12, top).
 
 The Skeptic points out that the claim is about squares, so this machine does not even have the right shape. To be more precise, let us write $$\mathsf{Row}_\square(n)$$ for the type of a row of squares and $$\mathsf{Row}_\triangle(n)$$ for the type of a row of triangles. The earlier $$\mathsf{Row}(n)$$ means the first of these. The Clerk checks as usual, finds $$\square$$ on one side and $$\triangle$$ on the other, sees that the names are different, and has to agree with the Skeptic.
 
-Cleo is not troubled by this. Squares and triangles each come in red and blue, she says, and apart from the name there is no difference between them. Why should they not count as the same? To make her point, she builds two small machines on the spot. One has the type $$\square\to\triangle$$ and turns a square into a triangle of the same color, and the other has the type $$\triangle\to\square$$ and turns a triangle back into a square. Whatever is put in, converting it there and back gives what we started with (Figure 12, bottom). In mathematics, such a pair of **conversion functions** is called an **equivalence**, and is written $$\square\simeq\triangle$$. We will call Cleo's pair $$e$$. "You see," says Cleo, "these two types can be converted into each other at any time. Why bother to tell them apart?"
+Cora is not troubled by this. Squares and triangles each come in red and blue, she says, and apart from the name there is no difference between them. Why should they not count as the same? To make her point, she builds two small machines on the spot. One has the type $$\square\to\triangle$$ and turns a square into a triangle of the same color, and the other has the type $$\triangle\to\square$$ and turns a triangle back into a square. Whatever is put in, converting it there and back gives what we started with (Figure 12, bottom). In mathematics, such a pair of **conversion functions** is called an **equivalence**, and is written $$\square\simeq\triangle$$. We will call Cora's pair $$e$$. "You see," says Cora, "these two types can be converted into each other at any time. Why bother to tell them apart?"
 
 <figure>
-  <img src="{{ site.baseurl }}/images/posts/type-theory-1/12.png" alt="Figure 12: Cleo's joining machine and her conversion functions" loading="lazy">
-  <figcaption>Figure 12: Cleo's joining machine and her conversion functions</figcaption>
+  <img src="{{ site.baseurl }}/images/posts/type-theory-1/12.png" alt="Figure 12: Cora's joining machine and her conversion functions" loading="lazy">
+  <figcaption>Figure 12: Cora's joining machine and her conversion functions</figcaption>
 </figure>
 
 The Clerk searches through all his rules, but none of them says that types which can be converted into each other are equal.
 
-Cleo does have a safe alternative. She can use the conversion functions to rebuild her machine: first turn every incoming square into a triangle, then join them, and then turn every triangle back into a square. This follows the rules completely, but it is tedious, and every new machine would have to be rebuilt in the same way. Cleo remembers the transporter that Ben used. Types can themselves be regarded as elements, so $$\triangle=\square$$ is an equality type too. If only she had a proof of it, she could leave blanks in the places that give the shape,
+Cora does have a safe alternative. She can use the conversion functions to rebuild her machine: first turn every incoming square into a triangle, then join them, and then turn every triangle back into a square. This follows the rules completely, but it is tedious, and every new machine would have to be rebuilt in the same way. Cora remembers the transporter that Ben used. Types can themselves be regarded as elements, so $$\triangle=\square$$ is an equality type too. If only she had a proof of it, she could leave blanks in the places that give the shape,
 
 $$\begin{aligned}&\mathsf{Row}_{\underline{\quad}}(a)\to\mathsf{Row}_{\underline{\quad}}(b)\\&\quad\to\mathsf{Row}_{\underline{\quad}}(a+b),\end{aligned}$$
 
@@ -261,7 +261,7 @@ Moving things along an equivalence is **manual**, and moving them along an equal
   <figcaption>Figure 13: Moving automatically and moving by hand</figcaption>
 </figure>
 
-So Cleo makes a proposal. Since the transporter is so useful, they could add a new rule: **whenever there is a pair of conversion functions $$e$$ between two types, it can be used to make a proof that the two types are equal, written $$\mathsf{ua}(e)$$.** For squares and triangles, $$\mathsf{ua}$$ is a machine of type $$(\square\simeq\triangle)\to(\square=\triangle)$$, and if Cleo puts in her own pair, she gets
+So Cora makes a proposal. Since the transporter is so useful, they could add a new rule: **whenever there is a pair of conversion functions $$e$$ between two types, it can be used to make a proof that the two types are equal, written $$\mathsf{ua}(e)$$.** For squares and triangles, $$\mathsf{ua}$$ is a machine of type $$(\square\simeq\triangle)\to(\square=\triangle)$$, and if Cora puts in her own pair, she gets
 
 $$\mathsf{ua}(e):\square=\triangle.$$
 
@@ -269,23 +269,23 @@ She adds that moving something with $$\mathsf{ua}(e)$$ should give a result equa
 
 ## A very useful rule
 
-Cleo's proposal is not just a way out of her own mistake. Mathematicians who use proof assistants have run into the same trouble.
+Cora's proposal is not just a way out of her own mistake. Mathematicians who use proof assistants have run into the same trouble.
 
 A mathematical concept often has several equivalent definitions. When mathematicians write proofs on paper, they use whichever is most convenient, and may change to another halfway through without saying so, because everyone knows that there is no real difference. The problem appears when the proof has to be checked by a computer. Different definitions are different types, and a theorem proved about one type cannot be applied directly to the other.
 
 The most common example is the natural numbers. The standard library of the proof assistant Rocq has two kinds. One is like the beads above and counts one at a time. The other is binary, where five beads are written as $$101$$. The first kind has only two cases, which makes it convenient for proofs by induction. The second kind is much shorter to write, which makes it convenient for calculating with large numbers. On paper both are the natural numbers and nobody distinguishes them, but in Rocq, a theorem about the first cannot be applied directly to the second. Even the equality $$b+a=a+b$$ that Ben worked so hard to prove is only about natural numbers written with beads. The rules of addition are completely different in binary, so Ben must either prove it again, or rebuild it by means of conversion functions.
 
-For this reason, many people would like formal mathematics to have a rule like Cleo's. With it, a pair of conversion functions gives a proof that two types are equal, and the transporter can then carry theorems and proofs across together. Mathematicians could use whichever definition is convenient, as they do on paper.
+For this reason, many people would like formal mathematics to have a rule like Cora's. With it, a pair of conversion functions gives a proof that two types are equal, and the transporter can then carry theorems and proofs across together. Mathematicians could use whichever definition is convenient, as they do on paper.
 
 The Clerk goes strictly by the book. He can neither add a rule for them nor say whether a rule is a good one. But if both sides are willing to try it, he can check things by the new rule, and to the friends' surprise, the Skeptic agrees at once.
 
 ## Blocks that change color
 
-Following the new rule, Cleo uses her conversion functions $$e$$ to make $$\mathsf{ua}(e)$$, reverses it, and moves her joining machine from triangles to squares. The Clerk checks it and accepts it. The friends are about to celebrate when the Skeptic says that he would like to try the rule as well.
+Following the new rule, Cora uses her conversion functions $$e$$ to make $$\mathsf{ua}(e)$$, reverses it, and moves her joining machine from triangles to squares. The Clerk checks it and accepts it. The friends are about to celebrate when the Skeptic says that he would like to try the rule as well.
 
 He builds another pair of conversion functions, $$e'$$. It turns a red square into a blue triangle and a blue square into a red triangle. On the way back it does the same, turning red into blue and blue into red. Converting there and back again gives what we started with, so it satisfies the new rule completely, and it also gives a proof $$\mathsf{ua}(e'):\square=\triangle$$.
 
-Then he asks everyone to imagine moving a row of squares twice, working out the result by the new rule. On the way there, use Cleo's $$\mathsf{ua}(e)$$, and red squares become red triangles. On the way back, use his own $$\mathsf{ua}(e')$$ in reverse, and red triangles become blue squares (Figure 14). The result of each step can be proved by the rules, and the Clerk has no objection. But what comes back is still a row of squares, and yet all of its colors have changed.
+Then he asks everyone to imagine moving a row of squares twice, working out the result by the new rule. On the way there, use Cora's $$\mathsf{ua}(e)$$, and red squares become red triangles. On the way back, use his own $$\mathsf{ua}(e')$$ in reverse, and red triangles become blue squares (Figure 14). The result of each step can be proved by the rules, and the Clerk has no objection. But what comes back is still a row of squares, and yet all of its colors have changed.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/type-theory-1/14.png" alt="Figure 14: There and back, and the colors have changed" loading="lazy">
@@ -300,7 +300,7 @@ There is something to be said for both views, but Ben, who has been listening, s
 
 If the Skeptic's two moves are joined end to end, the result is a proof of $$\square=\square$$. But everything is equal to itself, so $$\square=\square$$ already has a ready-made proof, $$\mathsf{refl}$$, and moving things along it changes nothing. Now there is another proof, which turns red into blue. **How can the same equality have two different proofs? Isn't $$\mathsf{refl}$$ the only way to make a proof of an equality?**
 
-Suppose the rules could prove that $$\mathsf{refl}$$ is the only proof of $$x=x$$. Then these two proofs would have to be the same, the results of moving things along them would have to be the same, and red would be equal to blue. From red being equal to blue, we can make an element of $$\bot$$, and once there is an element of $$\bot$$, every statement can be proved and the whole theory collapses. Has Cleo's rule already caused a disaster?
+Suppose the rules could prove that $$\mathsf{refl}$$ is the only proof of $$x=x$$. Then these two proofs would have to be the same, the results of moving things along them would have to be the same, and red would be equal to blue. From red being equal to blue, we can make an element of $$\bot$$, and once there is an element of $$\bot$$, every statement can be proved and the whole theory collapses. Has Cora's rule already caused a disaster?
 
 ## Path induction
 
@@ -326,7 +326,7 @@ Let us look first at an example where it works. Ben's reversing tool turns a pro
 2. **Check that it is always meaningful.** $$p$$ goes from $$x$$ to $$y$$. Reversed once, it goes from $$y$$ to $$x$$. Reversed again, it goes from $$x$$ to $$y$$. So whatever the endpoint $$y$$ is, both sides of the equals sign are proofs of $$x=y$$. They have the same type and can be compared.
 3. **Put in $$\mathsf{refl}$$.** $$\mathsf{refl}$$ stays in one place, so however many times it is reversed it is still $$\mathsf{refl}$$, and the Clerk can see for himself that the two sides are the same.
 
-That completes the proof. We checked only $$\mathsf{refl}$$, but the conclusion holds for every proof of every equality, and Cleo's $$\mathsf{ua}(e)$$ is no exception.
+That completes the proof. We checked only $$\mathsf{refl}$$, but the conclusion holds for every proof of every equality, and Cora's $$\mathsf{ua}(e)$$ is no exception.
 
 ## Ben's attempt
 
@@ -381,9 +381,9 @@ Classical geometry once had a gap like this. Through a point outside a given lin
 
 Type theory is similar. The gap can be filled in two different ways, and each has its consequences.
 
-**The first choice is to adopt Ben's version.** Then all proofs of the same equality are the same, and equality is only a matter of "yes" or "no". This is simpler to use, and it fits Ada's view that we care only whether there is evidence, not which evidence it is. The proof assistant Lean uses a convention of this kind. The consequence is that Cleo's rule can no longer be used. Equivalent types remain different types, and have to be converted by hand.
+**The first choice is to adopt Ben's version.** Then all proofs of the same equality are the same, and equality is only a matter of "yes" or "no". This is simpler to use, and it fits Ada's view that we care only whether there is evidence, not which evidence it is. The proof assistant Lean uses a convention of this kind. The consequence is that Cora's rule can no longer be used. Equivalent types remain different types, and have to be converted by hand.
 
-**The second choice is to adopt Cleo's rule.** Then equivalent types are equal types, and theorems and proofs can be moved automatically. The consequence is that we have to accept different proofs of the same equality, and must keep track of which one we are using, because moving things along different proofs may give different results, as we saw with the colors of the blocks.
+**The second choice is to adopt Cora's rule.** Then equivalent types are equal types, and theorems and proofs can be moved automatically. The consequence is that we have to accept different proofs of the same equality, and must keep track of which one we are using, because moving things along different proofs may give different results, as we saw with the colors of the blocks.
 
 Neither choice leads to a contradiction by itself, but they cannot both be made, or else red really would be equal to blue. The disaster that Ben feared came from an assumption of his own, namely that the first choice was part of the rules from the beginning.
 
@@ -391,7 +391,7 @@ His proof about $$a+b$$ is not affected by either choice. For natural numbers, t
 
 ## The machine that stopped
 
-Now that the danger has passed, Cleo is pleased. She takes two red squares and a blue square and puts them into the joining machine that she moved across, so that everyone can see it work. She presses the switch, and nothing happens.
+Now that the danger has passed, Cora is pleased. She takes two red squares and a blue square and puts them into the joining machine that she moved across, so that everyone can see it work. She presses the switch, and nothing happens.
 
 The Skeptic asks her to look inside the transporter. There is only one case written there: if $$\mathsf{refl}$$ is put in, send everything out unchanged. That used to be enough, because when there are no variables, a proof of an equality always computes to $$\mathsf{refl}$$ in the end. But what has been put in now is $$\mathsf{ua}(e)$$. It is not $$\mathsf{refl}$$, and the rules do not say how to compute when it appears, so the transporter has no choice but to stop (Figure 17).
 
@@ -400,13 +400,13 @@ The Skeptic asks her to look inside the transporter. There is only one case writ
   <figcaption>Figure 17: The transporter that stopped</figcaption>
 </figure>
 
-Cleo objects that the rule clearly states that moving with $$\mathsf{ua}(e)$$ gives a result equal to converting with $$e$$. That is true, but the rule speaks of propositional equality, not judgmental equality. We can use it to **prove** that a red square, after being moved, is equal to a red triangle, but the Clerk cannot **compute** this result himself. For someone who cares only whether statements are true, this makes no difference, since a proof is still a proof. For someone who writes programs, a program that passes all the checks but cannot produce a result has a serious defect.
+Cora objects that the rule clearly states that moving with $$\mathsf{ua}(e)$$ gives a result equal to converting with $$e$$. That is true, but the rule speaks of propositional equality, not judgmental equality. We can use it to **prove** that a red square, after being moved, is equal to a red triangle, but the Clerk cannot **compute** this result himself. For someone who cares only whether statements are true, this makes no difference, since a proof is still a proof. For someone who writes programs, a program that passes all the checks but cannot produce a result has a serious defect.
 
 Could we add another case to the transporter, so that when it meets $$\mathsf{ua}(e)$$, it converts with $$e$$? If the entire type is just a blank, and what is being moved is a single block, this does work. But the blank may be surrounded by any structure at all. It may be in a row of blocks, in a machine, or in another equality, and in each of these, $$e$$ has to be used in a different place. Besides, $$\mathsf{ua}(e)$$ can be reversed, and it can be joined to other proofs, and all of these cases would have to be handled too.
 
 It seems that patching the old transporter is not enough. Perhaps the whole machine has to be redesigned, and perhaps we even have to think again about what a proof of an equality ought to be.
 
-The discussion began with whether $$a+b$$ is equal to $$b+a$$, and it has ended in front of this machine. Cleo's rule lets us treat equivalent things as equal, as mathematicians do, and it does not lead to a contradiction. The only thing missing is a way to make $$\mathsf{ua}(e)$$ compute. Later, people really did find a way, and the machine started running again. That is the next story.
+The discussion began with whether $$a+b$$ is equal to $$b+a$$, and it has ended in front of this machine. Cora's rule lets us treat equivalent things as equal, as mathematicians do, and it does not lead to a contradiction. The only thing missing is a way to make $$\mathsf{ua}(e)$$ compute. Later, people really did find a way, and the machine started running again. That is the next story.
 
 ## Appendix: the proof that addition is commutative
 
@@ -468,9 +468,9 @@ Now take Lemma 2, $$a+{\textcolor{orange}{\bullet}} b={\textcolor{orange}{\bulle
 - $$\square=\triangle$$ asks whether two types are equal, so types themselves have to be elements of something. They belong to a larger type called a **universe**.
 - To say that moving along an equivalence is manual means that there is no uniform method that works for all types. For common structures such as a row of blocks or a machine, the conversion follows a pattern, and programs can be written to do it.
 - "Converting there and back always gives what we started with" is, strictly speaking, called an isomorphism. The formal definition of an equivalence has one more condition, but for the examples here there is no difference. The univalence axiom was proposed by Vladimir Voevodsky. Its formal statement is in terms of equivalences, and it also includes the other direction: every proof that two types are equal can be obtained in this way from some equivalence.
-- That the original rules cannot decide whether $$\mathsf{refl}$$ is the only proof of $$x=x$$ was shown by Martin Hofmann and Thomas Streicher in the 1990s. They also showed that for relatively simple types, such as squares, triangles and natural numbers, Cleo's rule does not contradict the original rules. The general case was proved later by Voevodsky.
+- That the original rules cannot decide whether $$\mathsf{refl}$$ is the only proof of $$x=x$$ was shown by Martin Hofmann and Thomas Streicher in the 1990s. They also showed that for relatively simple types, such as squares, triangles and natural numbers, Cora's rule does not contradict the original rules. The general case was proved later by Voevodsky.
 - $$\mathsf{Row}_\square(n)$$ and $$\mathsf{Row}_\triangle(n)$$ are the same kind of type with blocks of different shapes, so the shape can be left as a blank too.
-- The machines and proofs in this article have been checked in Agda. This includes deriving the two forms of path induction from each other, the fact that reversing twice is accepted while Ben's attempt is not, the rejection of Ben's machine, and the Skeptic's change of colors. If Cleo's rule is added to Agda directly as an axiom, the result of moving something can be proved but not computed, just as the article says. The cubical version of Agda supplies the missing computation rules, and the Skeptic's example of changing colors was computed with it.
+- The machines and proofs in this article have been checked in Agda. This includes deriving the two forms of path induction from each other, the fact that reversing twice is accepted while Ben's attempt is not, the rejection of Ben's machine, and the Skeptic's change of colors. If Cora's rule is added to Agda directly as an axiom, the result of moving something can be proved but not computed, just as the article says. The cubical version of Agda supplies the missing computation rules, and the Skeptic's example of changing colors was computed with it.
 
 ## References
 

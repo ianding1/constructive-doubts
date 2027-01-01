@@ -9,7 +9,7 @@ featured: true
 ---
 Ben has bought a house. Behind it is a small square yard that he wants to pave, and he needs 3 by 3 bricks for it. But the shop in town only sells square slabs, the size of 1 by 1 brick, 2 by 2, 3 by 3 and so on, and the 3 by 3 slab is sold out. So Ben takes one slab of 2 by 2 and five of 1 by 1, which together are just enough.
 
-On the way home, he decides that this cannot have been luck. There must be larger yards, too, that can be paved with one slab and five others of equal size, with nothing missing and nothing left over. The slabs would not have to fit into the yard as they are, because he can cut them into 1 by 1 bricks himself. When Ada, Cleo and the Skeptic come over to help him with the yard, he tells them about this puzzle.
+On the way home, he decides that this cannot have been luck. There must be larger yards, too, that can be paved with one slab and five others of equal size, with nothing missing and nothing left over. The slabs would not have to fit into the yard as they are, because he can cut them into 1 by 1 bricks himself. When Ada, Cora and the Skeptic come over to help him with the yard, he tells them about this puzzle.
 
 <!--more-->
 
@@ -32,9 +32,9 @@ Ben does not like this. He is sure that all the solutions are already there, but
 
 ## How can a sum become a product?
 
-Cleo thinks that the addition is in the way. The right side is a product, $$z\cdot z$$. If the left side were a product too, they could compare the factors, and for that she knows a rule: if two whole numbers have no common factor and their product is a square, then each of them is a square. For example, $$4\cdot9=36=6^2$$, and both $$4$$ and $$9$$ are squares.
+Cora thinks that the addition is in the way. The right side is a product, $$z\cdot z$$. If the left side were a product too, they could compare the factors, and for that she knows a rule: if two whole numbers have no common factor and their product is a square, then each of them is a square. For example, $$4\cdot9=36=6^2$$, and both $$4$$ and $$9$$ are squares.
 
-Ben asks why this is always so. In a square, says Cleo, every prime number appears an even number of times. Take $$36$$, which is $$2\cdot2\cdot3\cdot3$$. Since the two factors have nothing in common, both $$2$$s must be in the same one, and so must both $$3$$s. Each factor therefore also contains every prime an even number of times, and that makes it a square.
+Ben asks why this is always so. In a square, says Cora, every prime number appears an even number of times. Take $$36$$, which is $$2\cdot2\cdot3\cdot3$$. Since the two factors have nothing in common, both $$2$$s must be in the same one, and so must both $$3$$s. Each factor therefore also contains every prime an even number of times, and that makes it a square.
 
 So she wants to write $$x^2+5y^2$$ as a product. With a minus sign, this would be easy, because
 
@@ -46,11 +46,11 @@ $$x^2+5y^2=(x+y\sqrt{-5})(x-y\sqrt{-5}).$$
 
 "You have explained your rule with the primes of whole numbers," says the Skeptic. "Now you are using it for numbers that are not whole. Who has checked that it is still true?"
 
-"It is only one more number," says Ben. "Why should it change anything?" And Cleo is already writing down the next line.
+"It is only one more number," says Ben. "Why should it change anything?" And Cora is already writing down the next line.
 
 ## What does the formula give?
 
-If $$x$$ and $$y$$ have nothing in common, then neither do the two factors on the left side. Their product is $$z^2$$, so by Cleo's rule, each of them is a square. In other words, there are whole numbers $$a$$ and $$b$$ with
+If $$x$$ and $$y$$ have nothing in common, then neither do the two factors on the left side. Their product is $$z^2$$, so by Cora's rule, each of them is a square. In other words, there are whole numbers $$a$$ and $$b$$ with
 
 $$\begin{aligned}x+y\sqrt{-5}&=(a+b\sqrt{-5})^2\\&=(a^2-5b^2)+2ab\sqrt{-5}.\end{aligned}$$
 
@@ -73,7 +73,7 @@ He goes back to the smallest numbers. With $$a=1$$ and $$b=1$$, the formula give
 
 ## Is the rule still true?
 
-They look for a mistake in Cleo's calculation and do not find one. So she goes through it again, this time with the numbers of Ben's yard:
+They look for a mistake in Cora's calculation and do not find one. So she goes through it again, this time with the numbers of Ben's yard:
 
 $$(2+\sqrt{-5})(2-\sqrt{-5})=9=3\cdot3.$$
 
@@ -88,11 +88,11 @@ She draws a circle with this radius, and there is no corner on it (Figure 3). In
   <figcaption>Figure 3: All corners with the distance 3 from 0, and the circle where the square root of \(2+\sqrt{-5}\) would have to be</figcaption>
 </figure>
 
-Cleo wants to know where her explanation fails. She said that a square can be taken apart into primes, and that each of them appears an even number of times. So she tries to take $$3$$ apart.
+Cora wants to know where her explanation fails. She said that a square can be taken apart into primes, and that each of them appears an even number of times. So she tries to take $$3$$ apart.
 
 If $$3$$ is the product of two numbers on the grid, then their distances from $$0$$ have the product 3. They cannot both be larger than $$\sqrt3$$, so one of the two numbers must be inside Ada's circle. But the only corners there are $$0$$, $$1$$ and $$-1$$. With $$0$$, the product is $$0$$, and with $$1$$ or $$-1$$, nothing has been taken apart. So $$3$$ cannot be taken apart any further. The numbers $$2+\sqrt{-5}$$ and $$2-\sqrt{-5}$$ are at the distance 3 as well, so the same is true for them. This means that $$9$$ has been taken apart completely in two different ways, as $$3\cdot3$$ and as $$(2+\sqrt{-5})(2-\sqrt{-5})$$.
 
-With whole numbers, this never happens. $$36$$ can be written as $$4\cdot9$$ or as $$6\cdot6$$, but in the end, it is $$2\cdot2\cdot3\cdot3$$ both times. Cleo sees that she has relied on this without saying so. If a number can be taken apart in two different ways, it makes no sense to count how often a prime appears in it.
+With whole numbers, this never happens. $$36$$ can be written as $$4\cdot9$$ or as $$6\cdot6$$, but in the end, it is $$2\cdot2\cdot3\cdot3$$ both times. Cora sees that she has relied on this without saying so. If a number can be taken apart in two different ways, it makes no sense to count how often a prime appears in it.
 
 Ada says that the Skeptic told them this at the beginning.
 
@@ -108,7 +108,7 @@ Ada reminds them of the last time they were stuck. They could not take $$x^2+5y^
 
 So they suppose that the rule is still true, and that $$3$$ and $$2+\sqrt{-5}$$ have simply not been taken apart completely. It is as if somebody knew $$4\cdot9$$ and $$6\cdot6$$, but had never seen a $$2$$ or a $$3$$. There must then be smaller factors, which are not on the grid. They call them **ideal numbers**.
 
-Cleo does not know what these numbers are, but she can assume for now that they exist, and work out how they would have to behave. She starts with her rule. The product of $$2+\sqrt{-5}$$ and $$2-\sqrt{-5}$$ is the square $$3\cdot3$$, and they have no common factor, so each of them has to be a square. She calls the two ideal numbers $$q$$ and $$q'$$:
+Cora does not know what these numbers are, but she can assume for now that they exist, and work out how they would have to behave. She starts with her rule. The product of $$2+\sqrt{-5}$$ and $$2-\sqrt{-5}$$ is the square $$3\cdot3$$, and they have no common factor, so each of them has to be a square. She calls the two ideal numbers $$q$$ and $$q'$$:
 
 $$\begin{aligned}2+\sqrt{-5}&=q\cdot q,\\2-\sqrt{-5}&=q'\cdot q'.\end{aligned}$$
 
@@ -125,19 +125,19 @@ Now there is only one way to take $$9$$ apart. $$3\cdot3$$ and $$(2+\sqrt{-5})(2
 
 ## What is a factor?
 
-Now Cleo wants to know what these numbers are. She has assumed that $$q$$ exists, and she has calculated with it, but all she knows about it is that $$q\cdot q$$ is $$2+\sqrt{-5}$$.
+Now Cora wants to know what these numbers are. She has assumed that $$q$$ exists, and she has calculated with it, but all she knows about it is that $$q\cdot q$$ is $$2+\sqrt{-5}$$.
 
 "And you only found it because you were lucky," says the Skeptic. "You had $$9$$, with $$3\cdot3$$ on one side and two other factors on the other side. If I give you some other numbers, how do you find the hidden factors? How do you know that there are any?"
 
-Nobody can show her $$q$$, because it is not on the grid. Ada thinks that this is not necessary. When Cleo needed $$\sqrt{-5}$$, they could not show it to anybody either. All they knew was that it gives $$-5$$ when it is multiplied by itself, and that the usual rules for adding and multiplying should still hold. To know what a number is, she says, they should not look at the number itself, but at its relations to the other numbers. If these relations say which number is meant, and if they do not contradict each other, then they can work with it like any other number, whether or not they can write it down. For $$\sqrt{-5}$$, the grid shows that everything fits together. For $$q$$, they still have to find out what its relations are.
+Nobody can show her $$q$$, because it is not on the grid. Ada thinks that this is not necessary. When Cora needed $$\sqrt{-5}$$, they could not show it to anybody either. All they knew was that it gives $$-5$$ when it is multiplied by itself, and that the usual rules for adding and multiplying should still hold. To know what a number is, she says, they should not look at the number itself, but at its relations to the other numbers. If these relations say which number is meant, and if they do not contradict each other, then they can work with it like any other number, whether or not they can write it down. For $$\sqrt{-5}$$, the grid shows that everything fits together. For $$q$$, they still have to find out what its relations are.
 
 Ben says that a factor is related to other numbers by being contained in them. $$3$$ is contained in $$12$$, because $$12$$ is $$3\cdot4$$, and it is not contained in $$10$$.
 
 That is already enough to know it, says Ada. Suppose that somebody does not tell them his number, but only in which numbers it is contained. If these are $$0$$, $$3$$, $$6$$, $$9$$ and so on, together with the negative ones, then they know that his number is $$3$$, apart from the sign. These are the multiples of $$3$$, so the set of its multiples says everything there is to know about a factor.
 
-"Then I can begin," says Cleo. "I do not have $$q$$, but I can mark its multiples."
+"Then I can begin," says Cora. "I do not have $$q$$, but I can mark its multiples."
 
-Some of them they know already. $$q$$ is contained in $$3$$ and in $$2+\sqrt{-5}$$, so both of these are multiples of $$q$$. They also know two things that are true for the multiples of any number. The sum of two multiples is a multiple again, and so is the product of a multiple and any other number. So Cleo marks all the multiples of $$3$$ on the grid, and all the multiples of $$2+\sqrt{-5}$$, and then she adds them in all possible ways (Figure 5).
+Some of them they know already. $$q$$ is contained in $$3$$ and in $$2+\sqrt{-5}$$, so both of these are multiples of $$q$$. They also know two things that are true for the multiples of any number. The sum of two multiples is a multiple again, and so is the product of a multiple and any other number. So Cora marks all the multiples of $$3$$ on the grid, and all the multiples of $$2+\sqrt{-5}$$, and then she adds them in all possible ways (Figure 5).
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/unique-factorization/5.png" alt="Figure 5: The multiples of 3, the multiples of 2+√−5, and all their sums" loading="lazy">
@@ -148,7 +148,7 @@ All of these sums must be multiples of $$q$$. They are the numbers $$a+b\sqrt{-5
 
 The picture also shows why they have never seen $$q$$. The multiples of a number are the whole grid, turned and enlarged, so they always form rectangles. But these form a slanted figure, and so they cannot be the multiples of any number on the grid.
 
-This is all that they know about $$q$$, and so they take this set as its definition. From now on, they write it as $$Q$$. This is something that Cleo can show to everybody, because all the numbers in it are on the grid. Every set of numbers of the grid with the two properties is called an **ideal**. The sum of two numbers in it must be in it too, and so must the product of a number in it and any number of the grid. Every number $$x$$ has its own ideal, the set of its multiples, which is written $$(x)$$. But there are also ideals like $$Q$$, which do not come from a number on the grid.
+This is all that they know about $$q$$, and so they take this set as its definition. From now on, they write it as $$Q$$. This is something that Cora can show to everybody, because all the numbers in it are on the grid. Every set of numbers of the grid with the two properties is called an **ideal**. The sum of two numbers in it must be in it too, and so must the product of a number in it and any number of the grid. Every number $$x$$ has its own ideal, the set of its multiples, which is written $$(x)$$. But there are also ideals like $$Q$$, which do not come from a number on the grid.
 
 The Skeptic reminds them of his question. They have made $$Q$$ from the numbers $$3$$ and $$2+\sqrt{-5}$$:
 
@@ -156,15 +156,15 @@ $$Q=\{\,3u+(2+\sqrt{-5})\,v\,\},$$
 
 where $$u$$ and $$v$$ can be any numbers on the grid. But $$3$$ and $$2+\sqrt{-5}$$ come from $$9$$ again. What if he gives them others?
 
-She has not used the $$9$$, says Cleo. She has only taken two ideals, $$(3)$$ and $$(2+\sqrt{-5})$$, and added every number of the first one to every number of the second one. This works with any two ideals $$I$$ and $$J$$, and the result is an ideal again, which is written $$I+J$$. It stands for the factor that the two have in common. With whole numbers, for example, $$(4)+(6)$$ is $$(2)$$, and $$2$$ is the greatest common factor of $$4$$ and $$6$$. In the same way, $$Q$$ is $$(3)+(2+\sqrt{-5})$$, the common factor of $$3$$ and $$2+\sqrt{-5}$$, even though it is not a number. And if two ideals have no factor in common, they will see this too, because then the sums are all the numbers of the grid.
+She has not used the $$9$$, says Cora. She has only taken two ideals, $$(3)$$ and $$(2+\sqrt{-5})$$, and added every number of the first one to every number of the second one. This works with any two ideals $$I$$ and $$J$$, and the result is an ideal again, which is written $$I+J$$. It stands for the factor that the two have in common. With whole numbers, for example, $$(4)+(6)$$ is $$(2)$$, and $$2$$ is the greatest common factor of $$4$$ and $$6$$. In the same way, $$Q$$ is $$(3)+(2+\sqrt{-5})$$, the common factor of $$3$$ and $$2+\sqrt{-5}$$, even though it is not a number. And if two ideals have no factor in common, they will see this too, because then the sums are all the numbers of the grid.
 
 ## Is there only one way now?
 
-They have supposed that $$q\cdot q$$ is $$2+\sqrt{-5}$$, and Cleo wants to check this. But what she has now is $$Q$$, which is a set, and the Skeptic asks her how she is going to multiply two sets.
+They have supposed that $$q\cdot q$$ is $$2+\sqrt{-5}$$, and Cora wants to check this. But what she has now is $$Q$$, which is a set, and the Skeptic asks her how she is going to multiply two sets.
 
 It has to agree with what they already know, says Ada. $$2$$ times $$3$$ is $$6$$, so the multiples of $$2$$ times the multiples of $$3$$ should be the multiples of $$6$$. This works if they multiply every number of the first set by every number of the second one, and then take all the sums of the results.
 
-So Cleo has to show that $$Q\cdot Q$$ is $$(2+\sqrt{-5})$$. Since $$Q$$ is $$(3)+(2+\sqrt{-5})$$, she can expand the product like ordinary brackets:
+So Cora has to show that $$Q\cdot Q$$ is $$(2+\sqrt{-5})$$. Since $$Q$$ is $$(3)+(2+\sqrt{-5})$$, she can expand the product like ordinary brackets:
 
 $$\begin{aligned}Q\cdot Q=(3\cdot3)&+\big(3\cdot(2+\sqrt{-5})\big)\\&+\big((2+\sqrt{-5})^2\big).\end{aligned}$$
 
@@ -189,11 +189,11 @@ Ada asks back why it is true for whole numbers.
 
 Because a prime number cannot get lost, says Ben. If it is a factor of a product, it is a factor of one of the two numbers. However somebody writes $$36$$ as a product, the $$2$$s and the $$3$$s must be in there somewhere.
 
-Cleo sees that $$3$$ does not have this property on the grid. It is a factor of $$9$$, which is the product of $$2+\sqrt{-5}$$ and $$2-\sqrt{-5}$$, but it is a factor of neither of them. So it can get lost, and this is why there were two ways.
+Cora sees that $$3$$ does not have this property on the grid. It is a factor of $$9$$, which is the product of $$2+\sqrt{-5}$$ and $$2-\sqrt{-5}$$, but it is a factor of neither of them. So it can get lost, and this is why there were two ways.
 
 "And your $$Q$$?" asks the Skeptic.
 
-$$Q$$ is a factor of the numbers that it contains. So Cleo takes two numbers $$r$$ and $$s$$ whose product is in $$Q$$, and supposes that $$r$$ is not in $$Q$$. If $$r$$ is $$a+b\sqrt{-5}$$, then $$a+b$$ cannot be divided by 3, but $$a+b-1$$ or $$a+b+1$$ can. So $$r-1$$ or $$r+1$$ is in $$Q$$, and this means that she can get from $$r$$ to $$1$$ or to $$-1$$ by adding some number $$m$$ in $$Q$$. She multiplies this by $$s$$:
+$$Q$$ is a factor of the numbers that it contains. So Cora takes two numbers $$r$$ and $$s$$ whose product is in $$Q$$, and supposes that $$r$$ is not in $$Q$$. If $$r$$ is $$a+b\sqrt{-5}$$, then $$a+b$$ cannot be divided by 3, but $$a+b-1$$ or $$a+b+1$$ can. So $$r-1$$ or $$r+1$$ is in $$Q$$, and this means that she can get from $$r$$ to $$1$$ or to $$-1$$ by adding some number $$m$$ in $$Q$$. She multiplies this by $$s$$:
 
 $$r+m=\pm1,\qquad rs+ms=\pm s.$$
 
@@ -201,13 +201,13 @@ Both $$rs$$ and $$ms$$ are in $$Q$$, so their sum is too, and this means that $$
 
 So $$Q$$ cannot get lost either, and an ideal like this is called a **prime ideal**. It is the same as with whole numbers, says Ada. Every ideal can be taken apart into prime ideals, and there is only one way to do this, apart from the order.
 
-This time, the Skeptic has no objection, and Cleo can repeat her explanation word for word. If a product of two ideals is a square, every prime ideal appears in it an even number of times. If the two have no common factor, all copies of a prime ideal are in the same one. So each of them is a square.
+This time, the Skeptic has no objection, and Cora can repeat her explanation word for word. If a product of two ideals is a square, every prime ideal appears in it an even number of times. If the two have no common factor, all copies of a prime ideal are in the same one. So each of them is a square.
 
 ## Where does the 2 come from?
 
-Now they can go back to the equation. For every solution without a common factor, the ideal $$(x+y\sqrt{-5})$$ is the square of another ideal $$I$$. If $$I$$ comes from a number $$a+b\sqrt{-5}$$, then $$x+y\sqrt{-5}$$ is the square of this number, and they get Cleo's formula. But if $$I$$ is slanted, there is no number that she could square. These are the solutions that were missing.
+Now they can go back to the equation. For every solution without a common factor, the ideal $$(x+y\sqrt{-5})$$ is the square of another ideal $$I$$. If $$I$$ comes from a number $$a+b\sqrt{-5}$$, then $$x+y\sqrt{-5}$$ is the square of this number, and they get Cora's formula. But if $$I$$ is slanted, there is no number that she could square. These are the solutions that were missing.
 
-Cleo has an idea. $$Q$$ is slanted, but $$Q\cdot Q$$ comes from a number, and a number can be squared. Perhaps this happens whenever two slanted ideals are multiplied. Then she could take one slanted ideal and multiply $$I$$ by it.
+Cora has an idea. $$Q$$ is slanted, but $$Q\cdot Q$$ comes from a number, and a number can be squared. Perhaps this happens whenever two slanted ideals are multiplied. Then she could take one slanted ideal and multiply $$I$$ by it.
 
 She takes the simplest one that she can find, $$(2)+(1+\sqrt{-5})$$, and calls it $$P$$. It contains all numbers $$a+b\sqrt{-5}$$ for which $$a+b$$ is even. She multiplies $$Q$$ by $$P$$ and gets $$(1-\sqrt{-5})$$. Then she tries some other slanted ideals, and it works every time.
 
@@ -218,7 +218,7 @@ Ada says that this is no accident. It can be proved that all slanted ideals on t
   <figcaption>Figure 7: The ideal P, and the product of P with itself</figcaption>
 </figure>
 
-So if $$I$$ is slanted, then $$I\cdot P$$ comes from a number $$a+b\sqrt{-5}$$, and Cleo can square it:
+So if $$I$$ is slanted, then $$I\cdot P$$ comes from a number $$a+b\sqrt{-5}$$, and Cora can square it:
 
 $$\begin{aligned}(I\cdot P)\cdot(I\cdot P)&=(I\cdot I)\cdot(P\cdot P)\\&=(x+y\sqrt{-5})\cdot(2).\end{aligned}$$
 
@@ -240,7 +240,7 @@ An ideal either comes from a number or is slanted, and there is no third case. S
 
 ## Closing
 
-It is late in the afternoon, and nobody has touched the bricks yet. Ben cuts the slab of 2 by 2 into four and carries all nine of them into the yard. Ada and Cleo start in two opposite corners and work towards each other, while the Skeptic kneels behind them and checks with a level whether every brick is straight. The last one goes into the middle. Nothing is missing, and nothing is left over.
+It is late in the afternoon, and nobody has touched the bricks yet. Ben cuts the slab of 2 by 2 into four and carries all nine of them into the yard. Ada and Cora start in two opposite corners and work towards each other, while the Skeptic kneels behind them and checks with a level whether every brick is straight. The last one goes into the middle. Nothing is missing, and nothing is left over.
 
 "Now you know all the yards that can be paved in this way," the Skeptic says to Ben, "and you own the smallest one."
 
@@ -266,11 +266,11 @@ The brackets contain $$3-2=1$$, so $$Q\cdot P$$ is $$(1-\sqrt{-5})$$.
 
 ## Notes
 
-- **Signs.** Cleo's rule is only true up to a minus sign. For example, $$-4$$ and $$-9$$ have the product $$36$$, but they are not squares. In the article, this makes no difference. The equation only contains $$x^2$$ and $$y^2$$, so we can always choose the signs of $$x$$ and $$y$$ so that there is no minus sign.
+- **Signs.** Cora's rule is only true up to a minus sign. For example, $$-4$$ and $$-9$$ have the product $$36$$, but they are not squares. In the article, this makes no difference. The equation only contains $$x^2$$ and $$y^2$$, so we can always choose the signs of $$x$$ and $$y$$ so that there is no minus sign.
 - **Numbers from relations.** Ada's idea is a simple case of [the Yoneda lemma]({% post_url 2026-12-31-polymorphism-2-the-yoneda-lemma %}), which says that a thing is determined by its relations to all the others. We can also be sure that the new numbers do not lead to a contradiction, because they are made of numbers that are already there. $$a+b\sqrt{-5}$$ can be defined as a pair $$(a,b)$$ of whole numbers, and an ideal is a set of numbers.
 - **Could we not add $$q$$ as a number?** There is a complex number whose square is $$2+\sqrt{-5}$$, and $$Q$$ contains exactly those numbers of the grid that are its multiples, if we allow all algebraic integers as factors. But every new number turns the grid into a larger set of numbers, where factors can be missing again. With ideals, we can stay on the grid.
 - **Prime ideals.** An ideal is a prime ideal if it does not contain all the numbers of the grid, and if it contains one of the two factors whenever it contains a product. Richard Dedekind proved that every ideal except $$(0)$$ and $$(1)$$ is a product of prime ideals in exactly one way, apart from the order. This is true for the numbers of the grid and for many other sets of numbers like it, but not for all of them.
-- **Ideal numbers.** In 1847, Gabriel Lamé presented a proof of Fermat's Last Theorem to the Academy in Paris. Like Cleo, he wrote a sum as a product of complex numbers, and he took for granted that these can be taken apart in only one way. Joseph Liouville doubted this at once. Ernst Kummer had already shown that it is not always true, and to repair it, he had introduced "ideal numbers", which he described by saying which numbers they divide. Dedekind replaced each of them in 1871 by the set of all the numbers that it divides, and this is where the word "ideal" comes from.
+- **Ideal numbers.** In 1847, Gabriel Lamé presented a proof of Fermat's Last Theorem to the Academy in Paris. Like Cora, he wrote a sum as a product of complex numbers, and he took for granted that these can be taken apart in only one way. Joseph Liouville doubted this at once. Ernst Kummer had already shown that it is not always true, and to repair it, he had introduced "ideal numbers", which he described by saying which numbers they divide. Dedekind replaced each of them in 1871 by the set of all the numbers that it divides, and this is where the word "ideal" comes from.
 - **Other grids.** The number of different shapes is called the **class number**. It is always finite, and for the grid in this article, it is 2. Suppose that the rectangles are 1 wide and $$\sqrt n$$ high, where $$n$$ is a whole number without a square factor. (For some $$n$$, the theory also uses the points in the middle of the rectangles.) There are exactly nine values of $$n$$ for which there is only one shape: 1, 2, 3, 7, 11, 19, 43, 67 and 163. Carl Friedrich Gauss supposed that the list was complete, and this was proved by Kurt Heegner, Alan Baker and Harold Stark between 1952 and 1967.
 
 ## References

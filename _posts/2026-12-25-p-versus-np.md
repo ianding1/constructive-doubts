@@ -7,7 +7,7 @@ date: 2026-12-25 13:00:00 -0800
 tags: [logic]
 featured: true
 ---
-Three friends, Ada, Ben and Cleo, are sitting at a table with a board in front of them. There are blocks on the board, and some of the blocks are connected by lines. The task is to color every block red, blue or yellow in such a way that two blocks connected by a line never have the same color.
+Three friends, Ada, Ben and Cora, are sitting at a table with a board in front of them. There are blocks on the board, and some of the blocks are connected by lines. The task is to color every block red, blue or yellow in such a way that two blocks connected by a line never have the same color.
 
 Ben has been working on it for a while. He has colored eight of the nine blocks, and now he is stuck. The last block is connected to a red one, a blue one and a yellow one, so there is no color left for it (Figure 1, middle). He starts again from the beginning and gets stuck somewhere else.
 
@@ -32,16 +32,16 @@ Ben says that there is certainly a method that always works. The friends can try
 
 The Skeptic asks how many colorings there are. The first block has three possible colors. For each of these, the second block also has three, which makes nine. Every additional block multiplies the number by three, so for $$n$$ blocks, there are $$3^n$$ colorings. For the nine blocks on the table, this is $$19683$$, which would take a few days by hand.
 
-Cleo builds a machine instead. It tries a billion colorings every second, and it finishes Ben's board before she has taken her hand off the switch. The Skeptic puts a board with 20 blocks into it, and it needs a few seconds. For 30 blocks it needs more than two days. For 40 blocks it needs nearly four hundred years.
+Cora builds a machine instead. It tries a billion colorings every second, and it finishes Ben's board before she has taken her hand off the switch. The Skeptic puts a board with 20 blocks into it, and it needs a few seconds. For 30 blocks it needs more than two days. For 40 blocks it needs nearly four hundred years.
 
-Cleo goes away and comes back with a machine that is a thousand times as fast. Now the board with 40 blocks takes less than five months. The Skeptic looks at it with respect and adds six more blocks to the board. The machine needs almost three hundred years again (Figure 2).
+Cora goes away and comes back with a machine that is a thousand times as fast. Now the board with 40 blocks takes less than five months. The Skeptic looks at it with respect and adds six more blocks to the board. The machine needs almost three hundred years again (Figure 2).
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/p-versus-np/2.png" alt="Figure 2: A machine that is a thousand times as fast gains about six blocks (the time is on a logarithmic scale)" loading="lazy">
   <figcaption>Figure 2: A machine that is a thousand times as fast gains about six blocks (the time is on a logarithmic scale)</figcaption>
 </figure>
 
-Cleo is ready to build a third machine, but Ada asks her to work out first what she would gain. Six more blocks multiply the number of colorings by $$3^6=729$$, so whenever the machine becomes a thousand times as fast, Cleo can add about six blocks. The boards that people really need to color can have thousands of them. Cleo puts her tools away.
+Cora is ready to build a third machine, but Ada asks her to work out first what she would gain. Six more blocks multiply the number of colorings by $$3^6=729$$, so whenever the machine becomes a thousand times as fast, Cora can add about six blocks. The boards that people really need to color can have thousands of them. Cora puts her tools away.
 
 The Skeptic wants to know whether the Clerk has the same difficulty. The Clerk says that he does not. He looks at every line once, and two blocks are connected by at most one line, so a board with $$n$$ blocks has fewer than $$n^2$$ lines. For 40 blocks, he checks fewer than $$1600$$ lines, and for 80 blocks, fewer than $$6400$$. When the board becomes twice as large, he has at most about four times as much to do.
 
@@ -49,14 +49,14 @@ The Skeptic wants to know whether the Clerk has the same difficulty. The Clerk s
 
 The Skeptic remarks that the claim uses the word "easy" twice, and nobody has said what it means. It cannot mean "takes less than an hour", because that would depend on the machine and on the size of the board. Ada suggests that they look at how the work grows as the board grows.
 
-If the number of steps for size $$n$$ is never more than some fixed power of $$n$$, such as $$n^2$$ or $$n^3$$, multiplied by a constant, then we say that the method runs in **polynomial time**. The Clerk's method of checking is of this kind. Cleo's machine is not, because $$3^n$$ grows faster than every fixed power of $$n$$, however large the power is (Figure 3).
+If the number of steps for size $$n$$ is never more than some fixed power of $$n$$, such as $$n^2$$ or $$n^3$$, multiplied by a constant, then we say that the method runs in **polynomial time**. The Clerk's method of checking is of this kind. Cora's machine is not, because $$3^n$$ grows faster than every fixed power of $$n$$, however large the power is (Figure 3).
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/p-versus-np/3.png" alt="Figure 3: The number of steps for boards of different sizes" loading="lazy">
   <figcaption>Figure 3: The number of steps for boards of different sizes</figcaption>
 </figure>
 
-From now on, "easy", "quick" and "fast" will all mean "in polynomial time". The Skeptic objects that $$n^{100}$$ steps are also polynomial, and nobody would call this fast. Ada agrees that the definition is not perfect. But it has one great advantage: it does not depend on the details of the machine. If a method is polynomial on Cleo's first machine, it is polynomial on her second machine too. And when a polynomial method is found for a problem that people care about, the power is usually small.
+From now on, "easy", "quick" and "fast" will all mean "in polynomial time". The Skeptic objects that $$n^{100}$$ steps are also polynomial, and nobody would call this fast. Ada agrees that the definition is not perfect. But it has one great advantage: it does not depend on the details of the machine. If a method is polynomial on Cora's first machine, it is polynomial on her second machine too. And when a polynomial method is found for a problem that people care about, the power is usually small.
 
 A question that can be answered with yes or no is called a **decision problem**. "Can this board be colored with three colors?" is one. The decision problems that can be solved in polynomial time form a class called **P**.
 
@@ -96,7 +96,7 @@ The decision problems for which the work can be divided in this way form the cla
 
 Ben gives the Clerk a coloring in which two connected blocks are both red, and the Clerk does not accept it. Then the answer is no, says Ben. The Clerk replies that this is not what he said. He has checked one coloring, and it is wrong. Whether there is a correct one is for the friends to find out.
 
-Cleo supposes that NP stands for "not polynomial". It does not, says Ada. It comes from "nondeterministic polynomial time", which refers to an imaginary machine that guesses a certificate and then checks it. In fact, every problem in P is also in NP. In that case, the quick method itself can serve as the check, and there is nothing left for the friends to find. With these two names, the claim becomes very short:
+Cora supposes that NP stands for "not polynomial". It does not, says Ada. It comes from "nondeterministic polynomial time", which refers to an imaginary machine that guesses a certificate and then checks it. In fact, every problem in P is also in NP. In that case, the quick method itself can serve as the check, and there is nothing left for the friends to find. With these two names, the claim becomes very short:
 
 $$\mathsf{P}=\mathsf{NP}.$$
 
@@ -104,9 +104,9 @@ The Skeptic asks what the friends should give the Clerk when a board cannot be c
 
 ## Changing one problem into another
 
-Cleo has grown tired of boards, and she turns to something practical. A school wants to hold five exams, and there are three sessions, in the morning, at noon and in the afternoon. Some students take two of the exams, and these two must not be held in the same session. Is there a timetable?
+Cora has grown tired of boards, and she turns to something practical. A school wants to hold five exams, and there are three sessions, in the morning, at noon and in the afternoon. Some students take two of the exams, and these two must not be held in the same session. Is there a timetable?
 
-It is easy to check whether a timetable works, so this problem is in NP. Cleo begins to build a machine for it. Halfway through, she stops and laughs. She draws one block for each exam, and whenever some student takes two exams, she connects the two blocks with a line. The three sessions are the three colors (Figure 6). Two connected blocks must have different colors, and this says exactly that two exams with a common student must be in different sessions. The board can be colored if and only if there is a timetable.
+It is easy to check whether a timetable works, so this problem is in NP. Cora begins to build a machine for it. Halfway through, she stops and laughs. She draws one block for each exam, and whenever some student takes two exams, she connects the two blocks with a line. The three sessions are the three colors (Figure 6). Two connected blocks must have different colors, and this says exactly that two exams with a common student must be in different sessions. The board can be colored if and only if there is a timetable.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/p-versus-np/6.png" alt="Figure 6: A timetable for exams becomes a board" loading="lazy">
@@ -115,11 +115,11 @@ It is easy to check whether a timetable works, so this problem is in NP. Cleo be
 
 So she does not need a new machine. If somebody ever finds a fast machine for boards, she can use it for timetables. She only has to put a small converter in front of it, which reads the list of students and draws the board.
 
-Ada asks what the converter has to guarantee. It must be fast, says Cleo, and the answer must stay the same, so that a yes remains a yes and a no remains a no. This is called a **reduction** from the timetable problem to the coloring problem. If problem $$A$$ can be reduced to problem $$B$$ in this way, then a fast method for $$B$$ gives a fast method for $$A$$. In this sense, $$B$$ is at least as hard as $$A$$.
+Ada asks what the converter has to guarantee. It must be fast, says Cora, and the answer must stay the same, so that a yes remains a yes and a no remains a no. This is called a **reduction** from the timetable problem to the coloring problem. If problem $$A$$ can be reduced to problem $$B$$ in this way, then a fast method for $$B$$ gives a fast method for $$A$$. In this sense, $$B$$ is at least as hard as $$A$$.
 
 The Skeptic says that this is very nice, but the friends have been lucky. Timetables happen to look like boards. The claim is about **every** problem in NP, and there are infinitely many of them. Some are about numbers, some about routes, and some have not been thought of yet. Do the friends intend to go through all of them?
 
-Cleo would be willing to start. Ada looks for something that all these problems have in common, and she finds only one thing: in every case, the Clerk can check the answer.
+Cora would be willing to start. Ada looks for something that all these problems have in common, and she finds only one thing: in every case, the Clerk can check the answer.
 
 ## The Clerk on the board
 
@@ -150,11 +150,11 @@ Now Ben says that the sheet can also be read backwards. The Clerk begins with a 
 
 The Skeptic tries this on an empty sheet. He writes "yes" for mark 12. This mark comes from marks 7 and 11 by the rule **and**, so both of them must be "yes" as well. For the same reason, marks 4 and 6 must be "yes", because mark 7 comes from them. But when he arrives at marks 1 and 2, he knows only that one of them is "yes" and the other is "no". The sheet does not tell him which is which, so he has to choose. If he manages to fill in the whole sheet in this way, then the first three marks give him a coloring that the Clerk accepts.
 
-Cleo asks how such a puzzle can be solved. Ben does not know a quick way either. But he can turn it into a coloring problem, he says, and then a fast machine for boards would solve this puzzle too. Every mark on the sheet becomes a block on a new board, blue for "yes" and red for "no", and the rules become lines, which allow only the colors that the Clerk would have written.
+Cora asks how such a puzzle can be solved. Ben does not know a quick way either. But he can turn it into a coloring problem, he says, and then a fast machine for boards would solve this puzzle too. Every mark on the sheet becomes a block on a new board, blue for "yes" and red for "no", and the rules become lines, which allow only the colors that the Clerk would have written.
 
 He begins with three blocks that are all connected to each other. Nobody has to paint them, because the lines alone make sure that they have three different colors. Ben calls them blue, red and yellow, and this is his **palette** (Figure 8, top left). The palette can be used to give a color to another block. Suppose that Ben already knows that some mark must be "yes", so its block must be blue. He connects this block to the red one and the yellow one of the palette, and then blue is the only color left for it (Figure 8, top right). If he does not know the answer yet, he connects the block only to the yellow one. Then it can still be blue or red, but it cannot be yellow. The Skeptic asks what a yellow block would mean. It has no meaning on the sheet, says Ben, which is why the block of a mark must never be yellow. He needs the third color only to make the rules work.
 
-For the rules, Cleo uses the symbols of electric circuits (Figure 8, bottom). The marks that a rule uses are on the left of the symbol, and the mark that it produces is on the right. The gray shape shows the blocks and lines inside. For the rule **not**, it is enough to connect the two marks with a line, because then they must have different colors. The rules **and** and **or** need four additional blocks each, and the appendix explains how they work. Although the drawing looks like a circuit, no current flows through it. The lines only make sure that the mark on the right has the color that the rule demands.
+For the rules, Cora uses the symbols of electric circuits (Figure 8, bottom). The marks that a rule uses are on the left of the symbol, and the mark that it produces is on the right. The gray shape shows the blocks and lines inside. For the rule **not**, it is enough to connect the two marks with a line, because then they must have different colors. The rules **and** and **or** need four additional blocks each, and the appendix explains how they work. Although the drawing looks like a circuit, no current flows through it. The lines only make sure that the mark on the right has the color that the rule demands.
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/p-versus-np/8.png" alt="Figure 8: The palette, how a block takes a color from it, and the three rules as components" loading="lazy">
@@ -178,13 +178,13 @@ Meanwhile, the Clerk has been studying the drawing. He confirms that it describe
 
 A problem is called **NP-complete** if it has two properties. It is in NP itself, and every problem in NP can be reduced to it in polynomial time. Coloring with three colors has the first property, because the Clerk can check a coloring, and Ben has just shown that it has the second. So it is NP-complete.
 
-Cleo is delighted. She no longer needs a machine for every problem in NP. If she can build one fast machine for boards, it will do for all of them, because she only has to put the right converter in front of it. The Skeptic is satisfied too, for the opposite reason. If he can prove that this single problem has no fast method, then the claim is false. The whole question now depends on the kind of puzzle that Ben started with.
+Cora is delighted. She no longer needs a machine for every problem in NP. If she can build one fast machine for boards, it will do for all of them, because she only has to put the right converter in front of it. The Skeptic is satisfied too, for the opposite reason. If he can prove that this single problem has no fast method, then the claim is false. The whole question now depends on the kind of puzzle that Ben started with.
 
-The Skeptic asks whether there is something special about boards. Cleo says that she can answer this quickly. She takes out her drawing of the exams and uses it in the other direction. Given any board, she makes an exam out of every block, and for every line she invents a student who takes the two exams at its ends. So every board can be changed into a list of exams, and there is a timetable if and only if the board can be colored. Since every problem in NP can be reduced to boards, and boards can be reduced to exams, every problem in NP can be reduced to exams. The timetable problem is NP-complete as well.
+The Skeptic asks whether there is something special about boards. Cora says that she can answer this quickly. She takes out her drawing of the exams and uses it in the other direction. Given any board, she makes an exam out of every block, and for every line she invents a student who takes the two exams at its ends. So every board can be changed into a list of exams, and there is a timetable if and only if the board can be colored. Since every problem in NP can be reduced to boards, and boards can be reduced to exams, every problem in NP can be reduced to exams. The timetable problem is NP-complete as well.
 
 The Skeptic notices that the direction matters. Her first drawing changed exams into boards, and it showed that exams are not harder than boards. Only the second one, which changes boards into exams, shows that exams are at least as hard.
 
-Ben remarks that this was much less work than his own proof. "That is because I could use yours," says Cleo. Many others have done the same since then. Thousands of problems have been found to be NP-complete, and they come from many different fields. Sudoku is one of them, if we allow grids of any size. Another is the question whether there is a round trip through a list of cities that is not longer than a given length. On the surface, they have nothing in common, but a fast method for any one of them would solve all the others.
+Ben remarks that this was much less work than his own proof. "That is because I could use yours," says Cora. Many others have done the same since then. Thousands of problems have been found to be NP-complete, and they come from many different fields. Sudoku is one of them, if we allow grids of any size. Another is the question whether there is a round trip through a list of cities that is not longer than a given length. On the surface, they have nothing in common, but a fast method for any one of them would solve all the others.
 
 Ada draws the two pictures that are now possible (Figure 10). If the claim is false, the NP-complete problems lie inside NP and completely outside P. If a single one of them lies in P, then everything in NP does, and the two classes are the same.
 
@@ -197,7 +197,7 @@ Ada draws the two pictures that are now possible (Figure 10). If the claim is fa
 
 The Skeptic asks what would change if the claim were true. Suppose that somebody has found a fast machine for boards. He can see that the school would get its timetable sooner, but he does not see why so many people should care about this.
 
-Cleo has already made a list of what she would do with such a machine. It begins with delivery routes and the arrangement of the warehouse. Ada says that the most important thing is missing from the list. She reminds them of the proof that Ben has just found, which shows that every problem in NP can be reduced to boards. She asks him whether it was easy to find.
+Cora has already made a list of what she would do with such a machine. It begins with delivery routes and the arrangement of the warehouse. Ada says that the most important thing is missing from the list. She reminds them of the proof that Ben has just found, which shows that every problem in NP can be reduced to boards. She asks him whether it was easy to find.
 
 It was not, says Ben. For a long time, none of them knew where to begin, and he only had the idea when he was watching the Clerk. Then Ada asks the Clerk whether the proof was easy to check. The Clerk says that this is what he does on all other days. When a proof is written out in full, he goes through it line by line and checks whether each line follows from the earlier ones by the rules. It takes some patience, but he does not need any ideas for it.
 
@@ -228,7 +228,7 @@ The Skeptic agrees that this is fair. Thanks to Ben, he only has to show that th
 
 He begins with the number of colorings. There are $$3^n$$ of them, and no machine can go through them all, so there is no fast method. Ada puts the board with two colors on the table. This one also has far too many colorings, and yet they found a fast method for it, because they did not have to go through them. The Skeptic turns back a few pages in his notebook and finds that he wrote this down himself.
 
-So he tries something else. He takes the methods that the friends know, one after another, and for each of them he draws a board on which it takes far too long. Cleo agrees with every one of his boards. But this shows only that these methods are slow, she says, and tomorrow somebody may think of a new one. The Skeptic sees that this is the real difficulty. He has to say something about **every** possible method, including those that nobody has thought of yet.
+So he tries something else. He takes the methods that the friends know, one after another, and for each of them he draws a board on which it takes far too long. Cora agrees with every one of his boards. But this shows only that these methods are slow, she says, and tomorrow somebody may think of a new one. The Skeptic sees that this is the real difficulty. He has to say something about **every** possible method, including those that nobody has thought of yet.
 
 Ben asks whether such a thing can be proved at all. It can, says the Skeptic, and it has been done for some problems that are even harder than the ones in NP. But those proofs do not work for boards, and nobody has found one that does.
 
@@ -242,7 +242,7 @@ The Skeptic opens his notebook at the page with the claim, where it says that a 
 
 Most researchers side with the Skeptic and believe that $$\mathsf{P}\neq\mathsf{NP}$$. In practice, this means that when a problem turns out to be NP-complete, people stop looking for a fast method that always gives the exact answer. Instead, they look for methods that work well on the cases they really meet, or that give a solution which is nearly the best.
 
-As they are putting the blocks away, Ben says that it is a pity. If the Skeptic is right, there will always be puzzles whose answers are easy to check, but that nobody can solve in time. Cleo is not so sure that it is a pity. She has just put her diary into a box with a lock on it. It should be easy to see whether a key fits, she says, and she would be quite happy if nobody could find the key.
+As they are putting the blocks away, Ben says that it is a pity. If the Skeptic is right, there will always be puzzles whose answers are easy to check, but that nobody can solve in time. Cora is not so sure that it is a pity. She has just put her diary into a box with a lock on it. It should be easy to see whether a key fits, she says, and she would be quite happy if nobody could find the key.
 
 The Skeptic looks at the box with interest. That is another story.
 
