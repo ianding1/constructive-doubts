@@ -144,11 +144,11 @@ Some of them they know already. $$q$$ is contained in $$3$$ and in $$2+\sqrt{-5}
   <figcaption>Figure 5: The multiples of 3, the multiples of \(2+\sqrt{-5}\), and all their sums</figcaption>
 </figure>
 
-All of these sums must be multiples of $$q$$. They are the corners for which $$a+b$$ can be divided by 3.
+All of these sums must be multiples of $$q$$. They are the numbers $$a+b\sqrt{-5}$$ for which $$a+b$$ can be divided by 3.
 
 The Skeptic asks how they know that these are all the multiples of $$q$$. They started with only two of them, and there may be others that cannot be reached in this way.
 
-Cleo tries to add one more. If $$a+b$$ cannot be divided by 3, she can always get from the new corner to $$1$$ or to $$-1$$ by adding corners that are already marked. But if $$1$$ were a multiple of $$q$$, then every number would be one, and $$q$$ would not tell them anything. So there are no others.
+Cleo tries to add one more number $$a+b\sqrt{-5}$$, for which $$a+b$$ cannot be divided by 3. From there, she can always get to $$1$$ or to $$-1$$ by adding numbers that are already marked. But if $$1$$ were a multiple of $$q$$, then every number would be one, and $$q$$ would not tell them anything. So there are no others.
 
 The picture also shows why they have never seen $$q$$. The multiples of a number are the whole grid, turned and enlarged, so they always form rectangles. But these form a slanted figure, and so they cannot be the multiples of any number on the grid.
 
@@ -213,7 +213,7 @@ Now they can go back to the equation. For every solution without a common factor
 
 Cleo has an idea. $$Q$$ is slanted, but $$Q\cdot Q$$ comes from a number, and a number can be squared. Perhaps this happens whenever two slanted ideals are multiplied. Then she could take one slanted ideal and multiply $$I$$ by it.
 
-She takes the simplest one that she can find, $$(2)+(1+\sqrt{-5})$$, which contains all corners for which $$a+b$$ is even, and calls it $$P$$. She multiplies $$Q$$ by $$P$$ and gets $$(1-\sqrt{-5})$$. Then she tries some other slanted ideals, and it works every time.
+She takes the simplest one that she can find, $$(2)+(1+\sqrt{-5})$$, and calls it $$P$$. It contains all numbers $$a+b\sqrt{-5}$$ for which $$a+b$$ is even. She multiplies $$Q$$ by $$P$$ and gets $$(1-\sqrt{-5})$$. Then she tries some other slanted ideals, and it works every time.
 
 Ada says that this is no accident. It can be proved that all slanted ideals on this grid have the same shape, only turned and enlarged, and that the product of any two of them comes from a number. So any slanted ideal would do. But $$P$$ is a good choice, because $$P\cdot P$$ is simply $$(2)$$ (Figure 7).
 
