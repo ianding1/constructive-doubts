@@ -146,13 +146,9 @@ Some of them they know already. $$q$$ is contained in $$3$$ and in $$2+\sqrt{-5}
 
 All of these sums must be multiples of $$q$$. They are the numbers $$a+b\sqrt{-5}$$ for which $$a+b$$ can be divided by 3.
 
-The Skeptic asks how they know that these are all the multiples of $$q$$. They started with only two of them, and there may be others that cannot be reached in this way.
-
-Cleo tries to add one more number $$a+b\sqrt{-5}$$, for which $$a+b$$ cannot be divided by 3. From there, she can always get to $$1$$ or to $$-1$$ by adding numbers that are already marked. But if $$1$$ were a multiple of $$q$$, then every number would be one, and $$q$$ would not tell them anything. So there are no others.
-
 The picture also shows why they have never seen $$q$$. The multiples of a number are the whole grid, turned and enlarged, so they always form rectangles. But these form a slanted figure, and so they cannot be the multiples of any number on the grid.
 
-They decide that this set is $$q$$, and from now on, they write it as $$Q$$. This is something that Cleo can show to everybody, because all the numbers in it are on the grid. Every set of numbers of the grid with the two properties is called an **ideal**. The sum of two numbers in it must be in it too, and so must the product of a number in it and any number of the grid. Every number $$x$$ has its own ideal, the set of its multiples, which is written $$(x)$$. But there are also ideals like $$Q$$, which do not come from a number on the grid.
+This is all that they know about $$q$$, and so they take this set as its definition. From now on, they write it as $$Q$$. This is something that Cleo can show to everybody, because all the numbers in it are on the grid. Every set of numbers of the grid with the two properties is called an **ideal**. The sum of two numbers in it must be in it too, and so must the product of a number in it and any number of the grid. Every number $$x$$ has its own ideal, the set of its multiples, which is written $$(x)$$. But there are also ideals like $$Q$$, which do not come from a number on the grid.
 
 The Skeptic reminds them of his question. They have made $$Q$$ from the numbers $$3$$ and $$2+\sqrt{-5}$$:
 
@@ -197,7 +193,7 @@ Cleo sees that $$3$$ does not have this property on the grid. It is a factor of 
 
 "And your $$Q$$?" asks the Skeptic.
 
-$$Q$$ is a factor of the numbers that it contains. So Cleo takes two numbers $$r$$ and $$s$$ whose product is in $$Q$$, and supposes that $$r$$ is not in $$Q$$. She has already seen that she can then get from $$r$$ to $$1$$ or to $$-1$$ by adding some number $$m$$ in $$Q$$. She multiplies this by $$s$$:
+$$Q$$ is a factor of the numbers that it contains. So Cleo takes two numbers $$r$$ and $$s$$ whose product is in $$Q$$, and supposes that $$r$$ is not in $$Q$$. If $$r$$ is $$a+b\sqrt{-5}$$, then $$a+b$$ cannot be divided by 3, but $$a+b-1$$ or $$a+b+1$$ can. So $$r-1$$ or $$r+1$$ is in $$Q$$, and this means that she can get from $$r$$ to $$1$$ or to $$-1$$ by adding some number $$m$$ in $$Q$$. She multiplies this by $$s$$:
 
 $$r+m=\pm1,\qquad rs+ms=\pm s.$$
 
