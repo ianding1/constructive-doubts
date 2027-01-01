@@ -211,32 +211,38 @@ This time, the Skeptic has no objection, and Cleo can repeat her explanation wor
 
 ## Where does the 2 come from?
 
-Now they can solve the equation. For every solution without a common factor, the ideal $$(x+y\sqrt{-5})$$ is the square of another ideal. If this one comes from a number $$a+b\sqrt{-5}$$, they get Cleo's formula. If it is slanted, they get the solutions that were missing, and for these, they still need a formula.
+Now they can go back to the equation. For every solution without a common factor, the ideal $$(x+y\sqrt{-5})$$ is the square of another ideal $$I$$. If $$I$$ comes from a number $$a+b\sqrt{-5}$$, then $$x+y\sqrt{-5}$$ is the square of this number, and they get Cleo's formula. But if $$I$$ is slanted, there is no number that she could square. These are the solutions that were missing.
 
-So Cleo has to know which slanted ideals there are. She takes some other pairs of numbers, such as $$2$$ and $$1+\sqrt{-5}$$, or $$7$$ and $$3+\sqrt{-5}$$, and adds their ideals. All the slanted figures that she gets look the same, only turned and enlarged.
+Cleo has an idea. $$Q$$ is slanted, but $$Q\cdot Q$$ comes from a number, and a number can be squared. Perhaps this happens whenever two slanted ideals are multiplied. Then she could take one slanted ideal and multiply $$I$$ by it.
 
-Ada says that this is no accident. It can be proved that there is only one slanted shape on this grid, and that the product of two slanted ideals always comes from a number. So it is enough to know one of them. They choose the simplest one, $$(2)+(1+\sqrt{-5})$$, and call it $$P$$. It contains all corners for which $$a+b$$ is even, and $$P\cdot P$$ is $$(2)$$ (Figure 7).
+She takes the simplest one that she can find, $$(2)+(1+\sqrt{-5})$$, which contains all corners for which $$a+b$$ is even, and calls it $$P$$. She multiplies $$Q$$ by $$P$$ and gets $$(1-\sqrt{-5})$$. Then she tries some other slanted ideals, and it works every time.
+
+Ada says that this is no accident. It can be proved that all slanted ideals on this grid have the same shape, only turned and enlarged, and that the product of any two of them comes from a number. So any slanted ideal would do. But $$P$$ is a good choice, because $$P\cdot P$$ is simply $$(2)$$ (Figure 7).
 
 <figure>
   <img src="{{ site.baseurl }}/images/posts/unique-factorization/7.png" alt="Figure 7: The ideal P, and the product of P with itself" loading="lazy">
   <figcaption>Figure 7: The ideal P, and the product of P with itself</figcaption>
 </figure>
 
-If the ideal is slanted, Cleo now multiplies it by $$P$$. The result comes from a number $$a+b\sqrt{-5}$$, and she can take the square of this number as before. But the square also contains $$P\cdot P$$, and this is $$2$$. So what she gets is not $$x+y\sqrt{-5}$$, but twice as much:
+So if $$I$$ is slanted, then $$I\cdot P$$ comes from a number $$a+b\sqrt{-5}$$, and Cleo can square it:
 
-$$2\,(x+y\sqrt{-5})=(a+b\sqrt{-5})^2.$$
+$$(I\cdot P)\cdot(I\cdot P)=(I\cdot I)\cdot(P\cdot P)=(x+y\sqrt{-5})\cdot(2).$$
+
+She wanted $$x+y\sqrt{-5}$$, but since she has multiplied by $$P$$ twice, she gets twice as much:
+
+$$(a+b\sqrt{-5})^2=2\,(x+y\sqrt{-5}).$$
 
 "This is the 2 that should not be there," says Ben.
 
-He checks it with his own yard. $$Q$$ times $$P$$ is $$(1-\sqrt{-5})$$, and
+He checks it with his own yard. There, $$I$$ is $$Q$$, and $$Q\cdot P$$ comes from $$1-\sqrt{-5}$$. The square of this number is $$-4-2\sqrt{-5}$$, and half of it is $$-2-\sqrt{-5}$$. Apart from the signs, these are the 2 and the 1 of his yard.
 
-$$(1-\sqrt{-5})^2=-4-2\sqrt{-5}=-2\,(2+\sqrt{-5}).$$
-
-Apart from the signs, these are the 4 and the 2 from before. So the missing solutions have a formula of their own, which is half of the first one. Here, $$a$$ and $$b$$ are both odd:
+So the missing solutions have a formula too. It is the first one, divided by 2:
 
 $$x=\frac{a^2-5b^2}{2},\qquad y=ab,\qquad z=\frac{a^2+5b^2}{2}.$$
 
-With $$a=1$$ and $$b=1$$, it gives Ben's own yard, and with $$a=3$$ and $$b=1$$, the yard of 7 by 7. There is no third shape, and so there is no third formula. Every solution without a common factor comes from one of the two, and Ben has all of them.
+Here, $$a$$ and $$b$$ must both be odd. If only one of them is odd, $$x$$ and $$z$$ are not whole numbers, and if both are even, the solution has the common factor 2. With $$a=1$$ and $$b=1$$, they get Ben's own yard, and with $$a=3$$ and $$b=1$$, the yard of 7 by 7.
+
+An ideal either comes from a number or is slanted, and there is no third case. So every solution without a common factor comes from one of the two formulas, and Ben has all of them.
 
 ## Closing
 
