@@ -90,9 +90,7 @@ She draws a circle with this radius, and there is no corner on it (Figure 3). In
 
 Cleo wants to know where her explanation fails. She said that a square can be taken apart into primes, and that each of them appears an even number of times. So she tries to take $$3$$ apart.
 
-With whole numbers, this is easy to check. The factors of a number are never larger than the number itself, so there are only a few to try. On the grid, the distance from $$0$$ can play the same role, because distances are multiplied too. Cleo takes its square, $$a^2+5b^2$$, which is always a whole number. It is called the **norm** of $$a+b\sqrt{-5}$$. Whenever a number on the grid is a product, its norm is the product of two other norms, and these are whole numbers, which she knows how to take apart.
-
-The norm of $$3$$ is 9, and this is either $$1\cdot9$$ or $$3\cdot3$$. The norm 1 is of no use, because only $$1$$ and $$-1$$ have it. So $$3$$ would have to be a product of two numbers with the norm 3. But they would be at the distance $$\sqrt3$$ from $$0$$, and Ada's circle has shown that there are none. The norms of $$2+\sqrt{-5}$$ and $$2-\sqrt{-5}$$ are 9 as well, so the same is true for them. None of the three can be taken apart any further, and this means that $$9$$ has been taken apart completely in two different ways, as $$3\cdot3$$ and as $$(2+\sqrt{-5})(2-\sqrt{-5})$$.
+If $$3$$ is the product of two numbers on the grid, then their distances from $$0$$ have the product 3. They cannot both be larger than $$\sqrt3$$, so one of the two numbers must be inside Ada's circle. But the only corners there are $$0$$, $$1$$ and $$-1$$. With $$0$$, the product is $$0$$, and with $$1$$ or $$-1$$, nothing has been taken apart. So $$3$$ cannot be taken apart any further. The numbers $$2+\sqrt{-5}$$ and $$2-\sqrt{-5}$$ are at the distance 3 as well, so the same is true for them. This means that $$9$$ has been taken apart completely in two different ways, as $$3\cdot3$$ and as $$(2+\sqrt{-5})(2-\sqrt{-5})$$.
 
 With whole numbers, this never happens. $$36$$ can be written as $$4\cdot9$$ or as $$6\cdot6$$, but in the end, it is $$2\cdot2\cdot3\cdot3$$ both times. Cleo sees that she has relied on this without saying so. If a number can be taken apart in two different ways, it makes no sense to count how often a prime appears in it.
 
@@ -123,7 +121,7 @@ $$3=q\cdot q'.$$
   <figcaption>Figure 4: The four ideal factors of 9. The columns are \(2+\sqrt{-5}\) and \(2-\sqrt{-5}\), and the rows are 3 and 3</figcaption>
 </figure>
 
-Now there is only one way to take $$9$$ apart. $$3\cdot3$$ and $$(2+\sqrt{-5})(2-\sqrt{-5})$$ are made of the same four factors, only in a different order. This also explains why her formula could not find Ben's yard. $$2+\sqrt{-5}$$ is a square, but not of a number on the grid. Its norm is 9, so $$q$$ would have the norm 3, and there is no such number there.
+Now there is only one way to take $$9$$ apart. $$3\cdot3$$ and $$(2+\sqrt{-5})(2-\sqrt{-5})$$ are made of the same four factors, only in a different order. This also explains why her formula could not find Ben's yard. $$2+\sqrt{-5}$$ is a square, but not of a number on the grid. It is at the distance 3, so $$q$$ would have to be at the distance $$\sqrt3$$, and there is no corner.
 
 ## What is a factor?
 
