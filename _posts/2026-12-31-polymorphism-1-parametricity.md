@@ -29,9 +29,9 @@ The Clerk begins by showing them what he wrote on the machine this morning. In t
 
 $$\mathbb{N}\to\mathbb{N}.$$
 
-The things that go in and come out have types too. Here, $$\mathbb{N}$$ is the type of numbers, and in the same way, there is a type $$\mathsf{Pumpkin}$$ and a type $$\mathsf{Rose}$$. Two pumpkins together have the type $$\mathsf{Pumpkin}\times\mathsf{Pumpkin}$$, and a row of ten has the type $$\mathsf{Pumpkin}^{10}$$. The judge for the pumpkins takes two of them and gives two back, so its type is
+The things that go in and come out have types too. Here, $$\mathbb{N}$$ is the type of numbers, and in the same way, there is a type $$\mathsf{P}$$ of pumpkins and a type $$\mathsf{R}$$ of roses. Two pumpkins together have the type $$\mathsf{P}\times\mathsf{P}$$, and a row of ten has the type $$\mathsf{P}^{10}$$. The judge for the pumpkins takes two of them and gives two back, so its type is
 
-$$\begin{aligned}&\mathsf{judge}_{\mathsf{Pumpkin}}:\\&\quad\mathsf{Pumpkin}\times\mathsf{Pumpkin}\\&\quad\to\mathsf{Pumpkin}\times\mathsf{Pumpkin}.\end{aligned}$$
+$$\mathsf{judge}_{\mathsf{P}}:\mathsf{P}\times\mathsf{P}\to\mathsf{P}\times\mathsf{P}.$$
 
 Cleo's machine is not made for any particular type, so the Clerk has used the letter $$A$$, which can stand for any of them. The machine takes a judge for $$A$$ and a row of ten things of type $$A$$, and it gives back a row of ten things of type $$A$$. The sign $$\forall$$ means "for every", and the whole type is
 
@@ -82,7 +82,7 @@ Since the machine has no way of finding out which of the two judges it has been 
   <figcaption>Figure 4: A small machine for four boxes, in which a step is missing. The mistake with the pumpkins (limit 3) is also a mistake with the stones</figcaption>
 </figure>
 
-Ada writes down the rule that they have used. The replacement is a function $$h:A\to B$$. In the example, $$A$$ is the type $$\mathsf{Pumpkin}$$, and $$B$$ is a type with two elements, a stone and nothing. When $$h$$ is applied to a pair or to a row, it replaces the contents of every box. The rule says that if the two judges agree, it makes no difference whether the contents are replaced before the sorting or after it. In symbols, if
+Ada writes down the rule that they have used. The replacement is a function $$h:A\to B$$. In the example, $$A$$ is the type $$\mathsf{P}$$ of pumpkins, and $$B$$ is a type with two elements, a stone and nothing. When $$h$$ is applied to a pair or to a row, it replaces the contents of every box. The rule says that if the two judges agree, it makes no difference whether the contents are replaced before the sorting or after it. In symbols, if
 
 $$h(\mathsf{judge}_A(p,q))=\mathsf{judge}_B(h(p),h(q))$$
 
@@ -127,7 +127,7 @@ The Skeptic asks which test they would like to use for this. If they try all the
 
 Meanwhile, the Clerk has noticed that the second machine has no label yet, and he begins to write one. Going through the parts, he comes to the one that weighs a box and compares the result with 7. He asks what the weight of an $$A$$ is. Nobody has handed it to the machine, so he may not write a $$\forall$$. He can only write
 
-$$\begin{aligned}\mathsf{spare}:\;&(\mathsf{Pumpkin}\times\mathsf{Pumpkin}\\&\quad\to\mathsf{Pumpkin}\times\mathsf{Pumpkin})\\&\to\mathsf{Pumpkin}^{10}\to\mathsf{Pumpkin}^{10}.\end{aligned}$$
+$$\begin{aligned}\mathsf{spare}:\;&(\mathsf{P}\times\mathsf{P}\to\mathsf{P}\times\mathsf{P})\\&\to\mathsf{P}^{10}\to\mathsf{P}^{10}.\end{aligned}$$
 
 According to this label, it is a machine for pumpkins, and it has to be tested with pumpkins. Ben has just done that, and the Clerk puts his stamp back into the bag.
 
